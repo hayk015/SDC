@@ -19,6 +19,7 @@ import {
 import { SdcRadarStation } from '../components/ui/SdcRadarStation'
 import { PixelSpark } from '../components/ui/PixelArt'
 const sdcLogo = '/images/logo.png'
+const SDC_OFFICIAL_EMAIL = 'sdcofficial@cit.edu.in'
 
 const INTEREST_CHIPS = [
   '⚡ Speed Coding',
@@ -61,16 +62,33 @@ export function ContactPage() {
     setTimeout(() => setCopiedField(null), 2200)
   }
 
+  const getEmailContent = () => {
+    const subject = `SDC CIT Enquiry: ${interest ? `[${interest}] ` : ''}${name || 'Visitor'}`
+    const body = `Hi SDC CIT Team,\n\nName: ${name}\nEmail: ${email}\nInterest: ${interest || 'General'}\n\nMessage:\n${message}\n\n---\nDispatched from SDC CIT Portal`
+    return { subject, body }
+  }
+
+  const getMailtoUrl = () => {
+    const { subject, body } = getEmailContent()
+    return `mailto:${SDC_OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
+
+  const getGmailUrl = () => {
+    const { subject, body } = getEmailContent()
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${SDC_OFFICIAL_EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     if (!name || !email || !message) return
 
     setFormSubmitted(true)
-    const subject = encodeURIComponent(`SDC Enquiry from ${name} (${interest || 'General'})`)
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nInterest: ${interest}\n\nMessage:\n${message}`
-    )
-    window.location.href = `mailto:sdc@cit.edu.in?subject=${subject}&body=${body}`
+    const mailtoUrl = getMailtoUrl()
+    try {
+      window.location.href = mailtoUrl
+    } catch {
+      // Fallback handled by rendered success options
+    }
   }
 
   // Calculate form completion progress percentage
@@ -145,7 +163,7 @@ export function ContactPage() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="pixel text-[9px] text-inkSoft bg-cream px-2 py-0.5 rounded border border-ink">
-                        CH-01 • EMAIL
+                        CH-01 • OFFICIAL EMAIL
                       </span>
                       <span className="flex items-center gap-1 text-[9px] font-bold text-peri">
                         <span className="h-1.5 w-1.5 rounded-full bg-lime inline-block" />
@@ -154,20 +172,37 @@ export function ContactPage() {
                     </div>
 
                     <a
-                      href="mailto:sdc@cit.edu.in"
-                      className="mt-1.5 block font-display text-lg sm:text-xl font-black uppercase text-ink hover:text-peri transition-colors"
+                      href={`mailto:${SDC_OFFICIAL_EMAIL}`}
+                      className="mt-1.5 block font-display text-lg sm:text-xl font-black uppercase text-ink hover:text-peri transition-colors break-all"
                     >
-                      sdc@cit.edu.in
+                      {SDC_OFFICIAL_EMAIL}
                     </a>
                     <p className="mt-1 text-xs text-inkSoft">
                       For official enquiries, sponsorships, and challenge proposals.
                     </p>
+                    <div className="mt-2.5 flex items-center gap-2">
+                      <a
+                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${SDC_OFFICIAL_EMAIL}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border border-ink bg-white px-2.5 py-0.5 text-[10px] font-black uppercase text-ink shadow-[1px_1px_0_#000] hover:bg-pink transition-colors"
+                      >
+                        <span>Gmail Web</span>
+                        <ExternalLink size={10} />
+                      </a>
+                      <a
+                        href={`mailto:${SDC_OFFICIAL_EMAIL}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-ink bg-white px-2.5 py-0.5 text-[10px] font-black uppercase text-ink shadow-[1px_1px_0_#000] hover:bg-lime transition-colors"
+                      >
+                        <span>Mail App</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
 
                 <button
                   type="button"
-                  onClick={() => copyToClipboard('sdc@cit.edu.in', 'email')}
+                  onClick={() => copyToClipboard(SDC_OFFICIAL_EMAIL, 'email')}
                   className={clsx(
                     'shrink-0 flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1 text-[10px] font-black uppercase transition-all shadow-[2px_2px_0_#000] active:scale-95',
                     copiedField === 'email'
@@ -382,23 +417,117 @@ export function ContactPage() {
               </div>
 
               {formSubmitted ? (
-                <div className="mt-8 rounded-[28px] border-2 border-ink bg-lime/30 p-8 text-center animate-scale-in">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-ink bg-lime shadow-hard">
-                    <CheckCircle2 size={36} className="text-ink" />
+                <div className="mt-6 rounded-[28px] border-2 border-ink bg-lime/20 p-5 sm:p-7 text-center animate-scale-in">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-ink bg-lime shadow-hard">
+                    <CheckCircle2 size={32} className="text-ink" />
                   </div>
-                  <h4 className="mt-5 font-display text-2xl font-black uppercase text-ink">
-                    Message Dispatched!
+
+                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-ink bg-white px-3 py-1 font-mono text-[10px] font-bold text-ink shadow-[2px_2px_0_#000]">
+                    <span className="h-2 w-2 rounded-full bg-lime animate-pulse" />
+                    <span>TARGET: {SDC_OFFICIAL_EMAIL}</span>
+                  </div>
+
+                  <h4 className="mt-3 font-display text-2xl font-black uppercase text-ink">
+                    Message Prepped for SDC!
                   </h4>
-                  <p className="mt-2 text-sm text-inkSoft max-w-sm mx-auto">
-                    Thank you, {name}! Your note has been prepped for the SDC CIT team. We will review it shortly.
+                  <p className="mt-1 text-xs sm:text-sm text-inkSoft max-w-md mx-auto">
+                    Thank you, <strong className="text-ink">{name}</strong>! We triggered your mail client. If it did not launch automatically, choose an option below to deliver directly to <strong className="text-ink">{SDC_OFFICIAL_EMAIL}</strong>:
                   </p>
-                  <div className="mt-6 flex justify-center">
+
+                  {/* Mail Channel Options Grid */}
+                  <div className="mt-5 grid gap-2.5 sm:grid-cols-3 text-left">
+                    {/* Option 1: Gmail Web */}
+                    <a
+                      href={getGmailUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex flex-col justify-between rounded-2xl border-2 border-ink bg-pink p-3.5 shadow-[3px_3px_0_#000] transition-all hover:-translate-y-1 hover:shadow-hard active:translate-y-0"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="pixel text-[9px] text-ink font-bold">OPTION 1</span>
+                        <ExternalLink size={13} className="text-ink transition-transform group-hover:scale-110" />
+                      </div>
+                      <div className="mt-2">
+                        <div className="font-display text-sm font-black uppercase text-ink flex items-center gap-1.5">
+                          <Mail size={14} />
+                          <span>Gmail Web</span>
+                        </div>
+                        <p className="mt-0.5 text-[10px] text-ink/80 leading-tight">
+                          Open pre-filled composer in Gmail browser tab.
+                        </p>
+                      </div>
+                    </a>
+
+                    {/* Option 2: Default System Mail Client */}
+                    <a
+                      href={getMailtoUrl()}
+                      className="group flex flex-col justify-between rounded-2xl border-2 border-ink bg-lime p-3.5 shadow-[3px_3px_0_#000] transition-all hover:-translate-y-1 hover:shadow-hard active:translate-y-0"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="pixel text-[9px] text-ink font-bold">OPTION 2</span>
+                        <Send size={13} className="text-ink transition-transform group-hover:translate-x-0.5" />
+                      </div>
+                      <div className="mt-2">
+                        <div className="font-display text-sm font-black uppercase text-ink flex items-center gap-1.5">
+                          <ExternalLink size={14} />
+                          <span>Default App</span>
+                        </div>
+                        <p className="mt-0.5 text-[10px] text-ink/80 leading-tight">
+                          Launch Outlook, Apple Mail, or system client.
+                        </p>
+                      </div>
+                    </a>
+
+                    {/* Option 3: Copy Prepped Text */}
+                    <button
+                      type="button"
+                      onClick={() => copyToClipboard(getEmailContent().body, 'dispatch-text')}
+                      className="group flex flex-col justify-between rounded-2xl border-2 border-ink bg-sky p-3.5 shadow-[3px_3px_0_#000] transition-all hover:-translate-y-1 hover:shadow-hard active:translate-y-0 text-left"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="pixel text-[9px] text-ink font-bold">OPTION 3</span>
+                        {copiedField === 'dispatch-text' ? (
+                          <Check size={13} strokeWidth={3} className="text-ink" />
+                        ) : (
+                          <Copy size={13} className="text-ink transition-transform group-hover:scale-110" />
+                        )}
+                      </div>
+                      <div className="mt-2">
+                        <div className="font-display text-sm font-black uppercase text-ink flex items-center gap-1.5">
+                          {copiedField === 'dispatch-text' ? <Check size={14} /> : <Copy size={14} />}
+                          <span>{copiedField === 'dispatch-text' ? 'Copied!' : 'Copy Text'}</span>
+                        </div>
+                        <p className="mt-0.5 text-[10px] text-ink/80 leading-tight">
+                          Copy formatted message to paste anywhere.
+                        </p>
+                      </div>
+                    </button>
+                  </div>
+
+                  {/* Message Summary Preview Box */}
+                  <div className="mt-5 text-left rounded-2xl border-2 border-ink bg-cream p-3.5 font-mono text-xs shadow-[2px_2px_0_#000]">
+                    <div className="flex items-center justify-between border-b border-ink/20 pb-2">
+                      <span className="pixel text-[8px] text-inkSoft uppercase">PAYLOAD PREVIEW</span>
+                      <span className="text-[10px] font-bold text-limeDark">TO: {SDC_OFFICIAL_EMAIL}</span>
+                    </div>
+                    <div className="mt-2 space-y-1 text-[11px] text-ink leading-relaxed">
+                      <div><span className="font-bold text-inkSoft">From:</span> {name} &lt;{email}&gt;</div>
+                      <div><span className="font-bold text-inkSoft">Subject:</span> {getEmailContent().subject}</div>
+                      <div className="pt-1.5 text-inkSoft border-t border-ink/10 italic text-[10px] line-clamp-3">
+                        &quot;{message}&quot;
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Reset / Edit Button */}
+                  <div className="mt-5 flex items-center justify-center gap-3">
                     <Button
-                      variant="primary"
+                      variant="ghost"
                       size="sm"
                       onClick={() => setFormSubmitted(false)}
+                      className="border-2 border-ink bg-white font-extrabold uppercase hover:bg-cream"
                     >
-                      Send Another Dispatch
+                      ← Edit or Send Another Message
                     </Button>
                   </div>
                 </div>
@@ -520,24 +649,40 @@ export function ContactPage() {
                   <div className="flex items-center justify-between rounded-xl border border-ink/20 bg-creamDeep px-3 py-2 text-[10px] font-mono text-inkSoft">
                     <span className="flex items-center gap-1.5">
                       <Terminal size={12} className="text-peri" />
-                      <span>ENCODED: {(name + email + message).length} BYTES</span>
+                      <span>TARGET: {SDC_OFFICIAL_EMAIL}</span>
                     </span>
                     <span className="pixel text-[8px] text-limeDark">
                       CIT PROTOCOL READY
                     </span>
                   </div>
 
-                  {/* Submit Button */}
-                  <div className="pt-2">
+                  {/* Submit Button & Direct Dispatch Link */}
+                  <div className="pt-2 space-y-2">
                     <Button
                       variant="primary"
                       size="lg"
+                      type="submit"
                       className="w-full flex items-center justify-center gap-2 group shadow-hard active:translate-x-1 active:translate-y-1 active:shadow-none"
                     >
                       <Sparkles size={16} />
-                      <span>Send Dispatch</span>
+                      <span>Send Dispatch to {SDC_OFFICIAL_EMAIL}</span>
                       <Send size={15} className="transition-transform group-hover:translate-x-1" />
                     </Button>
+
+                    <div className="flex items-center justify-between px-1 text-[11px] text-inkSoft font-medium">
+                      <span>Preferred webmail?</span>
+                      <a
+                        href={getGmailUrl()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-extrabold uppercase text-peri hover:underline cursor-pointer"
+                        title="Open Gmail compose directly"
+                      >
+                        <Mail size={12} />
+                        <span>Open via Gmail</span>
+                        <ExternalLink size={10} />
+                      </a>
+                    </div>
                   </div>
                 </form>
               )}

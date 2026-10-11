@@ -70,10 +70,10 @@
   },
   {
     "route": "/contact",
-    "firstLoadUncompressedJsBytes": 517207,
+    "firstLoadUncompressedJsBytes": 523147,
     "firstLoadChunkPaths": [
       ".next\\static\\chunks\\2mkf6sp8g0-sr.js",
-      ".next\\static\\chunks\\1cffukrccxuhx.js",
+      ".next\\static\\chunks\\0kjm06rg4vqkr.js",
       ".next\\static\\chunks\\2hz8yws_wswjz.js",
       ".next\\static\\chunks\\3srfjz42u14tx.js",
       ".next\\static\\chunks\\3dmm3v_fq28gc.js",
