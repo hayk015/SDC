@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/blog/page": "/blog",
+  "/contact/page": "/contact",
+  "/events/[slug]/page": "/events/[slug]",
+  "/events/page": "/events",
+  "/home/page": "/home",
+  "/page": "/",
+  "/team/page": "/team"
+}

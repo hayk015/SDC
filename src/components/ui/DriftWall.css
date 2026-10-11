@@ -1,0 +1,185 @@
+.drift-wall {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  perspective: var(--dw-perspective, 1200px);
+  perspective-origin: 50% 50%;
+  --dw-tile-w: 240px;
+  --dw-tile-h: 160px;
+  --dw-gap: 20px;
+  --dw-radius: 16px;
+  --dw-lift: 70px;
+  --dw-dim: 0.95;
+  --dw-gray: 0;
+  --dw-overlay: transparent;
+  --dw-edge: 80%;
+  -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 var(--dw-edge), transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 var(--dw-edge), transparent 100%);
+}
+
+.drift-wall__plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: row;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.drift-wall__col {
+  position: relative;
+  width: calc(var(--dw-tile-w) + var(--dw-gap));
+  transform-style: preserve-3d;
+}
+
+.drift-wall__track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.drift-wall__tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: calc(var(--dw-tile-h) + var(--dw-gap));
+  flex: 0 0 auto;
+  outline: none;
+  transform-style: preserve-3d;
+}
+
+.drift-wall__inner {
+  position: absolute;
+  inset: calc(var(--dw-gap) / 2);
+  display: block;
+  border-radius: var(--dw-radius);
+  overflow: hidden;
+  background: #0b0b12;
+  border: 2px solid rgba(0, 0, 0, 0.85);
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.7);
+  opacity: var(--dw-dim);
+  transform: translateZ(0);
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.drift-wall__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(var(--dw-gray)) saturate(1.1) contrast(1.08);
+  transition: filter 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s ease;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Subtle gradient at bottom so captions are readable while photos stay vibrant & bright */
+.drift-wall__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.1) 35%, transparent 65%);
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Caption bar inside each tile */
+.drift-wall__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+  z-index: 2;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+
+.drift-wall__caption-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px 7px;
+  background: rgba(207, 255, 94, 0.95);
+  color: #000;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: 1px solid #000;
+  box-shadow: 1px 1px 0px #000;
+}
+
+.drift-wall__caption-title {
+  color: #FDF7E7;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drift-wall__action-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #FF98F4;
+  margin-top: 3px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Active / Hover State: Magic UI / React Bits Neon Glow */
+.drift-wall__tile.is-active .drift-wall__inner,
+.drift-wall__tile:focus-visible .drift-wall__inner {
+  opacity: 1;
+  transform: translateZ(var(--dw-lift));
+  border-color: #CFFF5E;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.9),
+              0 0 0 2px #CFFF5E,
+              0 0 30px rgba(207, 255, 94, 0.45);
+}
+
+.drift-wall__tile.is-active img,
+.drift-wall__tile:focus-visible img {
+  filter: grayscale(0) saturate(1.15) contrast(1.08);
+  transform: scale(1.06);
+}
+
+.drift-wall__tile.is-active .drift-wall__overlay,
+.drift-wall__tile:focus-visible .drift-wall__overlay {
+  opacity: 0.35;
+}
+
+.drift-wall__tile.is-active .drift-wall__action-hint,
+.drift-wall__tile:focus-visible .drift-wall__action-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-wall__plane,
+  .drift-wall__track {
+    will-change: auto;
+  }
+}

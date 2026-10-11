@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Student Developers Cell at Coimbatore Institute of Technology." />
+    <title>Student Developers Cell - CIT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;900&family=Space+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Student Developers Cell home">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt="" /></span>
+        <span class="brand-copy">
+          <span>Student Developers Cell</span>
+          <small>Coimbatore Institute of Technology</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div class="menu-panel" id="menuPanel" aria-hidden="true">
+      <div class="menu-bg"></div>
+      <div class="menu-topline">
+        <span></span><b>/</b><span>INNOVATION</span><b>/</b><span>COLLABORATION</span>
+      </div>
+      <div class="menu-pagination">
+        <button data-target="index.html">HOME</button>
+        <button data-target="about.html">ABOUT</button>
+        <button data-target="events.html">EVENTS</button>
+        <button data-target="blogs.html">BLOGS</button>
+        <button data-target="team.html">TEAM</button>
+        <button data-target="contact.html">CONTACT</button>
+      </div>
+      <div class="menu-center" id="menuCenter">
+        <span class="menu-center-num" id="menuCenterNum">01</span>
+        <span class="menu-center-label" id="menuCenterLabel">HOME</span>
+      </div>
+      <p class="menu-brief">
+        At Student Developers Cell, we believe in building innovation through collaboration,
+        empowering students with modern technology, and creating a strong ecosystem where
+        ideas become shipped products.
+      </p>
+    </div>
+
+    <main>
+      <section class="hero-stage" aria-label="SDC launch hero">
+        <div id="landingSpacer" class="landing-spacer"></div>
+        <div class="hero-fixed" id="heroFixed">
+          <div class="hero-grid" id="heroGrid"></div>
+          <div class="hero-orbit" id="heroOrbit">
+            <div class="status-chip"><span>STATUS: ACTIVE</span><i></i></div>
+            <div class="loc-chip">
+              <small>LOC_DATA</small>
+              <strong>Coimbatore, IN</strong>
+            </div>
+            <div class="hero-emblem" aria-hidden="true">
+              <span>SDC</span>
+              <b>// CIT</b>
+            </div>
+          </div>
+          <div class="hero-title-wrap" id="heroTitleWrap">
+            <p class="hero-kicker">Student Developers Cell / Coimbatore Institute of Technology</p>
+            <h1><span>BUILDERS</span><span>DEFINE THE FUTURE</span></h1>
+            <p class="hero-subcopy">
+              A student community for coders, creators, and problem-solvers who turn real
+              challenges into shipped products, technical depth, and impact.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell home-about-text">
+        <div class="proximity-text" id="proximityText">
+          <p>
+            We are the <em>Student Developers Cell</em> — a collective of engineers, designers, and thinkers
+            at Coimbatore Institute of Technology who believe that the best way to learn is to
+            <strong>build</strong>. We don't wait for permission to start. We pick a problem, form a squad,
+            write the code, break it, fix it, and ship it. Every workshop becomes a prototype.
+            Every hackathon becomes a portfolio piece. Every conversation becomes a pull request.
+            This is where curiosity turns into craft, and craft turns into impact.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-watermark">SDC</div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html">SDC<span>.</span></a>
+          <p>Student Developers Cell.<br />Where passion meets purpose and learning becomes innovation.</p>
+          <address>Coimbatore Institute of Technology<br />Coimbatore, Tamil Nadu, IN</address>
+        </div>
+        <div>
+          <h3><span>01.</span> CONNECT</h3>
+          <ul>
+            <li><a href="mailto:sdc@citchennai.net">sdc@citchennai.net</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span>02.</span> EXPLORE</h3>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="team.html">Team</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>2026 SDC CIT. All rights reserved.</p>
+        <p>MADE BY STUDENT DEVELOPERS CELL</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

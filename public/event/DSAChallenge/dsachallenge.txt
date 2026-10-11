@@ -1,0 +1,19 @@
+DSA Dusted Challenge
+
+DSA Dusted Challenge was conducted as a follow-up challenge to the DSA Dusted Workshop, giving students an opportunity to put their newly gained knowledge into practice and assess their readiness in Data Structures and Algorithms.
+
+The challenge focused on problem-solving, coding, algorithmic thinking and competitive programming skills. Students were given DSA-based coding and problem-solving challenges that encouraged them to apply concepts they had learned and evaluate their ability to solve problems independently.
+
+The activity also emphasized time management, logical thinking, optimization and solution evaluation, helping participants understand their current strengths and identify areas where they needed further practice.
+
+Key Highlights
+DSA-based coding and problem-solving challenges
+Practical application of DSA concepts
+Evaluation of students' problem-solving abilities
+Focus on algorithm design and optimization
+Encouragement of competitive programming skills
+Improving logical and analytical thinking
+Developing better time-management skills while solving problems
+Opportunity for students to assess their DSA preparation
+
+The DSA Dusted Challenge served as a practical continuation of the workshop, transforming the concepts discussed during the session into a hands-on challenge and encouraging students to test their skills, identify gaps, and continue improving through practice.

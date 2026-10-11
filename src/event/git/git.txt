@@ -1,0 +1,28 @@
+Git & Production Deployment Workshop
+
+The Git & Production Deployment Workshop  conducted by the Technical Consultants of the Student Developers Cell (SDC), Coimbatore Institute of Technology — Hayakreev V. R and Vijayakanth K.
+
+ The session was designed to introduce students to practical version control and modern software deployment workflows, helping them understand how developers manage code, collaborate on projects and move applications from local development to production.
+The workshop covered the fundamentals of Git and GitHub, including repository creation, tracking changes, staging and committing code, connecting local projects to remote repositories and managing branches. Students were also introduced to collaborative development practices such as branching, merging and resolving merge conflicts, along with techniques for maintaining and tracking project history.
+
+The session further connected Git workflows with production deployment, demonstrating how changes made locally can be committed and pushed to GitHub, detected by a deployment platform and ultimately deployed as a live application.
+
+ This gave students a practical understanding of the journey from local development to a live production environment.
+
+Key Highlights
+Git & GitHub fundamentals
+Version control and repository management
+Essential Git commands and workflows
+Staging, committing, and pushing changes
+Branching, merging, and conflict resolution
+Project history, revert, restore, and stash
+.gitignore and repository best practices
+GitHub authentication and SSH
+Git-to-production deployment workflow
+Automated redeployment and troubleshooting
+Collaborative software development practices
+
+Workshop Resource
+Participants were provided with a Git Commands Workshop Cheat Sheet to help them revise the commands and workflows covered during the session.
+
+Overall, the workshop provided students with a practical understanding of how version control, collaboration, and production deployment come together in a real-world software development workflow. By connecting Git commands with an actual deployment lifecycle, the session helped participants gain confidence in managing projects from local development to a live application.

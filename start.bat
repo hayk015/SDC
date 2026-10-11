@@ -1,0 +1,3 @@
+@echo off
+echo Starting SDC Website (Next.js)...
+npm run dev

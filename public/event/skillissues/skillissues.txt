@@ -1,0 +1,18 @@
+Skill Issues Event
+
+The Skill Issues event was an energetic, interactive technical and problem-solving competition organized by the Student Developers Cell (SDC), Coimbatore Institute of Technology. Designed with a fun, engaging premise, the event challenged students to confront and overcome their "skill issues" through rapid-fire problem solving, logical puzzles, code debugging, and aptitude challenges under tight time constraints.
+
+Held in a packed hall with live countdown timers and collaborative seating, students worked in teams to solve rounds of algorithmic puzzles, predict tricky code outputs, debug broken snippets, and test their quantitative and computational thinking. The atmosphere was competitive yet supportive, encouraging participants to test their limits and collaborate effectively.
+
+Key Highlights
+
+- High-energy, timed technical problem-solving and aptitude rounds
+- Live countdown timer challenges pushing rapid logical deduction
+- Code debugging, syntax correction, and tricky output prediction
+- Collaborative team dynamics and peer brainstorming
+- Engaging, lighthearted format removing fear of technical assessments
+- Active participation across multiple engineering disciplines and years
+
+Outcome
+
+The Skill Issues competition successfully demystified technical assessment patterns and helped participants identify their strengths and areas for improvement. By turning tricky coding concepts and algorithmic puzzles into an exciting gamified contest, the event inspired students to embrace continuous practice, level up their programming skills, and build confidence for upcoming placements and hackathons.

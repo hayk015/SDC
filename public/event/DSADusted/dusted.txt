@@ -1,0 +1,22 @@
+DSA Dusted workshop 
+
+DSA Dusted was an interactive and career-focused workshop designed to help students build a strong foundation in Data Structures and Algorithms (DSA) and understand how effective DSA preparation can open opportunities in software engineering.
+
+The workshop featured Kaviselvan S. J., a final-year B.E. CSE student and Software Engineering Intern at Aqfer and Dhinesh Raj A., a final-year B.E. CSE student and Software Development Engineer at Visa. With experience solving 1,000+ LeetCode problems, both speakers shared practical insights into DSA preparation, problem-solving strategies and their journey toward software engineering roles.
+
+The session covered how to begin learning DSA, which concepts to prioritize and how to build a consistent practice routine. The speakers also introduced students to useful online platforms for daily coding practice and explained how regularly solving problems can improve logical thinking and problem-solving abilities.
+
+A key part of the workshop focused on technical interviews and placement preparation. The speakers discussed how DSA is evaluated during recruitment processes, how to approach coding problems under interview conditions and how they prepared for and tackled DSA problems during their own interview journeys.
+
+Through their personal experiences, the speakers highlighted that mastering DSA is not about solving problems overnight, but about consistent practice, learning from mistakes, understanding patterns, and gradually improving problem-solving skills.
+
+Key Takeaways
+How to start learning DSA from the fundamentals
+Building a consistent daily DSA practice routine
+Platforms and resources for solving coding problems
+Understanding common DSA patterns and problem-solving approaches
+Preparing for coding assessments and technical interviews
+Insights into software engineering recruitment processes
+Learning from the speakers' personal interview experiences
+Understanding the importance of consistent problem-solving through 1,000+ LeetCode problems solved
+DSA Dusted gave students a practical roadmap to approach DSA with confidence, combining foundational concepts, daily practice strategies, and real-world insights from speakers who have successfully navigated the path toward software engineering careers.
