@@ -2558,6 +2558,7 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/clsx/dist/clsx.mjs [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Lanyard$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/Lanyard.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanyardScheduler$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/context/LanyardScheduler.tsx [app-client] (ecmascript)");
 ;
@@ -2566,7 +2567,20 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
 const sdcLogoUrl = '/images/logo.png';
+function hexToRgba(hex, alpha = 1) {
+    if (!hex) return `rgba(0,0,0,${alpha})`;
+    let h = hex.replace('#', '');
+    if (h.length === 3) {
+        h = h.split('').map((c)=>c + c).join('');
+    }
+    const int = parseInt(h.slice(0, 6), 16) || 0;
+    const r = int >> 16 & 255;
+    const g = int >> 8 & 255;
+    const b = int & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
 // ─── Division → accent colour ────────────────────────────────────────────────
 const DIVISION_COLORS = {
     'Staff Advisors': {
@@ -2803,8 +2817,10 @@ function MemberLanyardCard({ member, onClick }) {
     const [backUrl, setBackUrl] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     const [prewarmed, setPrewarmed] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [inView, setInView] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [isHovered, setIsHovered] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const canvasRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const containerRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const { activeRowTop, setActiveRowTop } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanyardScheduler$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useActiveRow"])();
     // ── Pre-warm canvas ID card textures ahead of arrival ──────────────────────
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "MemberLanyardCard.useEffect": ()=>{
@@ -2819,14 +2835,13 @@ function MemberLanyardCard({ member, onClick }) {
             })["MemberLanyardCard.useEffect"];
         }
     }["MemberLanyardCard.useEffect"], []);
-    // ── Track viewport visibility for the 4-slot scheduler ─────────────────────
-    // Releases slot as soon as it leaves the viewport so the next 4 cards play!
+    // ── Track viewport visibility ──────────────────────────────────────────────
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "MemberLanyardCard.useEffect": ()=>{
             const observer = new IntersectionObserver({
                 "MemberLanyardCard.useEffect": ([e])=>setInView(e.isIntersecting)
             }["MemberLanyardCard.useEffect"], {
-                rootMargin: '20px 0px 20px 0px'
+                rootMargin: '40px 0px 40px 0px'
             });
             if (containerRef.current) observer.observe(containerRef.current);
             return ({
@@ -2834,8 +2849,6 @@ function MemberLanyardCard({ member, onClick }) {
             })["MemberLanyardCard.useEffect"];
         }
     }["MemberLanyardCard.useEffect"], []);
-    // ── Claim a slot from the scheduler (MAX 4 at a time) ──────────────────────
-    const hasSlot = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanyardScheduler$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanyardSlot"])(member.id, inView);
     // ── Draw canvas ID card (once, lazily) ────────────────────────────────────
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "MemberLanyardCard.useEffect": ()=>{
@@ -2897,152 +2910,196 @@ function MemberLanyardCard({ member, onClick }) {
         prewarmed,
         frontUrl
     ]);
+    const colors = getColors(member.division);
     const strapColor = STRAP_COLORS[member.division] || '#111111';
+    const getDocTop = ()=>{
+        if (!containerRef.current) return null;
+        return Math.round(containerRef.current.getBoundingClientRect().top + window.scrollY);
+    };
+    const handleMouseEnter = ()=>{
+        setIsHovered(true);
+        const top = getDocTop();
+        if (top !== null) {
+            setActiveRowTop(top);
+        }
+    };
+    const handleMouseLeave = ()=>{
+        setIsHovered(false);
+    };
+    const handleTouchStart = ()=>{
+        const top = getDocTop();
+        if (top !== null) {
+            setActiveRowTop(top);
+        }
+    };
+    // Row matching: check if this card belongs to the currently hovered horizontal row
+    const myDocTop = containerRef.current ? Math.round(containerRef.current.getBoundingClientRect().top + window.scrollY) : null;
+    const isRowActive = activeRowTop !== null && myDocTop !== null ? Math.abs(myDocTop - activeRowTop) < 35 : false;
+    // Play lanyard effect for cards in the active row while in viewport
+    const isLanyardActive = inView && (isHovered || isRowActive);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         ref: containerRef,
         onClick: onClick,
-        className: "group cursor-pointer relative rounded-2xl border-2 border-ink bg-ink/5 shadow-hard-soft hover:shadow-hard transition-all overflow-hidden",
+        onMouseEnter: handleMouseEnter,
+        onMouseLeave: handleMouseLeave,
+        onTouchStart: handleTouchStart,
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])("group cursor-pointer relative rounded-2xl border-2 border-ink shadow-hard-soft hover:shadow-hard transition-all duration-300 overflow-hidden", isLanyardActive ? "bg-[#0B0E17]" : "bg-white"),
         children: [
-            hasSlot && frontUrl && backUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            isLanyardActive && frontUrl && backUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                style: {
+                    width: '100%',
+                    height: 440,
+                    background: `radial-gradient(circle at 50% 40%, ${hexToRgba(colors.accent, 0.32)} 0%, ${hexToRgba(colors.bg, 0.16)} 45%, #0B0E17 80%)`
+                },
+                className: "relative overflow-hidden transition-all duration-300",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "absolute inset-0 pointer-events-none opacity-20",
+                        style: {
+                            backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px)',
+                            backgroundSize: '16px 16px'
+                        }
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
+                        lineNumber: 338,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "absolute top-0 left-1/2 -translate-x-1/2 z-10 pointer-events-none",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "h-2 w-12 rounded-b-md border-b-2 border-x-2 border-ink bg-slate-900/90 shadow-xs"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
+                            lineNumber: 348,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
+                        lineNumber: 347,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Lanyard$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                        frontImage: frontUrl,
+                        backImage: backUrl,
+                        imageFit: "cover",
+                        cardColor: "#F5F0E8",
+                        orientation: "portrait",
+                        finish: "glossy",
+                        cornerRadius: 0.15,
+                        size: 0.72,
+                        anchor: "center",
+                        strapLength: 0.38,
+                        strapColor: strapColor,
+                        strapWidth: 0.55,
+                        metal: "silver",
+                        gravity: 1.25,
+                        damping: 0.52,
+                        elasticity: 0.5,
+                        breeze: 0.08,
+                        interactive: true,
+                        intro: true
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
+                        lineNumber: 352,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "absolute bottom-2.5 inset-x-3 flex items-center justify-between pointer-events-none z-10",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "pixel text-[8.5px] font-bold text-white/50 tracking-wider",
+                                children: member.id
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
+                                lineNumber: 376,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "pixel text-[8px] font-bold text-white/80 tracking-wider flex items-center gap-1.5 bg-black/60 px-2 py-0.5 rounded-full border border-white/20 backdrop-blur-xs shadow-xs",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "h-1.5 w-1.5 rounded-full animate-ping",
+                                        style: {
+                                            backgroundColor: colors.accent
+                                        }
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
+                                        lineNumber: 380,
+                                        columnNumber: 15
+                                    }, this),
+                                    "DRAG BADGE"
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
+                                lineNumber: 379,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
+                        lineNumber: 375,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
+                lineNumber: 329,
+                columnNumber: 9
+            }, this) : /*
+         * Static ID card preview while resting or outside active row
+         */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 style: {
                     width: '100%',
                     height: 440
                 },
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Lanyard$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                    frontImage: frontUrl,
-                    backImage: backUrl,
-                    imageFit: "cover",
-                    cardColor: "#F5F0E8",
-                    orientation: "portrait",
-                    finish: "glossy",
-                    cornerRadius: 0.15,
-                    size: 0.72,
-                    anchor: "center",
-                    strapLength: 0.38,
-                    strapColor: strapColor,
-                    strapWidth: 0.55,
-                    metal: "silver",
-                    gravity: 1.25,
-                    damping: 0.52,
-                    elasticity: 0.5,
-                    breeze: 0.08,
-                    interactive: true,
-                    intro: true
+                className: "relative flex items-center justify-center p-5 bg-creamDeep/35 transition-colors duration-300",
+                children: frontUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                    src: frontUrl,
+                    alt: `${member.name} ID Card`,
+                    loading: "lazy",
+                    className: "max-h-full max-w-full rounded-[14px] border-2 border-ink shadow-hard object-contain transition-transform duration-300 group-hover:scale-102"
                 }, void 0, false, {
                     fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                    lineNumber: 275,
-                    columnNumber: 11
-                }, this)
-            }, void 0, false, {
-                fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                lineNumber: 274,
-                columnNumber: 9
-            }, this) : /*
-         * ─ CSS FLIP CARD (fallback) ────────────────────────────────────────
-         * Zero WebGL. Smooth GPU-composited CSS 3-D flip on hover.
-         * Shows front face at rest → back face on hover.
-         */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                style: {
-                    width: '100%',
-                    height: 440,
-                    perspective: '1000px'
-                },
-                className: "relative",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    style: {
-                        width: '100%',
-                        height: '100%',
-                        transformStyle: 'preserve-3d',
-                        transition: 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)'
-                    },
-                    className: "relative group-hover:[transform:rotateY(180deg)]",
+                    lineNumber: 397,
+                    columnNumber: 13
+                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "flex flex-col items-center gap-3",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            style: {
-                                backfaceVisibility: 'hidden',
-                                WebkitBackfaceVisibility: 'hidden'
-                            },
-                            className: "absolute inset-0 flex items-center justify-center p-5",
-                            children: frontUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                src: frontUrl,
-                                alt: `${member.name} ID Card`,
-                                loading: "lazy",
-                                className: "max-h-full max-w-full rounded-[14px] border-2 border-ink shadow-hard object-contain"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                                lineNumber: 322,
-                                columnNumber: 17
-                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-col items-center gap-3",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "h-16 w-16 rounded-full border-2 border-ink bg-creamDeep animate-pulse"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                                        lineNumber: 330,
-                                        columnNumber: 19
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "pixel text-[9px] text-ink/40",
-                                        children: "LOADING..."
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                                        lineNumber: 331,
-                                        columnNumber: 19
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                                lineNumber: 329,
-                                columnNumber: 17
-                            }, this)
+                            className: "h-16 w-16 rounded-full border-2 border-ink bg-creamDeep animate-pulse"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                            lineNumber: 317,
-                            columnNumber: 13
+                            lineNumber: 405,
+                            columnNumber: 15
                         }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            style: {
-                                backfaceVisibility: 'hidden',
-                                WebkitBackfaceVisibility: 'hidden',
-                                transform: 'rotateY(180deg)'
-                            },
-                            className: "absolute inset-0 flex items-center justify-center p-5",
-                            children: backUrl && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                src: backUrl,
-                                alt: `${member.name} ID Card Back`,
-                                loading: "lazy",
-                                className: "max-h-full max-w-full rounded-[14px] border-2 border-ink shadow-hard object-contain"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                                lineNumber: 346,
-                                columnNumber: 17
-                            }, this)
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "pixel text-[9px] text-ink/40",
+                            children: "LOADING..."
                         }, void 0, false, {
                             fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                            lineNumber: 337,
-                            columnNumber: 13
+                            lineNumber: 406,
+                            columnNumber: 15
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                    lineNumber: 307,
-                    columnNumber: 11
+                    lineNumber: 404,
+                    columnNumber: 13
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                lineNumber: 303,
+                lineNumber: 392,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "bg-cream px-3 py-2.5 border-t-2 border-ink",
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])("px-3 py-2.5 border-t-2 border-ink transition-colors duration-300", isLanyardActive ? "bg-creamDeep text-ink" : "bg-cream text-ink"),
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
                         className: "font-display text-sm font-black uppercase tracking-tight text-ink group-hover:text-peri transition-colors leading-snug line-clamp-1",
                         children: member.name
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                        lineNumber: 360,
+                        lineNumber: 419,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3050,7 +3107,7 @@ function MemberLanyardCard({ member, onClick }) {
                         children: member.role
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                        lineNumber: 363,
+                        lineNumber: 422,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3058,25 +3115,25 @@ function MemberLanyardCard({ member, onClick }) {
                         children: member.division
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                        lineNumber: 364,
+                        lineNumber: 423,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-                lineNumber: 359,
+                lineNumber: 413,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ui/MemberLanyardCard.tsx",
-        lineNumber: 263,
+        lineNumber: 312,
         columnNumber: 5
     }, this);
 }
-_s(MemberLanyardCard, "9L5DLo1O/0j3JRn+ltu7T7DFOGw=", false, function() {
+_s(MemberLanyardCard, "NMZJAnkj3oKoNwZ3yg5OgK5+mCc=", false, function() {
     return [
-        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanyardScheduler$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanyardSlot"]
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanyardScheduler$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useActiveRow"]
     ];
 });
 _c = MemberLanyardCard;
@@ -3288,6 +3345,8 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 __turbopack_context__.s([
     "LanyardSchedulerProvider",
     ()=>LanyardSchedulerProvider,
+    "useActiveRow",
+    ()=>useActiveRow,
     "useLanyardSlot",
     ()=>useLanyardSlot
 ]);
@@ -3304,13 +3363,14 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
  * • The next 4 visible cards claim the freed slots and play their Lanyards!
  */ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 ;
-var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature();
+var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature(), _s2 = __turbopack_context__.k.signature();
 "use client";
 ;
-const MAX_ACTIVE = 8; // allows all visible member cards on screen (up to 2 full rows) to play simultaneously
+const MAX_ACTIVE = 12; // allows all visible member cards on screen (up to 3 full rows) to play simultaneously
 const Ctx = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createContext"])(null);
 function LanyardSchedulerProvider({ children }) {
     _s();
+    const [activeRowTop, setActiveRowTop] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const activeRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(new Set());
     const listenersRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(new Set());
     const notify = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
@@ -3351,6 +3411,8 @@ function LanyardSchedulerProvider({ children }) {
     ]);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Ctx.Provider, {
         value: {
+            activeRowTop,
+            setActiveRowTop,
             acquire,
             release,
             subscribe
@@ -3358,14 +3420,23 @@ function LanyardSchedulerProvider({ children }) {
         children: children
     }, void 0, false, {
         fileName: "[project]/src/context/LanyardScheduler.tsx",
-        lineNumber: 66,
+        lineNumber: 71,
         columnNumber: 5
     }, this);
 }
-_s(LanyardSchedulerProvider, "oDrH9KtK7q4pJxO7oVb2GZ0XYYQ=");
+_s(LanyardSchedulerProvider, "GV2Gu/h1cDcDMSTWwyWYVFlNePo=");
 _c = LanyardSchedulerProvider;
-function useLanyardSlot(id, inView) {
+function useActiveRow() {
     _s1();
+    const ctx = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useContext"])(Ctx);
+    return {
+        activeRowTop: ctx?.activeRowTop ?? null,
+        setActiveRowTop: ctx?.setActiveRowTop ?? (()=>{})
+    };
+}
+_s1(useActiveRow, "/dMy7t63NXD4eYACoT93CePwGrg=");
+function useLanyardSlot(id, inView) {
+    _s2();
     const ctx = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useContext"])(Ctx);
     const [hasSlot, setHasSlot] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
@@ -3412,7 +3483,7 @@ function useLanyardSlot(id, inView) {
     ]);
     return hasSlot;
 }
-_s1(useLanyardSlot, "DR0KJ/gDjkmQHAU5qaeHZU7/b9A=");
+_s2(useLanyardSlot, "DR0KJ/gDjkmQHAU5qaeHZU7/b9A=");
 var _c;
 __turbopack_context__.k.register(_c, "LanyardSchedulerProvider");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
@@ -4266,7 +4337,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanyardSch
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useScrollReveal$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/hooks/useScrollReveal.ts [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$NavigationContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/context/NavigationContext.tsx [app-client] (ecmascript)");
 ;
-var _s = __turbopack_context__.k.signature();
+var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature();
 "use client";
 ;
 ;
@@ -4354,10 +4425,44 @@ const FILTER_CATEGORIES = [
             'Head of Public Relations',
             'The Public Relations Team'
         ]
+    },
+    {
+        id: 'Program Managers',
+        label: 'Program Managers',
+        matches: [
+            'Head of Program Management',
+            'The Program Managers'
+        ]
     }
 ];
-function TeamPage() {
+function TeamCardGrid({ members, onMemberClick }) {
     _s();
+    const { setActiveRowTop } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanyardScheduler$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useActiveRow"])();
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        onMouseLeave: ()=>setActiveRowTop(null),
+        className: "grid gap-5 sm:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+        children: members.map((member)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$MemberLanyardCard$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MemberLanyardCard"], {
+                member: member,
+                onClick: ()=>onMemberClick(member)
+            }, member.id, false, {
+                fileName: "[project]/src/page-components/TeamPage.tsx",
+                lineNumber: 58,
+                columnNumber: 9
+            }, this))
+    }, void 0, false, {
+        fileName: "[project]/src/page-components/TeamPage.tsx",
+        lineNumber: 53,
+        columnNumber: 5
+    }, this);
+}
+_s(TeamCardGrid, "VKal/Ho9ok5tnS5HxQ9vGrO21aU=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanyardScheduler$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useActiveRow"]
+    ];
+});
+_c = TeamCardGrid;
+function TeamPage() {
+    _s1();
     const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('All');
     const [activeCubeMember, setActiveCubeMember] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const { ref, isVisible } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useScrollReveal$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useScrollReveal"])();
@@ -4431,7 +4536,7 @@ function TeamPage() {
                                         children: "SDC CIT / 2025–2026 TEAM DIRECTORY"
                                     }, void 0, false, {
                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                        lineNumber: 92,
+                                        lineNumber: 117,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -4440,7 +4545,7 @@ function TeamPage() {
                                             "The",
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                lineNumber: 97,
+                                                lineNumber: 122,
                                                 columnNumber: 15
                                             }, this),
                                             "Builders",
@@ -4449,13 +4554,13 @@ function TeamPage() {
                                                 children: "."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                lineNumber: 98,
+                                                lineNumber: 123,
                                                 columnNumber: 23
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                        lineNumber: 95,
+                                        lineNumber: 120,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4463,7 +4568,7 @@ function TeamPage() {
                                         children: "Meet the minds and hands behind the code, hackathons, design systems, and workshops at Student Developers Cell."
                                     }, void 0, false, {
                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                        lineNumber: 100,
+                                        lineNumber: 125,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4479,12 +4584,12 @@ function TeamPage() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                    lineNumber: 105,
+                                                    lineNumber: 130,
                                                     columnNumber: 17
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                lineNumber: 104,
+                                                lineNumber: 129,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4492,19 +4597,19 @@ function TeamPage() {
                                                 children: "Open Source & Innovation"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                lineNumber: 107,
+                                                lineNumber: 132,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                        lineNumber: 103,
+                                        lineNumber: 128,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                lineNumber: 91,
+                                lineNumber: 116,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4517,21 +4622,21 @@ function TeamPage() {
                                             className: "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 animate-float"
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/TeamPage.tsx",
-                                            lineNumber: 115,
+                                            lineNumber: 140,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "absolute right-5 top-5 h-8 w-8 rounded-full border-[3px] border-ink bg-pink animate-pulse-soft"
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/TeamPage.tsx",
-                                            lineNumber: 119,
+                                            lineNumber: 144,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "absolute bottom-5 left-5 h-7 w-7 rounded-full border-[3px] border-ink bg-cream animate-pulse-soft"
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/TeamPage.tsx",
-                                            lineNumber: 120,
+                                            lineNumber: 145,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$PixelArt$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PixelSpark"], {
@@ -4540,7 +4645,7 @@ function TeamPage() {
                                             className: "absolute right-8 bottom-8 animate-pulse-soft"
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/TeamPage.tsx",
-                                            lineNumber: 121,
+                                            lineNumber: 146,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4550,12 +4655,12 @@ function TeamPage() {
                                                 children: "PEOPLE OF SDC"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                lineNumber: 123,
+                                                lineNumber: 148,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/TeamPage.tsx",
-                                            lineNumber: 122,
+                                            lineNumber: 147,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4569,12 +4674,12 @@ function TeamPage() {
                                                         className: "h-full w-full object-contain"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                        lineNumber: 127,
+                                                        lineNumber: 152,
                                                         columnNumber: 19
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                    lineNumber: 126,
+                                                    lineNumber: 151,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4582,35 +4687,35 @@ function TeamPage() {
                                                     children: "CIT SDC"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                    lineNumber: 129,
+                                                    lineNumber: 154,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/page-components/TeamPage.tsx",
-                                            lineNumber: 125,
+                                            lineNumber: 150,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/page-components/TeamPage.tsx",
-                                    lineNumber: 114,
+                                    lineNumber: 139,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                lineNumber: 113,
+                                lineNumber: 138,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                        lineNumber: 90,
+                        lineNumber: 115,
                         columnNumber: 9
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/page-components/TeamPage.tsx",
-                    lineNumber: 89,
+                    lineNumber: 114,
                     columnNumber: 7
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -4626,7 +4731,7 @@ function TeamPage() {
                                         children: "FILTER:"
                                     }, void 0, false, {
                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                        lineNumber: 140,
+                                        lineNumber: 165,
                                         columnNumber: 13
                                     }, this),
                                     FILTER_CATEGORIES.map((cat)=>{
@@ -4638,14 +4743,14 @@ function TeamPage() {
                                             children: cat.label
                                         }, cat.id, false, {
                                             fileName: "[project]/src/page-components/TeamPage.tsx",
-                                            lineNumber: 144,
+                                            lineNumber: 169,
                                             columnNumber: 17
                                         }, this);
                                     })
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                lineNumber: 139,
+                                lineNumber: 164,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4658,23 +4763,23 @@ function TeamPage() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/page-components/TeamPage.tsx",
-                                    lineNumber: 162,
+                                    lineNumber: 187,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                lineNumber: 161,
+                                lineNumber: 186,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                        lineNumber: 138,
+                        lineNumber: 163,
                         columnNumber: 9
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/page-components/TeamPage.tsx",
-                    lineNumber: 137,
+                    lineNumber: 162,
                     columnNumber: 7
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -4683,19 +4788,12 @@ function TeamPage() {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             ref: ref,
                             className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])('reveal', isVisible && 'visible'),
-                            children: selectedCategory === 'All' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "grid gap-5 sm:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
-                                children: allOrderedMembers.map((member)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$MemberLanyardCard$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MemberLanyardCard"], {
-                                        member: member,
-                                        onClick: ()=>setActiveCubeMember(member)
-                                    }, member.id, false, {
-                                        fileName: "[project]/src/page-components/TeamPage.tsx",
-                                        lineNumber: 176,
-                                        columnNumber: 17
-                                    }, this))
+                            children: selectedCategory === 'All' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TeamCardGrid, {
+                                members: allOrderedMembers,
+                                onMemberClick: setActiveCubeMember
                             }, void 0, false, {
                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                lineNumber: 174,
+                                lineNumber: 199,
                                 columnNumber: 13
                             }, this) : /* Filtered view: group by matching divisions */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 children: groupedSections.map((section)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4712,7 +4810,7 @@ function TeamPage() {
                                                                 children: section.division
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                                lineNumber: 190,
+                                                                lineNumber: 210,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4724,13 +4822,13 @@ function TeamPage() {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                                lineNumber: 193,
+                                                                lineNumber: 213,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                        lineNumber: 189,
+                                                        lineNumber: 209,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4738,44 +4836,37 @@ function TeamPage() {
                                                         children: "SDC CIT DIRECTORY"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                        lineNumber: 197,
+                                                        lineNumber: 217,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                lineNumber: 188,
+                                                lineNumber: 208,
                                                 columnNumber: 19
                                             }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "grid gap-5 sm:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
-                                                children: section.members.map((member)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$MemberLanyardCard$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MemberLanyardCard"], {
-                                                        member: member,
-                                                        onClick: ()=>setActiveCubeMember(member)
-                                                    }, member.id, false, {
-                                                        fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                        lineNumber: 204,
-                                                        columnNumber: 23
-                                                    }, this))
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TeamCardGrid, {
+                                                members: section.members,
+                                                onMemberClick: setActiveCubeMember
                                             }, void 0, false, {
                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                lineNumber: 202,
+                                                lineNumber: 222,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, section.division, true, {
                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                        lineNumber: 187,
+                                        lineNumber: 207,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                lineNumber: 185,
+                                lineNumber: 205,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/page-components/TeamPage.tsx",
-                            lineNumber: 171,
+                            lineNumber: 196,
                             columnNumber: 9
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4790,7 +4881,7 @@ function TeamPage() {
                                                 children: "CALL FOR BUILDERS"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                lineNumber: 221,
+                                                lineNumber: 236,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -4798,7 +4889,7 @@ function TeamPage() {
                                                 children: "Want to build with us?"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                lineNumber: 222,
+                                                lineNumber: 237,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4806,13 +4897,13 @@ function TeamPage() {
                                                 children: "We recruit builders, designers, organizers, and curious makers every semester. Say hello or submit an enquiry!"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                                lineNumber: 225,
+                                                lineNumber: 240,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                        lineNumber: 220,
+                                        lineNumber: 235,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -4822,24 +4913,24 @@ function TeamPage() {
                                         children: "Get in Touch"
                                     }, void 0, false, {
                                         fileName: "[project]/src/page-components/TeamPage.tsx",
-                                        lineNumber: 229,
+                                        lineNumber: 244,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/page-components/TeamPage.tsx",
-                                lineNumber: 219,
+                                lineNumber: 234,
                                 columnNumber: 11
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/page-components/TeamPage.tsx",
-                            lineNumber: 218,
+                            lineNumber: 233,
                             columnNumber: 9
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/page-components/TeamPage.tsx",
-                    lineNumber: 170,
+                    lineNumber: 195,
                     columnNumber: 7
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$MemberCubeModal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MemberCubeModal"], {
@@ -4847,30 +4938,31 @@ function TeamPage() {
                     onClose: ()=>setActiveCubeMember(null)
                 }, void 0, false, {
                     fileName: "[project]/src/page-components/TeamPage.tsx",
-                    lineNumber: 241,
+                    lineNumber: 256,
                     columnNumber: 7
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/page-components/TeamPage.tsx",
-            lineNumber: 87,
+            lineNumber: 112,
             columnNumber: 5
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/page-components/TeamPage.tsx",
-        lineNumber: 86,
+        lineNumber: 111,
         columnNumber: 5
     }, this);
 }
-_s(TeamPage, "/n3l74oXw3vAryBsUTI0lXelVos=", false, function() {
+_s1(TeamPage, "/n3l74oXw3vAryBsUTI0lXelVos=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useScrollReveal$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useScrollReveal"],
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$NavigationContext$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useNavigation"]
     ];
 });
-_c = TeamPage;
-var _c;
-__turbopack_context__.k.register(_c, "TeamPage");
+_c1 = TeamPage;
+var _c, _c1;
+__turbopack_context__.k.register(_c, "TeamCardGrid");
+__turbopack_context__.k.register(_c1, "TeamPage");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }

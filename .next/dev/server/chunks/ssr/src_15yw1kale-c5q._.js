@@ -1480,7 +1480,7 @@ const ElectricBorder = ({ children, color = '#5227FF', speed = 1, chaos = 0.12, 
             const progress = (distance - accumulated) / cornerArc;
             return getCornerPoint(left + radius, top + height - radius, radius, Math.PI / 2, Math.PI / 2, progress);
         }
-        accumulated += straightWidth;
+        accumulated += cornerArc;
         if (distance <= accumulated + straightHeight) {
             const progress = (distance - accumulated) / straightHeight;
             return {

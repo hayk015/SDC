@@ -6,7 +6,7 @@ import { PixelHeart, PixelSpark } from '../components/ui/PixelArt'
 import { Button } from '../components/ui/Button'
 import { MemberCubeModal } from '../components/ui/MemberCubeModal'
 import { MemberLanyardCard } from '../components/ui/MemberLanyardCard'
-import { LanyardSchedulerProvider } from '../context/LanyardScheduler'
+import { LanyardSchedulerProvider, useActiveRow } from '../context/LanyardScheduler'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useNavigation } from '../context/NavigationContext'
 const sdcLogo = '/images/logo.png'
@@ -38,7 +38,32 @@ const FILTER_CATEGORIES = [
   { id: 'Technical', label: 'Technical', matches: ['Heads of Technical Management', 'Technical Consultants'] },
   { id: 'Design', label: 'Design', matches: ['Head of Design', 'Designers'] },
   { id: 'Public Relations', label: 'Public Relations', matches: ['External Affairs Lead', 'Head of Public Relations', 'The Public Relations Team'] },
+  { id: 'Program Managers', label: 'Program Managers', matches: ['Head of Program Management', 'The Program Managers'] },
 ]
+
+function TeamCardGrid({
+  members,
+  onMemberClick,
+}: {
+  members: TeamMember[]
+  onMemberClick: (m: TeamMember) => void
+}) {
+  const { setActiveRowTop } = useActiveRow()
+  return (
+    <div
+      onMouseLeave={() => setActiveRowTop(null)}
+      className="grid gap-5 sm:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+    >
+      {members.map((member) => (
+        <MemberLanyardCard
+          key={member.id}
+          member={member}
+          onClick={() => onMemberClick(member)}
+        />
+      ))}
+    </div>
+  )
+}
 
 export function TeamPage() {
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -171,15 +196,10 @@ export function TeamPage() {
         <div ref={ref} className={clsx('reveal', isVisible && 'visible')}>
           {/* "All" view: show every member in one unified grid without split headers */}
           {selectedCategory === 'All' ? (
-            <div className="grid gap-5 sm:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {allOrderedMembers.map((member) => (
-                <MemberLanyardCard
-                  key={member.id}
-                  member={member}
-                  onClick={() => setActiveCubeMember(member)}
-                />
-              ))}
-            </div>
+            <TeamCardGrid
+              members={allOrderedMembers}
+              onMemberClick={setActiveCubeMember}
+            />
           ) : (
             /* Filtered view: group by matching divisions */
             <div>
@@ -199,15 +219,10 @@ export function TeamPage() {
                     </span>
                   </div>
 
-                  <div className="grid gap-5 sm:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {section.members.map((member) => (
-                      <MemberLanyardCard
-                        key={member.id}
-                        member={member}
-                        onClick={() => setActiveCubeMember(member)}
-                      />
-                    ))}
-                  </div>
+                  <TeamCardGrid
+                    members={section.members}
+                    onMemberClick={setActiveCubeMember}
+                  />
                 </div>
               ))}
             </div>

@@ -116,7 +116,7 @@ const ElectricBorder = ({ children, color = '#5227FF', speed = 1, chaos = 0.12, 
             const progress = (distance - accumulated) / cornerArc;
             return getCornerPoint(left + radius, top + height - radius, radius, Math.PI / 2, Math.PI / 2, progress);
         }
-        accumulated += straightWidth;
+        accumulated += cornerArc;
         if (distance <= accumulated + straightHeight) {
             const progress = (distance - accumulated) / straightHeight;
             return {
@@ -544,7 +544,7 @@ const SDC_BLOGS = [
         author: 'Ananthika',
         date: 'Oct 2026',
         readTime: '5 min read',
-        imageUrl: '/src/images/ananthika-blog.jpg',
+        imageUrl: '/images/ananthika-blog.jpg',
         summary: 'Scroll through AI company job boards in 2026 and you\'ll see it everywhere: Forward Deployed Engineer (FDE). Not "Software Engineer." Not "Solutions Architect."',
         content: [
             'Scroll through AI company job boards in 2026 and you\'ll see it everywhere: Forward Deployed Engineer (FDE). Not "Software Engineer." Not "Solutions Architect." A brand-new title, hiring aggressively at OpenAI, Anthropic, and Palantir.',
@@ -589,7 +589,7 @@ const SDC_BLOGS = [
         author: 'Dharshini',
         date: 'Oct 2026',
         readTime: '7 min read',
-        imageUrl: '/src/images/dharshini-blog.jpg',
+        imageUrl: '/images/dharshini-blog.jpg',
         summary: 'If you\'re learning AI or building AI applications, you\'ve probably come across terms like RAG, MCP, and AI Agents.',
         content: [
             'If you\'re learning AI or building AI applications, you\'ve probably come across terms like RAG, MCP, and AI Agents. These aren\'t just buzzwords—they exist because developers kept running into real problems while building AI apps.',
@@ -695,11 +695,12 @@ const SDC_BLOGS = [
         author: 'SDC Web Team',
         date: 'July 2026',
         readTime: '6 min read',
+        imageUrl: '/images/sdc-website-preview.png',
         summary: 'Behind the redesign: translating a strong reference into a campus-ready site, building reusable sections, improving navigation, and keeping the SDC color language intact.',
         featured: true,
         content: [
             'When we set out to build the new Student Developers Cell website, our primary goal was combining retro pixel charm with high-performance, modern web development standards.',
-            'We kept the distinct poster mat layout—a triple-bordered visual frame inspired by classic computing flyers and zines—while rebuilding the code from the ground up in React, TypeScript, and Tailwind CSS.',
+            'We kept the distinct poster mat layout—a triple-bordered visual frame inspired by classic computing flyers and zines—while rebuilding the code from the ground up in Next.js, TypeScript, and Tailwind CSS.',
             'One of the biggest technical challenges was implementing seamless animations without compromising on bundle size or frame rate. By utilizing native IntersectionObserver APIs and CSS transform keyframes, we ensured a constant 60fps across both desktop and mobile devices.',
             'Accessibility was also front-and-center: full keyboard navigability, semantic ARIA markup for interactive disclosure elements, and a skip-to-content bypass for screen reader users.'
         ]
@@ -711,6 +712,7 @@ const SDC_BLOGS = [
         author: 'Open Source Cell',
         date: 'Jul 2026',
         readTime: '4 min read',
+        imageUrl: '/images/git-workshop.jpg',
         summary: 'Everything a beginner needs to open a first pull request, understand branches, and collaborate without fear.',
         content: [
             'Contributing to open source for the first time can feel intimidating, but every senior engineer was once a beginner staring at their terminal.',
@@ -726,6 +728,7 @@ const SDC_BLOGS = [
         author: 'Event Ops',
         date: 'Jun 2026',
         readTime: '5 min read',
+        imageUrl: '/images/hackathon-sprint.jpg',
         summary: 'What happens from problem statement to final demo, and how teams can stay focused when the clock is loud.',
         content: [
             'At 9:00 AM on Saturday, twenty teams gathered in the main lab. By 9:00 AM Sunday, fifteen fully working prototypes were deployed live on the internet.',
@@ -741,6 +744,7 @@ const SDC_BLOGS = [
         author: 'AI Guild',
         date: 'Jun 2026',
         readTime: '5 min read',
+        imageUrl: '/images/pitch-workshop.jpg',
         summary: 'A practical note on turning vague AI experiments into repeatable workflows, evaluation loops, and useful tools.',
         content: [
             'Too often, people treat Large Language Models like mysterious oracles. In reality, working with AI is an exercise in strict system specification and interface ergonomics.',
@@ -755,6 +759,7 @@ const SDC_BLOGS = [
         author: 'Open Source Cell',
         date: 'May 2026',
         readTime: '4 min read',
+        imageUrl: '/images/team-2.jpg',
         summary: 'Why issues, documentation, code review, and merged pull requests tell a stronger story than certificates alone.',
         content: [
             'Recruiters look at hundreds of identical resumes filled with generic tutorial projects. A public GitHub profile with merged pull requests in respected repositories immediately stands out.',
@@ -769,6 +774,7 @@ const SDC_BLOGS = [
         author: 'Event Ops',
         date: 'Apr 2026',
         readTime: '4 min read',
+        imageUrl: '/images/club-coding-event.jpg',
         summary: 'Lessons from workshops and showcases: smaller scopes, clearer outcomes, tighter mentoring, better demos.',
         content: [
             'In our early days, workshops tried to teach full-stack web development in 3 hours. Naturally, half the room got stuck on environment setup.',
@@ -783,6 +789,7 @@ const SDC_BLOGS = [
         author: 'SDC Web Team',
         date: 'Mar 2026',
         readTime: '5 min read',
+        imageUrl: '/images/neon_launch.png',
         summary: 'From localhost to production: choosing a host, handling environment variables, setting up CI, and debugging the first deployment failure.',
         content: [
             'Nothing beats the feeling of seeing your app accessible worldwide on a custom domain.',
@@ -797,6 +804,7 @@ const SDC_BLOGS = [
         author: 'SDC Web Team',
         date: 'Feb 2026',
         readTime: '4 min read',
+        imageUrl: '/images/team-1.jpg',
         summary: 'Code review is not about catching bugs. It is about making everyone on the team better at reading, writing, and thinking about code.',
         content: [
             'At SDC, every pull request requires at least one peer approval before merging.',
@@ -888,19 +896,6 @@ const CATEGORIES = [
     'Dev',
     'Culture'
 ];
-const TAG_ELECTRIC_COLORS = {
-    Dev: '#00D2FF',
-    AI: '#8B5CF6',
-    Career: '#CFFF5E',
-    Security: '#FF6B00',
-    Tutorial: '#FF60DE',
-    Story: '#F59E0B',
-    Workshop: '#06B6D4',
-    Culture: '#BA10C0'
-};
-function getElectricColor(tag) {
-    return TAG_ELECTRIC_COLORS[tag] || '#00D2FF';
-}
 function BlogPage() {
     const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('All');
     const [activeArticle, setActiveArticle] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
@@ -931,7 +926,7 @@ function BlogPage() {
                                     children: "SDC CIT / BUILD LOGS & STORIES"
                                 }, void 0, false, {
                                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                                    lineNumber: 60,
+                                    lineNumber: 45,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -940,7 +935,7 @@ function BlogPage() {
                                         "The",
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 65,
+                                            lineNumber: 50,
                                             columnNumber: 15
                                         }, this),
                                         "Blog",
@@ -949,13 +944,13 @@ function BlogPage() {
                                             children: "."
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 66,
+                                            lineNumber: 51,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                                    lineNumber: 63,
+                                    lineNumber: 48,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -963,7 +958,7 @@ function BlogPage() {
                                     children: "Stories, tutorials, and engineering reflections from students learning in public. Every article helps you skip the struggle."
                                 }, void 0, false, {
                                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                                    lineNumber: 68,
+                                    lineNumber: 53,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -979,12 +974,12 @@ function BlogPage() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                lineNumber: 73,
+                                                lineNumber: 58,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 72,
+                                            lineNumber: 57,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -992,105 +987,94 @@ function BlogPage() {
                                             children: "Read / Learn / Build"
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 75,
+                                            lineNumber: 60,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                                    lineNumber: 71,
+                                    lineNumber: 56,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                            lineNumber: 59,
+                            lineNumber: 44,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "relative hidden items-center justify-center lg:flex",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$ElectricBorder$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                                color: "#FF60DE",
-                                borderRadius: 28,
-                                thickness: 2,
-                                speed: 1,
-                                chaos: 0.12,
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "blob-magenta relative h-64 w-80 rounded-[28px] border-[3px] border-ink shadow-hard card-hover",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$PixelArt$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PixelHeart"], {
-                                            cell: "12px",
-                                            on: "#FFB5F8",
-                                            off: "#52014A",
-                                            className: "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 animate-float"
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "blob-magenta relative h-64 w-full max-w-xs border-[3px] border-ink shadow-hard card-hover",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$PixelArt$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PixelHeart"], {
+                                        cell: "12px",
+                                        on: "#FFB5F8",
+                                        off: "#52014A",
+                                        className: "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 animate-float"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/page-components/BlogPage.tsx",
+                                        lineNumber: 68,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "absolute right-6 top-6 h-10 w-10 rounded-full border-[3px] border-ink bg-lime animate-pulse-soft"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/page-components/BlogPage.tsx",
+                                        lineNumber: 74,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "absolute bottom-6 left-6 h-8 w-8 rounded-full border-[3px] border-ink bg-cream animate-pulse-soft"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/page-components/BlogPage.tsx",
+                                        lineNumber: 75,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$PixelArt$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PixelSpark"], {
+                                        cell: "5px",
+                                        color: "#FFFFFF",
+                                        className: "absolute right-8 bottom-8 animate-pulse-soft"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/page-components/BlogPage.tsx",
+                                        lineNumber: 76,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "absolute -left-6 -top-4 rotate-[-6deg] border-[3px] border-ink bg-lime px-3 py-2 shadow-hard",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "pixel text-[9px]",
+                                            children: "ENGINEERING NOTES"
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 90,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "absolute right-6 top-6 h-10 w-10 rounded-full border-[3px] border-ink bg-lime animate-pulse-soft"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 96,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "absolute bottom-6 left-6 h-8 w-8 rounded-full border-[3px] border-ink bg-cream animate-pulse-soft"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 97,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$PixelArt$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PixelSpark"], {
-                                            cell: "5px",
-                                            color: "#FFFFFF",
-                                            className: "absolute right-8 bottom-8 animate-pulse-soft"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 98,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "absolute -left-6 -top-4 rotate-[-6deg] border-[3px] border-ink bg-lime px-3 py-2 shadow-hard",
-                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "pixel text-[9px]",
-                                                children: "ENGINEERING NOTES"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                lineNumber: 100,
-                                                columnNumber: 19
-                                            }, this)
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 99,
+                                            lineNumber: 78,
                                             columnNumber: 17
                                         }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/page-components/BlogPage.tsx",
-                                    lineNumber: 89,
-                                    columnNumber: 15
-                                }, this)
-                            }, void 0, false, {
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/page-components/BlogPage.tsx",
+                                        lineNumber: 77,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                lineNumber: 82,
+                                lineNumber: 67,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                            lineNumber: 81,
+                            lineNumber: 66,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                    lineNumber: 58,
+                    lineNumber: 43,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                lineNumber: 57,
+                lineNumber: 42,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1103,133 +1087,136 @@ function BlogPage() {
                             children: "FEATURED DISPATCH"
                         }, void 0, false, {
                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                            lineNumber: 111,
+                            lineNumber: 88,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/page-components/BlogPage.tsx",
-                        lineNumber: 110,
+                        lineNumber: 87,
                         columnNumber: 9
                     }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$ElectricBorder$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                        color: getElectricColor(featured.tag),
-                        borderRadius: 36,
-                        thickness: 2.5,
-                        speed: 1.1,
-                        chaos: 0.13,
-                        className: "w-full",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
-                            className: "overflow-hidden rounded-[36px] border-[3px] border-ink bg-creamDeep p-7 md:p-10 shadow-hard card-hover",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-center",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex flex-wrap items-center gap-3",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "rounded-full border-2 border-ink bg-pink px-3.5 py-1 text-xs font-black uppercase text-ink",
-                                                        children: featured.tag
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                        lineNumber: 126,
-                                                        columnNumber: 19
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "flex items-center gap-1.5 text-xs font-bold text-inkSoft",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$calendar$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Calendar$3e$__["Calendar"], {
-                                                                size: 13
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                                lineNumber: 130,
-                                                                columnNumber: 21
-                                                            }, this),
-                                                            featured.date
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                        lineNumber: 129,
-                                                        columnNumber: 19
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "flex items-center gap-1.5 text-xs font-bold text-inkSoft",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"], {
-                                                                size: 13
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                                lineNumber: 134,
-                                                                columnNumber: 21
-                                                            }, this),
-                                                            featured.readTime
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                        lineNumber: 133,
-                                                        columnNumber: 19
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                lineNumber: 125,
-                                                columnNumber: 17
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                                className: "mt-4 font-display text-2xl font-black uppercase leading-tight md:text-4xl",
-                                                children: featured.title
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                lineNumber: 139,
-                                                columnNumber: 17
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "mt-4 text-base font-medium leading-relaxed text-ink md:text-lg",
-                                                children: featured.summary
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                lineNumber: 143,
-                                                columnNumber: 17
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-ink/20 pt-4",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "font-display text-xs font-bold uppercase tracking-wider text-peri",
-                                                        children: [
-                                                            "By ",
-                                                            featured.author
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                        lineNumber: 148,
-                                                        columnNumber: 19
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
-                                                        variant: "primary",
-                                                        size: "md",
-                                                        onClick: ()=>setActiveArticle(featured),
-                                                        children: "Read Story"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                        lineNumber: 151,
-                                                        columnNumber: 19
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                lineNumber: 147,
-                                                columnNumber: 17
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
+                        className: "overflow-hidden rounded-[36px] border-[3px] border-ink bg-creamDeep p-7 md:p-10 shadow-hard card-hover",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-center",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex flex-wrap items-center gap-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "rounded-full border-2 border-ink bg-pink px-3.5 py-1 text-xs font-black uppercase text-ink",
+                                                    children: featured.tag
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                    lineNumber: 95,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "flex items-center gap-1.5 text-xs font-bold text-inkSoft",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$calendar$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Calendar$3e$__["Calendar"], {
+                                                            size: 13
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                            lineNumber: 99,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        featured.date
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                    lineNumber: 98,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "flex items-center gap-1.5 text-xs font-bold text-inkSoft",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"], {
+                                                            size: 13
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                            lineNumber: 103,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        featured.readTime
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                    lineNumber: 102,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/page-components/BlogPage.tsx",
+                                            lineNumber: 94,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                                            className: "mt-4 font-display text-2xl font-black uppercase leading-tight md:text-4xl",
+                                            children: featured.title
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/page-components/BlogPage.tsx",
+                                            lineNumber: 108,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "mt-4 text-base font-medium leading-relaxed text-ink md:text-lg",
+                                            children: featured.summary
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/page-components/BlogPage.tsx",
+                                            lineNumber: 112,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-ink/20 pt-4",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "font-display text-xs font-bold uppercase tracking-wider text-peri",
+                                                    children: [
+                                                        "By ",
+                                                        featured.author
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                    lineNumber: 117,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                                    variant: "primary",
+                                                    size: "md",
+                                                    onClick: ()=>setActiveArticle(featured),
+                                                    children: "Read Story"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                    lineNumber: 120,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/page-components/BlogPage.tsx",
+                                            lineNumber: 116,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/page-components/BlogPage.tsx",
+                                    lineNumber: 93,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "relative min-h-[220px] lg:min-h-[280px] overflow-hidden rounded-[28px] border-[3px] border-ink bg-sky shadow-hard",
+                                    children: featured.imageUrl && (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$blogData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["getBlogImage"])(featured.imageUrl) ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                        src: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$blogData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["getBlogImage"])(featured.imageUrl),
+                                        alt: featured.title,
+                                        className: "h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                                    }, void 0, false, {
                                         fileName: "[project]/src/page-components/BlogPage.tsx",
-                                        lineNumber: 124,
-                                        columnNumber: 15
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "blob-indigo relative min-h-[180px] rounded-[24px] border-2 border-ink p-6 flex items-center justify-center",
+                                        lineNumber: 132,
+                                        columnNumber: 17
+                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "blob-indigo relative flex h-full min-h-[220px] w-full items-center justify-center p-6",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$PixelArt$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PixelHeart"], {
                                                 cell: "10px",
@@ -1238,8 +1225,8 @@ function BlogPage() {
                                                 className: "animate-float"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                lineNumber: 162,
-                                                columnNumber: 17
+                                                lineNumber: 139,
+                                                columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$PixelArt$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PixelSpark"], {
                                                 cell: "5px",
@@ -1247,35 +1234,35 @@ function BlogPage() {
                                                 className: "absolute right-4 bottom-4"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                lineNumber: 163,
-                                                columnNumber: 17
+                                                lineNumber: 140,
+                                                columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/page-components/BlogPage.tsx",
-                                        lineNumber: 161,
-                                        columnNumber: 15
+                                        lineNumber: 138,
+                                        columnNumber: 17
                                     }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                lineNumber: 123,
-                                columnNumber: 13
-                            }, this)
-                        }, void 0, false, {
+                                }, void 0, false, {
+                                    fileName: "[project]/src/page-components/BlogPage.tsx",
+                                    lineNumber: 130,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                            lineNumber: 122,
+                            lineNumber: 92,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/page-components/BlogPage.tsx",
-                        lineNumber: 114,
+                        lineNumber: 91,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                lineNumber: 109,
+                lineNumber: 86,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1288,7 +1275,7 @@ function BlogPage() {
                             children: "TOPICS:"
                         }, void 0, false, {
                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                            lineNumber: 173,
+                            lineNumber: 151,
                             columnNumber: 11
                         }, this),
                         CATEGORIES.map((cat)=>{
@@ -1300,19 +1287,19 @@ function BlogPage() {
                                 children: cat
                             }, cat, false, {
                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                lineNumber: 177,
+                                lineNumber: 155,
                                 columnNumber: 15
                             }, this);
                         })
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                    lineNumber: 172,
+                    lineNumber: 150,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                lineNumber: 171,
+                lineNumber: 149,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1320,139 +1307,144 @@ function BlogPage() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         ref: ref,
-                        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])('grid gap-8 md:grid-cols-2 lg:grid-cols-3 reveal', isVisible && 'visible'),
-                        children: filteredPosts.map((post, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$ElectricBorder$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                                color: getElectricColor(post.tag),
-                                borderRadius: 32,
-                                thickness: 2,
-                                speed: 0.85,
-                                chaos: 0.11,
-                                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])('h-full w-full', `stagger-${i % 3 + 1}`),
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
-                                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])('flex flex-col justify-between h-full overflow-hidden rounded-[32px] border-2 border-ink bg-cream p-7 card-hover shadow-hard-soft'),
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])('grid gap-6 md:grid-cols-2 lg:grid-cols-3 reveal', isVisible && 'visible'),
+                        children: filteredPosts.map((post, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
+                                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])('flex flex-col justify-between overflow-hidden rounded-[32px] border-2 border-ink bg-cream p-7 card-hover shadow-hard-soft', `stagger-${i % 3 + 1}`),
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        children: [
+                                            post.imageUrl && (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$blogData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["getBlogImage"])(post.imageUrl) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])('mb-4 w-full overflow-hidden rounded-[20px] border-2 border-ink shadow-hard-soft transition-all duration-300', post.id === 'demystifying-mcp-rag-agents' ? 'aspect-[4/3] bg-[#FAF8F5] flex items-center justify-center p-2' : post.id === 'fde-not-software-engineer' ? 'aspect-video bg-white flex items-center justify-center p-2' : 'aspect-video bg-sky/20'),
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                                    src: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$blogData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["getBlogImage"])(post.imageUrl),
+                                                    alt: post.title,
+                                                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])('h-full w-full transition-transform duration-300 hover:scale-105', post.id === 'demystifying-mcp-rag-agents' || post.id === 'fde-not-software-engineer' ? 'object-contain' : 'object-cover object-center'),
+                                                    loading: "lazy"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                    lineNumber: 202,
+                                                    columnNumber: 21
+                                                }, this)
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                lineNumber: 192,
+                                                columnNumber: 19
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "flex items-center justify-between gap-3",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "pixel rounded-full border border-ink bg-creamDeep px-3 py-1 text-[9px] font-bold uppercase text-ink",
+                                                        children: post.tag
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                        lineNumber: 216,
+                                                        columnNumber: 19
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "flex items-center gap-1 text-[11px] font-bold text-inkSoft",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"], {
+                                                                size: 12
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                                lineNumber: 220,
+                                                                columnNumber: 21
+                                                            }, this),
+                                                            post.readTime
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                        lineNumber: 219,
+                                                        columnNumber: 19
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                lineNumber: 215,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                                className: "mt-4 font-display text-xl font-black uppercase leading-tight tracking-tight text-ink md:text-2xl",
+                                                children: post.title
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                lineNumber: 225,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                className: "mt-3 text-sm font-medium leading-relaxed text-inkSoft line-clamp-3",
+                                                children: post.summary
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                lineNumber: 229,
+                                                columnNumber: 17
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/page-components/BlogPage.tsx",
+                                        lineNumber: 190,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "mt-6 border-t border-ink/15 pt-4",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-center justify-between gap-4",
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "flex items-center justify-between gap-3",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "text-xs font-extrabold text-peri",
+                                                    children: post.author
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/page-components/BlogPage.tsx",
+                                                    lineNumber: 236,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>setActiveArticle(post),
+                                                    className: "inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-ink transition-colors hover:text-peri",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "pixel rounded-full border border-ink bg-creamDeep px-3 py-1 text-[9px] font-bold uppercase text-ink",
-                                                            children: post.tag
+                                                            children: "Read"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                            lineNumber: 221,
+                                                            lineNumber: 244,
                                                             columnNumber: 21
                                                         }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "flex items-center gap-1 text-[11px] font-bold text-inkSoft",
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"], {
-                                                                    size: 12
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                                    lineNumber: 225,
-                                                                    columnNumber: 23
-                                                                }, this),
-                                                                post.readTime
-                                                            ]
-                                                        }, void 0, true, {
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
+                                                            size: 13,
+                                                            strokeWidth: 2.5
+                                                        }, void 0, false, {
                                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                            lineNumber: 224,
+                                                            lineNumber: 245,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                    lineNumber: 220,
-                                                    columnNumber: 19
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                    className: "mt-4 font-display text-xl font-black uppercase leading-tight tracking-tight text-ink md:text-2xl",
-                                                    children: post.title
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                    lineNumber: 230,
-                                                    columnNumber: 19
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "mt-3 text-sm font-medium leading-relaxed text-inkSoft line-clamp-3",
-                                                    children: post.summary
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                    lineNumber: 234,
+                                                    lineNumber: 239,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 219,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "mt-6 border-t border-ink/15 pt-4",
-                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex items-center justify-between gap-4",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "text-xs font-extrabold text-peri",
-                                                        children: post.author
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                        lineNumber: 241,
-                                                        columnNumber: 21
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                        type: "button",
-                                                        onClick: ()=>setActiveArticle(post),
-                                                        className: "inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-ink transition-colors hover:text-peri",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                children: "Read"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                                lineNumber: 249,
-                                                                columnNumber: 23
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
-                                                                size: 13,
-                                                                strokeWidth: 2.5
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                                lineNumber: 250,
-                                                                columnNumber: 23
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                        lineNumber: 244,
-                                                        columnNumber: 21
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/page-components/BlogPage.tsx",
-                                                lineNumber: 240,
-                                                columnNumber: 19
-                                            }, this)
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 239,
+                                            lineNumber: 235,
                                             columnNumber: 17
                                         }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/page-components/BlogPage.tsx",
-                                    lineNumber: 214,
-                                    columnNumber: 15
-                                }, this)
-                            }, post.id, false, {
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/page-components/BlogPage.tsx",
+                                        lineNumber: 234,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, post.id, true, {
                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                lineNumber: 205,
+                                lineNumber: 183,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/page-components/BlogPage.tsx",
-                        lineNumber: 197,
+                        lineNumber: 175,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1467,7 +1459,7 @@ function BlogPage() {
                                             children: "SUBMISSIONS OPEN"
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 263,
+                                            lineNumber: 257,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1475,7 +1467,7 @@ function BlogPage() {
                                             children: "Want to write for SDC?"
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 264,
+                                            lineNumber: 258,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1483,13 +1475,13 @@ function BlogPage() {
                                             children: "We help you refine your draft, create illustrations, and publish your work in front of hundreds of student makers."
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 267,
+                                            lineNumber: 261,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                                    lineNumber: 262,
+                                    lineNumber: 256,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1499,36 +1491,38 @@ function BlogPage() {
                                     children: "Submit an Article"
                                 }, void 0, false, {
                                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                                    lineNumber: 271,
+                                    lineNumber: 265,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                            lineNumber: 261,
+                            lineNumber: 255,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/page-components/BlogPage.tsx",
-                        lineNumber: 260,
+                        lineNumber: 254,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                lineNumber: 196,
+                lineNumber: 174,
                 columnNumber: 7
             }, this),
             activeArticle && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 role: "dialog",
                 "aria-modal": "true",
-                className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/70 backdrop-blur-sm animate-fade-in",
+                className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/75 backdrop-blur-sm animate-fade-in",
+                onClick: (e)=>{
+                    if (e.target === e.currentTarget) setActiveArticle(null);
+                },
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$ElectricBorder$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                    color: getElectricColor(activeArticle.tag),
+                    color: "#00D2FF",
                     borderRadius: 36,
                     thickness: 3,
-                    speed: 1.2,
-                    chaos: 0.12,
+                    chaos: 0.14,
                     className: "w-full max-w-2xl max-h-[90vh]",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "relative max-h-[90vh] w-full overflow-y-auto rounded-[36px] border-[4px] border-ink bg-cream p-7 md:p-10 shadow-hard",
@@ -1536,19 +1530,19 @@ function BlogPage() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
                                 onClick: ()=>setActiveArticle(null),
-                                className: "absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-pink p-1 shadow-hard transition-transform active:scale-95",
+                                className: "absolute right-6 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-pink p-1 shadow-hard transition-transform active:scale-95 hover:rotate-90",
                                 "aria-label": "Close article",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
                                     size: 20,
                                     strokeWidth: 2.5
                                 }, void 0, false, {
                                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                                    lineNumber: 304,
+                                    lineNumber: 300,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                lineNumber: 298,
+                                lineNumber: 294,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1559,7 +1553,7 @@ function BlogPage() {
                                         children: activeArticle.tag
                                     }, void 0, false, {
                                         fileName: "[project]/src/page-components/BlogPage.tsx",
-                                        lineNumber: 308,
+                                        lineNumber: 304,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1571,13 +1565,13 @@ function BlogPage() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/page-components/BlogPage.tsx",
-                                        lineNumber: 311,
+                                        lineNumber: 307,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                lineNumber: 307,
+                                lineNumber: 303,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1585,7 +1579,7 @@ function BlogPage() {
                                 children: activeArticle.title
                             }, void 0, false, {
                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                lineNumber: 316,
+                                lineNumber: 312,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1596,39 +1590,39 @@ function BlogPage() {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                lineNumber: 320,
+                                lineNumber: 316,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "mt-6 border-t-2 border-ink/20 pt-6 space-y-4 text-base leading-relaxed text-ink",
                                 children: [
                                     activeArticle.imageUrl && (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$blogData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["getBlogImage"])(activeArticle.imageUrl) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "mb-6 overflow-hidden rounded-[24px] border-2 border-ink shadow-hard",
+                                        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])('mb-6 overflow-hidden rounded-[24px] border-2 border-ink shadow-hard flex items-center justify-center', activeArticle.id === 'demystifying-mcp-rag-agents' ? 'bg-[#FAF8F5] p-3' : activeArticle.id === 'fde-not-software-engineer' || activeArticle.id === 'how-we-built-new-sdc-website' ? 'bg-white p-2' : 'bg-sky/20'),
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                                             src: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$blogData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["getBlogImage"])(activeArticle.imageUrl),
                                             alt: activeArticle.title,
-                                            className: "h-full w-full object-cover object-center"
+                                            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])('w-full transition-transform duration-300', activeArticle.id === 'demystifying-mcp-rag-agents' || activeArticle.id === 'fde-not-software-engineer' || activeArticle.id === 'how-we-built-new-sdc-website' ? 'max-h-[520px] object-contain' : 'max-h-80 object-cover object-center')
                                         }, void 0, false, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 327,
+                                            lineNumber: 332,
                                             columnNumber: 21
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/page-components/BlogPage.tsx",
-                                        lineNumber: 326,
+                                        lineNumber: 322,
                                         columnNumber: 19
                                     }, this),
                                     activeArticle.content.map((paragraph, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             children: paragraph
                                         }, idx, false, {
                                             fileName: "[project]/src/page-components/BlogPage.tsx",
-                                            lineNumber: 335,
+                                            lineNumber: 345,
                                             columnNumber: 19
                                         }, this))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                lineNumber: 324,
+                                lineNumber: 320,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1640,34 +1634,34 @@ function BlogPage() {
                                     children: "Close Article"
                                 }, void 0, false, {
                                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                                    lineNumber: 340,
+                                    lineNumber: 350,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                                lineNumber: 339,
+                                lineNumber: 349,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/page-components/BlogPage.tsx",
-                        lineNumber: 297,
+                        lineNumber: 293,
                         columnNumber: 13
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/page-components/BlogPage.tsx",
-                    lineNumber: 289,
+                    lineNumber: 286,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/page-components/BlogPage.tsx",
-                lineNumber: 284,
+                lineNumber: 278,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/page-components/BlogPage.tsx",
-        lineNumber: 55,
+        lineNumber: 40,
         columnNumber: 5
     }, this);
 }

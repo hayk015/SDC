@@ -21,9 +21,13 @@ import {
   type ReactNode,
 } from 'react';
 
-const MAX_ACTIVE = 8; // allows all visible member cards on screen (up to 2 full rows) to play simultaneously
+const MAX_ACTIVE = 12; // allows all visible member cards on screen (up to 3 full rows) to play simultaneously
 
 interface SchedulerCtx {
+  /** Active row document vertical offset (null if no row active) */
+  activeRowTop: number | null;
+  /** Set active row document top */
+  setActiveRowTop: (top: number | null) => void;
   /** Try to claim a slot. Returns true if granted. */
   acquire: (id: string) => boolean;
   /** Release a previously-acquired slot. */
@@ -35,6 +39,7 @@ interface SchedulerCtx {
 const Ctx = createContext<SchedulerCtx | null>(null);
 
 export function LanyardSchedulerProvider({ children }: { children: ReactNode }) {
+  const [activeRowTop, setActiveRowTop] = useState<number | null>(null);
   const activeRef = useRef<Set<string>>(new Set());
   const listenersRef = useRef<Set<() => void>>(new Set());
 
@@ -63,10 +68,24 @@ export function LanyardSchedulerProvider({ children }: { children: ReactNode }) 
   }, [notify]);
 
   return (
-    <Ctx.Provider value={{ acquire, release, subscribe }}>
+    <Ctx.Provider value={{ activeRowTop, setActiveRowTop, acquire, release, subscribe }}>
       {children}
     </Ctx.Provider>
   );
+}
+
+/**
+ * Hook to read and control the active hovered row across team cards.
+ */
+export function useActiveRow(): {
+  activeRowTop: number | null;
+  setActiveRowTop: (top: number | null) => void;
+} {
+  const ctx = useContext(Ctx);
+  return {
+    activeRowTop: ctx?.activeRowTop ?? null,
+    setActiveRowTop: ctx?.setActiveRowTop ?? (() => {}),
+  };
 }
 
 /**

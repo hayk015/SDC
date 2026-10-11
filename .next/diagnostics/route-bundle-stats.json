@@ -1,11 +1,11 @@
 [
   {
     "route": "/team",
-    "firstLoadUncompressedJsBytes": 1122282,
+    "firstLoadUncompressedJsBytes": 1121671,
     "firstLoadChunkPaths": [
       ".next\\static\\chunks\\2mkf6sp8g0-sr.js",
       ".next\\static\\chunks\\07m645vwvjxj4.js",
-      ".next\\static\\chunks\\1_ub9mxkp_-bw.js",
+      ".next\\static\\chunks\\2aw9nirzzy072.js",
       ".next\\static\\chunks\\2hz8yws_wswjz.js",
       ".next\\static\\chunks\\3srfjz42u14tx.js",
       ".next\\static\\chunks\\3dmm3v_fq28gc.js",
@@ -47,7 +47,7 @@
     "firstLoadChunkPaths": [
       ".next\\static\\chunks\\2mkf6sp8g0-sr.js",
       ".next\\static\\chunks\\2wx1-qr0mwm3v.js",
-      ".next\\static\\chunks\\0t-5qv4s0t_0u.js",
+      ".next\\static\\chunks\\2sqilx9atnaqs.js",
       ".next\\static\\chunks\\2hz8yws_wswjz.js",
       ".next\\static\\chunks\\3srfjz42u14tx.js",
       ".next\\static\\chunks\\3dmm3v_fq28gc.js",

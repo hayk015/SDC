@@ -4,6 +4,7 @@ import clsx from 'clsx'
 import { SDC_BLOGS, BlogPost, getBlogImage } from '../data/blogData'
 import { PixelHeart, PixelSpark } from '../components/ui/PixelArt'
 import { Button } from '../components/ui/Button'
+import ElectricBorder from '../components/ui/ElectricBorder'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useNavigation } from '../context/NavigationContext'
 import { X, ArrowRight, Clock, Calendar } from 'lucide-react'
@@ -126,9 +127,19 @@ export function BlogPage() {
               </div>
             </div>
 
-            <div className="blob-indigo relative min-h-[180px] rounded-[24px] border-2 border-ink p-6 flex items-center justify-center">
-              <PixelHeart cell="10px" on="#AEADFF" off="#1714B0" className="animate-float" />
-              <PixelSpark cell="5px" color="#FFFFFF" className="absolute right-4 bottom-4" />
+            <div className="relative min-h-[220px] lg:min-h-[280px] overflow-hidden rounded-[28px] border-[3px] border-ink bg-sky shadow-hard">
+              {featured.imageUrl && getBlogImage(featured.imageUrl) ? (
+                <img
+                  src={getBlogImage(featured.imageUrl)}
+                  alt={featured.title}
+                  className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                />
+              ) : (
+                <div className="blob-indigo relative flex h-full min-h-[220px] w-full items-center justify-center p-6">
+                  <PixelHeart cell="10px" on="#AEADFF" off="#1714B0" className="animate-float" />
+                  <PixelSpark cell="5px" color="#FFFFFF" className="absolute right-4 bottom-4" />
+                </div>
+              )}
             </div>
           </div>
         </article>
@@ -177,6 +188,30 @@ export function BlogPage() {
               )}
             >
               <div>
+                {post.imageUrl && getBlogImage(post.imageUrl) && (
+                  <div
+                    className={clsx(
+                      'mb-4 w-full overflow-hidden rounded-[20px] border-2 border-ink shadow-hard-soft transition-all duration-300',
+                      post.id === 'demystifying-mcp-rag-agents'
+                        ? 'aspect-[4/3] bg-[#FAF8F5] flex items-center justify-center p-2'
+                        : post.id === 'fde-not-software-engineer'
+                        ? 'aspect-video bg-white flex items-center justify-center p-2'
+                        : 'aspect-video bg-sky/20'
+                    )}
+                  >
+                    <img
+                      src={getBlogImage(post.imageUrl)}
+                      alt={post.title}
+                      className={clsx(
+                        'h-full w-full transition-transform duration-300 hover:scale-105',
+                        post.id === 'demystifying-mcp-rag-agents' || post.id === 'fde-not-software-engineer'
+                          ? 'object-contain'
+                          : 'object-cover object-center'
+                      )}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-3">
                   <span className="pixel rounded-full border border-ink bg-creamDeep px-3 py-1 text-[9px] font-bold uppercase text-ink">
                     {post.tag}
@@ -243,60 +278,85 @@ export function BlogPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/70 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/75 backdrop-blur-sm animate-fade-in"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveArticle(null)
+          }}
         >
-          <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[36px] border-[4px] border-ink bg-cream p-7 md:p-10 shadow-hard">
-            <button
-              type="button"
-              onClick={() => setActiveArticle(null)}
-              className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-pink p-1 shadow-hard transition-transform active:scale-95"
-              aria-label="Close article"
-            >
-              <X size={20} strokeWidth={2.5} />
-            </button>
-
-            <div className="flex flex-wrap items-center gap-2 pt-2">
-              <span className="rounded-full border border-ink bg-lime px-3 py-1 text-xs font-black uppercase text-ink">
-                {activeArticle.tag}
-              </span>
-              <span className="text-xs font-bold text-inkSoft">
-                {activeArticle.date} · {activeArticle.readTime}
-              </span>
-            </div>
-
-            <h2 className="mt-4 font-display text-2xl font-black uppercase leading-tight md:text-3xl text-ink">
-              {activeArticle.title}
-            </h2>
-
-            <p className="mt-2 text-sm font-bold text-peri">
-              By {activeArticle.author}
-            </p>
-
-            <div className="mt-6 border-t-2 border-ink/20 pt-6 space-y-4 text-base leading-relaxed text-ink">
-              {activeArticle.imageUrl && getBlogImage(activeArticle.imageUrl) && (
-                <div className="mb-6 overflow-hidden rounded-[24px] border-2 border-ink shadow-hard">
-                  <img
-                    src={getBlogImage(activeArticle.imageUrl)}
-                    alt={activeArticle.title}
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
-              )}
-              {activeArticle.content.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
-
-            <div className="mt-8 flex justify-end border-t border-ink/20 pt-4">
-              <Button
-                variant="secondary"
-                size="md"
+          <ElectricBorder
+            color="#00D2FF"
+            borderRadius={36}
+            thickness={3}
+            chaos={0.14}
+            className="w-full max-w-2xl max-h-[90vh]"
+          >
+            <div className="relative max-h-[90vh] w-full overflow-y-auto rounded-[36px] border-[4px] border-ink bg-cream p-7 md:p-10 shadow-hard">
+              <button
+                type="button"
                 onClick={() => setActiveArticle(null)}
+                className="absolute right-6 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-pink p-1 shadow-hard transition-transform active:scale-95 hover:rotate-90"
+                aria-label="Close article"
               >
-                Close Article
-              </Button>
+                <X size={20} strokeWidth={2.5} />
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                <span className="rounded-full border border-ink bg-lime px-3 py-1 text-xs font-black uppercase text-ink">
+                  {activeArticle.tag}
+                </span>
+                <span className="text-xs font-bold text-inkSoft">
+                  {activeArticle.date} · {activeArticle.readTime}
+                </span>
+              </div>
+
+              <h2 className="mt-4 font-display text-2xl font-black uppercase leading-tight md:text-3xl text-ink">
+                {activeArticle.title}
+              </h2>
+
+              <p className="mt-2 text-sm font-bold text-peri">
+                By {activeArticle.author}
+              </p>
+
+              <div className="mt-6 border-t-2 border-ink/20 pt-6 space-y-4 text-base leading-relaxed text-ink">
+                {activeArticle.imageUrl && getBlogImage(activeArticle.imageUrl) && (
+                  <div
+                    className={clsx(
+                      'mb-6 overflow-hidden rounded-[24px] border-2 border-ink shadow-hard flex items-center justify-center',
+                      activeArticle.id === 'demystifying-mcp-rag-agents'
+                        ? 'bg-[#FAF8F5] p-3'
+                        : activeArticle.id === 'fde-not-software-engineer' || activeArticle.id === 'how-we-built-new-sdc-website'
+                        ? 'bg-white p-2'
+                        : 'bg-sky/20'
+                    )}
+                  >
+                    <img
+                      src={getBlogImage(activeArticle.imageUrl)}
+                      alt={activeArticle.title}
+                      className={clsx(
+                        'w-full transition-transform duration-300',
+                        activeArticle.id === 'demystifying-mcp-rag-agents' || activeArticle.id === 'fde-not-software-engineer' || activeArticle.id === 'how-we-built-new-sdc-website'
+                          ? 'max-h-[520px] object-contain'
+                          : 'max-h-80 object-cover object-center'
+                      )}
+                    />
+                  </div>
+                )}
+                {activeArticle.content.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+
+              <div className="mt-8 flex justify-end border-t border-ink/20 pt-4">
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={() => setActiveArticle(null)}
+                >
+                  Close Article
+                </Button>
+              </div>
             </div>
-          </div>
+          </ElectricBorder>
         </div>
       )}
     </div>

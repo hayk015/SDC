@@ -3,8 +3,21 @@ import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import { TeamMember } from '../../data/teamData'
 import Lanyard from './Lanyard'
-import { useLanyardSlot } from '../../context/LanyardScheduler'
+import { useLanyardSlot, useActiveRow } from '../../context/LanyardScheduler'
 const sdcLogoUrl = '/images/logo.png'
+
+function hexToRgba(hex: string, alpha: number = 1): string {
+  if (!hex) return `rgba(0,0,0,${alpha})`
+  let h = hex.replace('#', '')
+  if (h.length === 3) {
+    h = h.split('').map((c) => c + c).join('')
+  }
+  const int = parseInt(h.slice(0, 6), 16) || 0
+  const r = (int >> 16) & 255
+  const g = (int >> 8) & 255
+  const b = int & 255
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
+}
 
 // ─── Division → accent colour ────────────────────────────────────────────────
 const DIVISION_COLORS: Record<string, { bg: string; text: string; accent: string }> = {
@@ -191,8 +204,11 @@ export function MemberLanyardCard({ member, onClick }: MemberLanyardCardProps) {
   const [backUrl,  setBackUrl]  = useState('')
   const [prewarmed, setPrewarmed] = useState(false)
   const [inView,   setInView]   = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
   const canvasRef    = useRef<HTMLCanvasElement | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
+
+  const { activeRowTop, setActiveRowTop } = useActiveRow()
 
   // ── Pre-warm canvas ID card textures ahead of arrival ──────────────────────
   useEffect(() => {
@@ -204,19 +220,15 @@ export function MemberLanyardCard({ member, onClick }: MemberLanyardCardProps) {
     return () => observer.disconnect()
   }, [])
 
-  // ── Track viewport visibility for the 4-slot scheduler ─────────────────────
-  // Releases slot as soon as it leaves the viewport so the next 4 cards play!
+  // ── Track viewport visibility ──────────────────────────────────────────────
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([e]) => setInView(e.isIntersecting),
-      { rootMargin: '20px 0px 20px 0px' }
+      { rootMargin: '40px 0px 40px 0px' }
     )
     if (containerRef.current) observer.observe(containerRef.current)
     return () => observer.disconnect()
   }, [])
-
-  // ── Claim a slot from the scheduler (MAX 4 at a time) ──────────────────────
-  const hasSlot = useLanyardSlot(member.id, inView)
 
   // ── Draw canvas ID card (once, lazily) ────────────────────────────────────
   useEffect(() => {
@@ -257,21 +269,86 @@ export function MemberLanyardCard({ member, onClick }: MemberLanyardCardProps) {
     })
   }, [member, prewarmed, frontUrl])
 
+  const colors = getColors(member.division)
   const strapColor = STRAP_COLORS[member.division] || '#111111'
+
+  const getDocTop = () => {
+    if (!containerRef.current) return null
+    return Math.round(containerRef.current.getBoundingClientRect().top + window.scrollY)
+  }
+
+  const handleMouseEnter = () => {
+    setIsHovered(true)
+    const top = getDocTop()
+    if (top !== null) {
+      setActiveRowTop(top)
+    }
+  }
+
+  const handleMouseLeave = () => {
+    setIsHovered(false)
+  }
+
+  const handleTouchStart = () => {
+    const top = getDocTop()
+    if (top !== null) {
+      setActiveRowTop(top)
+    }
+  }
+
+  // Row matching: check if this card belongs to the currently hovered horizontal row
+  const myDocTop = containerRef.current
+    ? Math.round(containerRef.current.getBoundingClientRect().top + window.scrollY)
+    : null
+  const isRowActive =
+    activeRowTop !== null && myDocTop !== null
+      ? Math.abs(myDocTop - activeRowTop) < 35
+      : false
+
+  // Play lanyard effect for cards in the active row while in viewport
+  const isLanyardActive = inView && (isHovered || isRowActive)
 
   return (
     <div
       ref={containerRef}
       onClick={onClick}
-      className="group cursor-pointer relative rounded-2xl border-2 border-ink bg-ink/5 shadow-hard-soft hover:shadow-hard transition-all overflow-hidden"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onTouchStart={handleTouchStart}
+      className={clsx(
+        "group cursor-pointer relative rounded-2xl border-2 border-ink shadow-hard-soft hover:shadow-hard transition-all duration-300 overflow-hidden",
+        isLanyardActive ? "bg-[#0B0E17]" : "bg-white"
+      )}
     >
       {/*
        * ─ LANYARD (Three.js) ───────────────────────────────────────────────
-       * Active when granted 1 of the 4 slots.
-       * When scrolling down, active cards release their slots and the next 4 play!
+       * Active when hovering over the row!
+       * Space is styled with deep studio contrast, division ambient spotlight, and top hanger bracket.
        */}
-      {hasSlot && frontUrl && backUrl ? (
-        <div style={{ width: '100%', height: 440 }}>
+      {isLanyardActive && frontUrl && backUrl ? (
+        <div
+          style={{
+            width: '100%',
+            height: 440,
+            background: `radial-gradient(circle at 50% 40%, ${hexToRgba(colors.accent, 0.32)} 0%, ${hexToRgba(colors.bg, 0.16)} 45%, #0B0E17 80%)`,
+          }}
+          className="relative overflow-hidden transition-all duration-300"
+        >
+          {/* Studio subtle dot grid pattern */}
+          <div
+            className="absolute inset-0 pointer-events-none opacity-20"
+            style={{
+              backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px)',
+              backgroundSize: '16px 16px',
+            }}
+          />
+
+          {/* Lanyard Top Hanger Bracket */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
+            <div className="h-2 w-12 rounded-b-md border-b-2 border-x-2 border-ink bg-slate-900/90 shadow-xs" />
+          </div>
+
+          {/* 3D Lanyard Canvas */}
           <Lanyard
             frontImage={frontUrl}
             backImage={backUrl}
@@ -293,70 +370,52 @@ export function MemberLanyardCard({ member, onClick }: MemberLanyardCardProps) {
             interactive
             intro={true}
           />
+
+          {/* Studio telemetry badge */}
+          <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between pointer-events-none z-10">
+            <span className="pixel text-[8.5px] font-bold text-white/50 tracking-wider">
+              {member.id}
+            </span>
+            <span className="pixel text-[8px] font-bold text-white/80 tracking-wider flex items-center gap-1.5 bg-black/60 px-2 py-0.5 rounded-full border border-white/20 backdrop-blur-xs shadow-xs">
+              <span
+                className="h-1.5 w-1.5 rounded-full animate-ping"
+                style={{ backgroundColor: colors.accent }}
+              />
+              DRAG BADGE
+            </span>
+          </div>
         </div>
       ) : (
         /*
-         * ─ CSS FLIP CARD (fallback) ────────────────────────────────────────
-         * Zero WebGL. Smooth GPU-composited CSS 3-D flip on hover.
-         * Shows front face at rest → back face on hover.
+         * Static ID card preview while resting or outside active row
          */
         <div
-          style={{ width: '100%', height: 440, perspective: '1000px' }}
-          className="relative"
+          style={{ width: '100%', height: 440 }}
+          className="relative flex items-center justify-center p-5 bg-creamDeep/35 transition-colors duration-300"
         >
-          <div
-            style={{
-              width: '100%',
-              height: '100%',
-              transformStyle: 'preserve-3d',
-              transition: 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)',
-            }}
-            className="relative group-hover:[transform:rotateY(180deg)]"
-          >
-            {/* Front */}
-            <div
-              style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-              className="absolute inset-0 flex items-center justify-center p-5"
-            >
-              {frontUrl ? (
-                <img
-                  src={frontUrl}
-                  alt={`${member.name} ID Card`}
-                  loading="lazy"
-                  className="max-h-full max-w-full rounded-[14px] border-2 border-ink shadow-hard object-contain"
-                />
-              ) : (
-                <div className="flex flex-col items-center gap-3">
-                  <div className="h-16 w-16 rounded-full border-2 border-ink bg-creamDeep animate-pulse" />
-                  <span className="pixel text-[9px] text-ink/40">LOADING...</span>
-                </div>
-              )}
+          {frontUrl ? (
+            <img
+              src={frontUrl}
+              alt={`${member.name} ID Card`}
+              loading="lazy"
+              className="max-h-full max-w-full rounded-[14px] border-2 border-ink shadow-hard object-contain transition-transform duration-300 group-hover:scale-102"
+            />
+          ) : (
+            <div className="flex flex-col items-center gap-3">
+              <div className="h-16 w-16 rounded-full border-2 border-ink bg-creamDeep animate-pulse" />
+              <span className="pixel text-[9px] text-ink/40">LOADING...</span>
             </div>
-
-            {/* Back */}
-            <div
-              style={{
-                backfaceVisibility: 'hidden',
-                WebkitBackfaceVisibility: 'hidden',
-                transform: 'rotateY(180deg)',
-              }}
-              className="absolute inset-0 flex items-center justify-center p-5"
-            >
-              {backUrl && (
-                <img
-                  src={backUrl}
-                  alt={`${member.name} ID Card Back`}
-                  loading="lazy"
-                  className="max-h-full max-w-full rounded-[14px] border-2 border-ink shadow-hard object-contain"
-                />
-              )}
-            </div>
-          </div>
+          )}
         </div>
       )}
 
       {/* Name strip */}
-      <div className="bg-cream px-3 py-2.5 border-t-2 border-ink">
+      <div
+        className={clsx(
+          "px-3 py-2.5 border-t-2 border-ink transition-colors duration-300",
+          isLanyardActive ? "bg-creamDeep text-ink" : "bg-cream text-ink"
+        )}
+      >
         <h3 className="font-display text-sm font-black uppercase tracking-tight text-ink group-hover:text-peri transition-colors leading-snug line-clamp-1">
           {member.name}
         </h3>

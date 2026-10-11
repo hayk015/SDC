@@ -42,7 +42,7 @@ export const SDC_BLOGS: BlogPost[] = [
     author: 'Ananthika',
     date: 'Oct 2026',
     readTime: '5 min read',
-    imageUrl: '/src/images/ananthika-blog.jpg',
+    imageUrl: '/images/ananthika-blog.jpg',
     summary: 'Scroll through AI company job boards in 2026 and you\'ll see it everywhere: Forward Deployed Engineer (FDE). Not "Software Engineer." Not "Solutions Architect."',
     content: [
       'Scroll through AI company job boards in 2026 and you\'ll see it everywhere: Forward Deployed Engineer (FDE). Not "Software Engineer." Not "Solutions Architect." A brand-new title, hiring aggressively at OpenAI, Anthropic, and Palantir.',
@@ -87,7 +87,7 @@ export const SDC_BLOGS: BlogPost[] = [
     author: 'Dharshini',
     date: 'Oct 2026',
     readTime: '7 min read',
-    imageUrl: '/src/images/dharshini-blog.jpg',
+    imageUrl: '/images/dharshini-blog.jpg',
     summary: 'If you\'re learning AI or building AI applications, you\'ve probably come across terms like RAG, MCP, and AI Agents.',
     content: [
       'If you\'re learning AI or building AI applications, you\'ve probably come across terms like RAG, MCP, and AI Agents. These aren\'t just buzzwords—they exist because developers kept running into real problems while building AI apps.',
@@ -193,12 +193,13 @@ export const SDC_BLOGS: BlogPost[] = [
     author: 'SDC Web Team',
     date: 'July 2026',
     readTime: '6 min read',
+    imageUrl: '/images/sdc-website-preview.png',
     summary:
       'Behind the redesign: translating a strong reference into a campus-ready site, building reusable sections, improving navigation, and keeping the SDC color language intact.',
     featured: true,
     content: [
       'When we set out to build the new Student Developers Cell website, our primary goal was combining retro pixel charm with high-performance, modern web development standards.',
-      'We kept the distinct poster mat layout—a triple-bordered visual frame inspired by classic computing flyers and zines—while rebuilding the code from the ground up in React, TypeScript, and Tailwind CSS.',
+      'We kept the distinct poster mat layout—a triple-bordered visual frame inspired by classic computing flyers and zines—while rebuilding the code from the ground up in Next.js, TypeScript, and Tailwind CSS.',
       'One of the biggest technical challenges was implementing seamless animations without compromising on bundle size or frame rate. By utilizing native IntersectionObserver APIs and CSS transform keyframes, we ensured a constant 60fps across both desktop and mobile devices.',
       'Accessibility was also front-and-center: full keyboard navigability, semantic ARIA markup for interactive disclosure elements, and a skip-to-content bypass for screen reader users.',
     ],
@@ -210,6 +211,7 @@ export const SDC_BLOGS: BlogPost[] = [
     author: 'Open Source Cell',
     date: 'Jul 2026',
     readTime: '4 min read',
+    imageUrl: '/images/git-workshop.jpg',
     summary:
       'Everything a beginner needs to open a first pull request, understand branches, and collaborate without fear.',
     content: [
@@ -226,6 +228,7 @@ export const SDC_BLOGS: BlogPost[] = [
     author: 'Event Ops',
     date: 'Jun 2026',
     readTime: '5 min read',
+    imageUrl: '/images/hackathon-sprint.jpg',
     summary:
       'What happens from problem statement to final demo, and how teams can stay focused when the clock is loud.',
     content: [
@@ -242,6 +245,7 @@ export const SDC_BLOGS: BlogPost[] = [
     author: 'AI Guild',
     date: 'Jun 2026',
     readTime: '5 min read',
+    imageUrl: '/images/pitch-workshop.jpg',
     summary:
       'A practical note on turning vague AI experiments into repeatable workflows, evaluation loops, and useful tools.',
     content: [
@@ -257,6 +261,7 @@ export const SDC_BLOGS: BlogPost[] = [
     author: 'Open Source Cell',
     date: 'May 2026',
     readTime: '4 min read',
+    imageUrl: '/images/team-2.jpg',
     summary:
       'Why issues, documentation, code review, and merged pull requests tell a stronger story than certificates alone.',
     content: [
@@ -272,6 +277,7 @@ export const SDC_BLOGS: BlogPost[] = [
     author: 'Event Ops',
     date: 'Apr 2026',
     readTime: '4 min read',
+    imageUrl: '/images/club-coding-event.jpg',
     summary:
       'Lessons from workshops and showcases: smaller scopes, clearer outcomes, tighter mentoring, better demos.',
     content: [
@@ -287,6 +293,7 @@ export const SDC_BLOGS: BlogPost[] = [
     author: 'SDC Web Team',
     date: 'Mar 2026',
     readTime: '5 min read',
+    imageUrl: '/images/neon_launch.png',
     summary:
       'From localhost to production: choosing a host, handling environment variables, setting up CI, and debugging the first deployment failure.',
     content: [
@@ -302,6 +309,7 @@ export const SDC_BLOGS: BlogPost[] = [
     author: 'SDC Web Team',
     date: 'Feb 2026',
     readTime: '4 min read',
+    imageUrl: '/images/team-1.jpg',
     summary:
       'Code review is not about catching bugs. It is about making everyone on the team better at reading, writing, and thinking about code.',
     content: [
