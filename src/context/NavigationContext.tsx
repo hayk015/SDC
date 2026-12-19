@@ -1,6 +1,5 @@
-
 "use client";
-import { createContext, useContext, ReactNode, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, ReactNode, useCallback } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 
 export type PageName = 'home' | 'about' | 'events' | 'team' | 'blog' | 'contact';
@@ -17,19 +16,33 @@ const NavigationContext = createContext<NavigationContextType | undefined>(undef
 
 export function NavigationProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const pathname = usePathname();
-  
-  const currentPage = (pathname.split('/')[1] || 'about') as PageName;
-  const activeEventSlug = pathname.startsWith('/events/') ? pathname.split('/')[2] : null;
+  const pathname = usePathname() || '/';
 
-  const navigate = useCallback((page: PageName, anchor?: string) => {
-    const p = page === 'about' ? '/' : '/' + page;
-    router.push(p + (anchor ? '#' + anchor.replace(/^#/, '') : ''));
-  }, [router]);
+  const firstSeg = pathname.split('/')[1] || 'about';
+  const currentPage: PageName = (
+    firstSeg === 'home' || firstSeg === 'about'
+      ? 'about'
+      : ['events', 'team', 'blog', 'contact'].includes(firstSeg)
+      ? firstSeg
+      : 'about'
+  ) as PageName;
+  const activeEventSlug = pathname.startsWith('/events/') ? pathname.split('/')[2] || null : null;
 
-  const openEvent = useCallback((slug: string) => {
-    router.push('/events/' + slug);
-  }, [router]);
+  const navigate = useCallback(
+    (page: PageName, anchor?: string) => {
+      const base = page === 'home' || page === 'about' ? '/' : `/${page}`;
+      const hash = anchor ? `#${anchor.replace(/^#/, '')}` : '';
+      router.push(`${base}${hash}`);
+    },
+    [router]
+  );
+
+  const openEvent = useCallback(
+    (slug: string) => {
+      router.push(`/events/${slug}`);
+    },
+    [router]
+  );
 
   const closeEvent = useCallback(() => {
     router.push('/events');

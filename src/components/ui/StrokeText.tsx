@@ -39,7 +39,8 @@ export function StrokeText({
 
   // Re-trigger stroke animation whenever text changes
   useEffect(() => {
-    setAnimKey((k) => k + 1)
+    const id = window.requestAnimationFrame(() => setAnimKey((k) => k + 1))
+    return () => window.cancelAnimationFrame(id)
   }, [text])
 
   const fontSizeCss = typeof fontSize === 'number' ? `${fontSize}px` : fontSize

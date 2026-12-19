@@ -375,7 +375,7 @@ function BaseParticleText({
           sampleParticles()
         })
       } else {
-        sampleParticles()
+        window.requestAnimationFrame(() => sampleParticles())
       }
     }
 

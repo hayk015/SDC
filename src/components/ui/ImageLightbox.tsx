@@ -58,7 +58,7 @@ export function ImageLightbox({
       >
         <div className="flex items-center gap-3">
           <span className="pixel text-[10px] text-lime">SDC CIT ARCHIVE</span>
-          <span className="hidden font-mono text-xs text-white/50 sm:inline">//</span>
+          <span className="hidden font-mono text-xs text-white/50 sm:inline">{'//'}</span>
           <h4 className="font-display text-sm font-black uppercase text-cream truncate max-w-md">
             {title}
           </h4>

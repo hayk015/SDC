@@ -109,7 +109,7 @@ export function AccordionGallery({
             onMouseLeave={handleMouseLeave}
             className={clsx(
               'group relative overflow-hidden cursor-pointer transition-all preserve-3d',
-              isExpanded ? 'z-10 shadow-xl ring-2 ring-lime/70' : 'z-0 opacity-80 hover:opacity-100'
+              isExpanded ? 'z-10 shadow-xl ring-2 ring-logoIndigo/70' : 'z-0 opacity-85 hover:opacity-100'
             )}
             style={{
               flex: `${currentRatio * 100} 1 0%`,
@@ -160,7 +160,7 @@ export function AccordionGallery({
               <div
                 className="absolute inset-0 pointer-events-none border-2 transition-all rounded-inherit"
                 style={{
-                  borderColor: accentColor === '#ffffff' ? '#CFFF5E' : accentColor,
+                  borderColor: accentColor === '#ffffff' ? '#583DF6' : accentColor,
                   borderRadius: `${radius}px`,
                 }}
               />
@@ -173,17 +173,17 @@ export function AccordionGallery({
                 <div className="flex items-center justify-between">
                   <span
                     className={clsx(
-                      'pixel text-[9px] px-2.5 py-1 rounded-full border border-ink/40 shadow-sm transition-all',
+                      'font-mono text-[10px] font-semibold px-3 py-1 rounded-full transition-all',
                       isExpanded
-                        ? 'bg-lime text-ink font-bold shadow-[2px_2px_0_#000]'
-                        : 'bg-ink/80 text-cream backdrop-blur-sm'
+                        ? 'bg-white text-ink shadow-sm'
+                        : 'bg-ink/75 text-white backdrop-blur-sm'
                     )}
                   >
                     {item.badge || `EVENT 0${(item.order ?? index + 1)}`}
                   </span>
 
                   {isExpanded && item.link && (
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cream text-ink border border-ink shadow-hard">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-ink shadow-sm">
                       <ArrowUpRight size={14} />
                     </span>
                   )}
@@ -194,7 +194,7 @@ export function AccordionGallery({
                   {isExpanded ? (
                     <div className="flex flex-col gap-1 animate-fade-in">
                       {item.subtitle && (
-                        <p className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider">
+                        <p className="font-mono text-[10px] text-logoSky font-semibold uppercase tracking-wider">
                           {item.subtitle}
                         </p>
                       )}

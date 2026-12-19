@@ -1,130 +1,183 @@
 "use client";
-import { useMemo } from 'react'
-import { EventAccordionShowcase } from '../components/events/EventAccordionShowcase'
-import { UpcomingEvents } from '../sections/SpecialEvents'
-import { useNavigation } from '../context/NavigationContext'
-import {
-  Sparkles,
-  ArrowDown,
-} from 'lucide-react'
-import { DriftWall } from '../components/ui/DriftWall'
-import type { DriftWallItem } from '../components/ui/DriftWall'
-import { ORDERED_EVENTS } from '../data/eventsData'
-import { EventDetailPage } from './EventDetailPage'
+import { useMemo, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Calendar, Sparkles } from 'lucide-react';
+import clsx from 'clsx';
+import { DriftWall, type DriftWallItem } from '../components/ui/DriftWall';
+import { EventAccordionShowcase } from '../components/events/EventAccordionShowcase';
+import { UpcomingEvents } from '../sections/SpecialEvents';
+import { useNavigation } from '../context/NavigationContext';
+import { ORDERED_EVENTS } from '../data/eventsData';
+import { EVENT_PHOTOS } from '../data/eventPhotos';
+import { EventDetailPage } from './EventDetailPage';
 
-// ── Main event photos (one representative "hero" per event, for DriftWall) ─────
-// Inauguration
-const inag1 = '/event/inaguration/WhatsApp Image 2026-10-05 at 14.30.20.jpeg'
-const inag3 = '/event/inaguration/WhatsApp Image 2026-10-05 at 14.36.49.jpeg'
-const inag5 = '/event/inaguration/WhatsApp Image 2026-10-05 at 14.41.35.jpeg'
-const inag7 = '/event/inaguration/WhatsApp Image 2026-10-05 at 14.43.12.jpeg'
-const inag9 = '/event/inaguration/WhatsApp Image 2026-10-05 at 14.45.38.jpeg'
-const inag11 = '/event/inaguration/WhatsApp Image 2026-10-05 at 14.50.47.jpeg'
+const DOT_COLORS = [
+  '#583DF6',
+  '#7020B0',
+  '#18A0E0',
+  '#D808C8',
+  '#583DF6',
+  '#18A0E0',
+];
 
-// Skill Issues
-const skill1 = '/event/skillissues/DAW06183.JPG.jpeg'
-const skill3 = '/event/skillissues/WhatsApp Image 2026-10-05 at 15.05.40.jpeg'
-const skill5 = '/event/skillissues/WhatsApp Image 2026-10-05 at 15.06.54.jpeg'
-const skill7 = '/event/skillissues/WhatsApp Image 2026-10-05 at 15.08.17.jpeg'
-
-// DSA Dusted
-const dusted1 = '/event/DSADusted/WhatsApp Image 2026-10-05 at 14.43.12.jpeg'
-const dusted3 = '/event/DSADusted/WhatsApp Image 2026-10-05 at 15.10.34.jpeg'
-const dusted5 = '/event/DSADusted/WhatsApp Image 2026-10-05 at 15.11.50.jpeg'
-
-// DSA Challenge
-const challenge1 = '/event/DSAChallenge/WhatsApp Image 2026-10-05 at 15.13.17.jpeg'
-const challenge3 = '/event/DSAChallenge/WhatsApp Image 2026-10-05 at 15.14.47.jpeg'
-const challenge5 = '/event/DSAChallenge/WhatsApp Image 2026-10-05 at 15.15.16.jpeg'
-
-// How to Pitch
-const pitch1 = '/event/howtopich/WhatsApp Image 2026-10-05 at 15.17.18.jpeg'
-const pitch3 = '/event/howtopich/WhatsApp Image 2026-10-05 at 15.21.16.jpeg'
-const pitch5 = '/event/howtopich/WhatsApp Image 2026-10-05 at 15.22.10.jpeg'
-
-// Git & Deployment
-const git1 = '/event/git/WhatsApp Image 2026-10-05 at 15.23.24 (1).jpeg'
-const git2 = '/event/git/WhatsApp Image 2026-10-05 at 15.23.24.jpeg'
-const git3 = '/event/git/WhatsApp Image 2026-10-05 at 15.23.25.jpeg'
-
-// ── Map event id → slug ────────────────────────────────────────────────────────
-const EVENT_ID_TO_SLUG: Record<string, string> = {
-  'event-1': 'inauguration',
-  'event-2': 'skill-issues',
-  'event-3': 'dsa-dusted',
-  'event-4': 'dsa-challenge',
-  'event-5': 'how-to-pitch-without-an-idea',
-  'event-6': 'git-and-production-deployment-workshop',
-}
-
-// ── Drift wall photo pool, tagged per event ────────────────────────────────────
-const DRIFT_PHOTOS: { image: string; eventId: string; title: string }[] = [
-  // Inauguration
-  { image: inag1, eventId: 'event-1', title: 'Inauguration – Launch Ceremony' },
-  { image: inag3, eventId: 'event-1', title: 'Inauguration – Milestone Showcase' },
-  { image: inag5, eventId: 'event-1', title: 'Inauguration – Keynote Address' },
-  { image: inag7, eventId: 'event-1', title: 'Inauguration – Felicitation' },
-  { image: inag9, eventId: 'event-1', title: 'Inauguration – Appointment Letters' },
-  { image: inag11, eventId: 'event-1', title: 'Inauguration – Group Photo' },
-
-  // Skill Issues
-  { image: skill1, eventId: 'event-2', title: 'Skill Issues – Arena Setup' },
-  { image: skill3, eventId: 'event-2', title: 'Skill Issues – Team Battle' },
-  { image: skill5, eventId: 'event-2', title: 'Skill Issues – Code Debug Round' },
-  { image: skill7, eventId: 'event-2', title: 'Skill Issues – Winners' },
-
-  // DSA Dusted
-  { image: dusted1, eventId: 'event-3', title: 'DSA Dusted – Workshop Session' },
-  { image: dusted3, eventId: 'event-3', title: 'DSA Dusted – Problem Solving' },
-  { image: dusted5, eventId: 'event-3', title: 'DSA Dusted – Speaker Q&A' },
-
-  // DSA Challenge
-  { image: challenge1, eventId: 'event-4', title: 'DSA Challenge – Contest Live' },
-  { image: challenge3, eventId: 'event-4', title: 'DSA Challenge – Coding Round' },
-  { image: challenge5, eventId: 'event-4', title: 'DSA Challenge – Leaderboard' },
-
-  // How to Pitch
-  { image: pitch1, eventId: 'event-5', title: 'How to Pitch – Keynote' },
-  { image: pitch3, eventId: 'event-5', title: 'How to Pitch – Interactive Session' },
-  { image: pitch5, eventId: 'event-5', title: 'How to Pitch – Audience Q&A' },
-
-  // Git & Deployment
-  { image: git1, eventId: 'event-6', title: 'Git Workshop – Hands-on Coding' },
-  { image: git2, eventId: 'event-6', title: 'Git Workshop – Live Deployment' },
-  { image: git3, eventId: 'event-6', title: 'Git Workshop – Group Session' },
-]
+const DRIFT_ITEMS_DATA: Array<{ image: string; slug: string; title: string }> =
+  ORDERED_EVENTS.flatMap((ev) => {
+    const photos = EVENT_PHOTOS[ev.id] ?? [];
+    return photos.slice(0, 4).map((photo, idx) => ({
+      image: encodeURI(photo),
+      slug: ev.slug,
+      title: `${ev.shortTitle} · #${idx + 1}`,
+    }));
+  });
 
 export function EventsPage() {
-  const { activeEventSlug, openEvent } = useNavigation()
+  const { activeEventSlug, openEvent } = useNavigation();
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  // Build DriftWall items: clicking any photo opens its dedicated separate event page!
   const driftItems: DriftWallItem[] = useMemo(
     () =>
-      DRIFT_PHOTOS.map((p) => {
-        const slug = EVENT_ID_TO_SLUG[p.eventId] || 'inauguration'
-        return {
-          image: p.image,
-          title: p.title,
-          onClick: () => openEvent(slug),
-        }
-      }),
+      DRIFT_ITEMS_DATA.map((p) => ({
+        image: p.image,
+        title: p.title,
+        onClick: () => openEvent(p.slug),
+      })),
     [openEvent]
-  )
+  );
 
-  // If a specific event is active in navigation, render its dedicated separate page!
   if (activeEventSlug) {
-    return <EventDetailPage slug={activeEventSlug} />
+    return <EventDetailPage slug={activeEventSlug} />;
   }
 
+  const leftWall = ORDERED_EVENTS.filter((_, i) => i % 2 === 0);
+  const rightWall = ORDERED_EVENTS.filter((_, i) => i % 2 === 1);
+
   return (
-    <div className="bg-cream">
-      {/* ═══════════════════════════════════════════════════════════════════════
-          DRIFT WALL HERO — Immersive 3D photo wall of all SDC events
-          High visibility, crisp contrast, hover-pause, click to open event
-       ═══════════════════════════════════════════════════════════════════════ */}
-      <section className="relative border-b-2 border-ink bg-[#060010] overflow-hidden">
-        {/* DriftWall fills this container with full brightness */}
-        <div style={{ height: 620 }} className="relative">
+    <div className="bg-canvas text-ink">
+      {/* 1. Kringle Work Header */}
+      <section className="bg-canvas pt-28 pb-12 lg:pt-36 lg:pb-16">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-inkSoft">
+                ( SDC CIT · 2025–2026 Archive )
+              </span>
+              <h1 className="kringle-h1 mt-4 text-ink">
+                Events{' '}
+                <span className="font-normal text-ink/35">
+                  (0{ORDERED_EVENTS.length})
+                </span>
+              </h1>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                const el = document.getElementById('up-close-events');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-5 py-2.5 text-sm font-medium text-ink shadow-hard-soft transition-transform hover:-translate-y-0.5"
+            >
+              <span>Browse Up Close</span>
+              <ArrowDown size={15} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Kringle ProjectRow Hover-Peek Index List */}
+      <section className="bg-canvas pb-20">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+          <div className="border-t border-ink/15">
+            {ORDERED_EVENTS.map((ev, idx) => {
+              const isHovered = hoveredIdx === idx;
+              const peekPhoto = encodeURI(EVENT_PHOTOS[ev.id]?.[0] ?? '/images/logo.png');
+              const dotColor = DOT_COLORS[idx % DOT_COLORS.length];
+
+              return (
+                <div
+                  key={ev.id}
+                  role="button"
+                  tabIndex={0}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                  onClick={() => openEvent(ev.slug)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openEvent(ev.slug);
+                    }
+                  }}
+                  className="group relative grid cursor-pointer items-center gap-4 border-b border-ink/15 py-6 sm:py-7 md:grid-cols-[80px_1.6fr_0.9fr_0.9fr_auto]"
+                >
+                  <span className="font-mono text-xs text-inkSoft">
+                    0{ev.order}
+                  </span>
+
+                  <div className="flex items-center gap-3">
+                    <span
+                      className="inline-block shrink-0 rounded-full transition-all duration-300 ease-kringle"
+                      style={{
+                        width: isHovered ? 18 : 0,
+                        height: 18,
+                        backgroundColor: dotColor,
+                        opacity: isHovered ? 1 : 0,
+                      }}
+                    />
+                    <span className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ink transition-colors group-hover:text-logoIndigo">
+                      {ev.shortTitle}
+                    </span>
+                  </div>
+
+                  <span className="font-mono text-xs uppercase tracking-wider text-inkSoft">
+                    {ev.category}
+                  </span>
+
+                  <span className="font-mono text-xs text-inkSoft">
+                    {ev.dateLabel}
+                  </span>
+
+                  <span className="hidden md:inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 transition-all duration-300 group-hover:rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+                    <ArrowUpRight size={16} />
+                  </span>
+
+                  {/* Floating Desktop Peek Thumbnail */}
+                  <div
+                    aria-hidden="true"
+                    className={clsx(
+                      'pointer-events-none hidden lg:block fixed right-20 top-1/2 -translate-y-1/2 z-40 h-[250px] w-[200px] overflow-hidden rounded-[20px] border-4 border-white shadow-kringle-lg transition-all duration-500 ease-kringle',
+                      isHovered
+                        ? 'opacity-100 scale-100 rotate-[-4deg]'
+                        : 'opacity-0 scale-90 rotate-[4deg]'
+                    )}
+                  >
+                    <img
+                      src={peekPhoto}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Interactive 3D Drift Wall Archive */}
+      <section className="relative overflow-hidden bg-[#161326] py-10 text-white">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 pb-6 sm:px-8">
+          <div className="flex items-center gap-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-logoCyanLight animate-pulse" />
+            <span className="font-mono text-xs uppercase tracking-widest text-logoSky">
+              Live 3D Photo Wall · Hover to pause · Click any frame
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-white/60">
+            <Sparkles size={13} className="text-logoLavender" />
+            6 Event Archives
+          </span>
+        </div>
+
+        <div style={{ height: 540 }} className="relative">
           <DriftWall
             items={driftItems}
             columns={5}
@@ -148,79 +201,136 @@ export function EventsPage() {
             pauseOnHover={true}
             grayscale={false}
           />
+        </div>
+      </section>
 
-          {/* Floating Top Control HUD — Does NOT obscure photos in the center */}
-          <div className="pointer-events-none absolute top-5 left-5 right-5 z-20 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 rounded-2xl border-2 border-ink bg-cream/95 px-4 py-2 shadow-hard backdrop-blur-md">
-              <span className="flex h-3 w-3 rounded-full bg-lime border border-ink animate-pulse" />
-              <span className="pixel text-[10px] md:text-xs text-ink font-bold">
-                SDC CIT // LIVE EVENT ARCHIVES
-              </span>
-              <span className="hidden sm:inline-block rounded-full bg-pink px-2 py-0.5 font-mono text-[9px] font-bold text-ink border border-ink">
-                {ORDERED_EVENTS.length} EVENTS
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 rounded-2xl border-2 border-ink bg-ink/90 px-3.5 py-1.5 text-cream shadow-hard backdrop-blur-md">
-              <Sparkles size={13} className="text-lime animate-spin-slow" />
-              <span className="pixel text-[8px] md:text-[9px] text-lime">
-                HOVER TO PAUSE • CLICK PHOTO TO OPEN EVENT
-              </span>
-            </div>
+      {/* 4. Kringle "Up close." 2-Column Staggered Photo Wall */}
+      <section
+        id="up-close-events"
+        className="scroll-mt-24 bg-canvas py-[90px] lg:py-[130px]"
+      >
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+          <div className="pb-12">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-inkSoft">
+              ( Case Studies &amp; Interactive Simulators )
+            </span>
+            <h2 className="kringle-h2 mt-2 text-ink">Up close.</h2>
           </div>
 
-          {/* Floating Bottom Quick Jump Bar */}
-          <div className="pointer-events-none absolute bottom-5 left-5 right-5 z-20 flex flex-wrap items-center justify-between gap-3">
-            {/* Quick jump pills */}
-            <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-2xl border-2 border-ink bg-cream/95 p-2 shadow-hard backdrop-blur-md">
-              <span className="pixel text-[8px] text-inkSoft uppercase px-2 hidden md:inline">
-                QUICK JUMP:
-              </span>
-              {ORDERED_EVENTS.map((ev) => (
-                <button
+          <div className="grid gap-10 md:grid-cols-2 md:gap-12">
+            {/* Left Stagger Column */}
+            <div className="space-y-12">
+              {leftWall.map((ev) => (
+                <EventWallCard
                   key={ev.id}
-                  onClick={() => openEvent(ev.slug)}
-                  className="rounded-lg border border-ink bg-white px-2.5 py-1 text-[10px] font-bold text-ink hover:bg-lime hover:scale-105 active:scale-95 transition-all shadow-[1px_1px_0px_#000]"
-                >
-                  <span className="pixel text-[8px] text-peri mr-1">0{ev.order}</span>
-                  <span>{ev.shortTitle.replace(/^\d+\.\s*/, '')}</span>
-                </button>
+                  event={ev}
+                  onOpen={() => openEvent(ev.slug)}
+                />
               ))}
             </div>
 
-            {/* Scroll Down Hint Button */}
-            <div className="pointer-events-auto">
-              <button
-                onClick={() => {
-                  const el = document.getElementById('ordered-events')
-                  if (el) el.scrollIntoView({ behavior: 'smooth' })
-                }}
-                className="flex items-center gap-2 rounded-2xl border-2 border-ink bg-lime px-4 py-2 text-ink shadow-hard hover:bg-pink hover:-translate-y-0.5 transition-all font-display text-xs font-black uppercase"
-                aria-label="Scroll to events list"
-              >
-                <span>Browse All</span>
-                <ArrowDown size={14} className="animate-bounce" />
-              </button>
+            {/* Right Stagger Column (+140px offset on desktop matching Kringle) */}
+            <div className="space-y-12 md:pt-[140px]">
+              {rightWall.map((ev) => (
+                <EventWallCard
+                  key={ev.id}
+                  event={ev}
+                  onOpen={() => openEvent(ev.slug)}
+                />
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════════════════════
-          OFFICIAL SDC EVENT ARCHIVES — ACCORDION GALLERY WITH STROKEMATION & TYPEWRITER
-          Interactive expanding gallery with StrokeText and TextType automation
-       ═══════════════════════════════════════════════════════════════════════ */}
+      {/* 5. Expanding Accordion Showcase */}
       <section
         id="ordered-events"
-        className="scroll-mt-16 border-b-2 border-ink bg-cream px-4 py-12 sm:px-6 md:px-10 md:py-16"
+        className="scroll-mt-24 bg-canvasAlt py-[80px] lg:py-[110px]"
       >
-        <EventAccordionShowcase onOpenEvent={openEvent} />
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
+          <EventAccordionShowcase onOpenEvent={openEvent} />
+        </div>
       </section>
 
-
-      {/* Upcoming Events */}
+      {/* 6. Upcoming Events */}
       <UpcomingEvents />
     </div>
-  )
+  );
 }
-export default EventsPage
+
+function EventWallCard({
+  event,
+  onOpen,
+}: {
+  event: (typeof ORDERED_EVENTS)[number];
+  onOpen: () => void;
+}) {
+  const cover = encodeURI(EVENT_PHOTOS[event.id]?.[0] ?? '/images/logo.png');
+
+  return (
+    <article
+      onClick={onOpen}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      className="group cursor-pointer space-y-5"
+    >
+      <div className="relative h-[380px] sm:h-[500px] overflow-hidden rounded-[26px] bg-ink/10 shadow-kringle">
+        <img
+          src={cover}
+          alt={event.title}
+          className="h-full w-full object-cover transition-transform duration-700 ease-kringle group-hover:scale-[1.05]"
+          loading="lazy"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+
+        <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-ink backdrop-blur-md">
+          <span>0{event.order}</span>
+          <span className="opacity-40">·</span>
+          <span className="inline-flex items-center gap-1">
+            <Calendar size={12} />
+            {event.dateLabel}
+          </span>
+        </div>
+
+        <div className="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink shadow-card transition-all duration-300 group-hover:bg-ink group-hover:text-white">
+          <span>See the event</span>
+          <ArrowUpRight size={14} />
+        </div>
+      </div>
+
+      <div className="flex items-start justify-between gap-4 px-1">
+        <div>
+          <span className="font-mono text-xs uppercase tracking-wider text-logoIndigo">
+            {event.category}
+          </span>
+          <h3 className="kringle-h3 mt-1 text-ink group-hover:text-logoIndigo transition-colors">
+            {event.title}
+          </h3>
+          <p className="mt-2 max-w-md text-sm text-inkSoft line-clamp-2">
+            {event.tagline}
+          </p>
+        </div>
+
+        {event.stats[0] && (
+          <div className="hidden sm:block text-right shrink-0">
+            <p className="font-display text-2xl font-bold text-ink">
+              {event.stats[0].value}
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-wider text-inkSoft">
+              {event.stats[0].label}
+            </p>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export default EventsPage;

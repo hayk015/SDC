@@ -101,14 +101,14 @@ export function useLanyardSlot(id: string, inView: boolean): boolean {
 
   useEffect(() => {
     if (!ctx) {
-      setHasSlot(inView);
-      return;
+      const t = window.setTimeout(() => setHasSlot(inView), 0);
+      return () => window.clearTimeout(t);
     }
 
     if (!inView) {
       ctx.release(id);
-      setHasSlot(false);
-      return;
+      const t = window.setTimeout(() => setHasSlot(false), 0);
+      return () => window.clearTimeout(t);
     }
 
     const check = () => {

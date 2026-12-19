@@ -1,6 +1,6 @@
 
-import { AboutPage } from '../page-components/AboutPage';
+import { HomePage } from '../page-components/HomePage';
 
 export default function Page() {
-  return <AboutPage />;
+  return <HomePage />;
 }

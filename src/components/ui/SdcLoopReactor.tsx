@@ -71,7 +71,7 @@ const STAGES: StageInfo[] = [
     title: 'Review With Peers',
     desc: 'Honest pull request reviews, benchmark tests, and peer architectural critiques without gatekeeping.',
     color: 'bg-lime text-ink',
-    accentColor: '#CFFF5E',
+    accentColor: '#18A0E0',
     borderColor: 'border-lime',
     glowColor: 'rgba(207, 255, 94, 0.45)',
     icon: Users,
@@ -250,14 +250,14 @@ export function SdcLoopReactor() {
                   <svg className="absolute inset-0 h-full w-full pointer-events-none" viewBox="0 0 400 110">
                     <defs>
                       <linearGradient id="racetrackBorderGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#00D2FF" />
-                        <stop offset="50%" stopColor="#6F21AD" />
-                        <stop offset="100%" stopColor="#BA10C0" />
+                        <stop offset="0%" stopColor="#18A0E0" />
+                        <stop offset="50%" stopColor="#583DF6" />
+                        <stop offset="100%" stopColor="#D808C8" />
                       </linearGradient>
                       <linearGradient id="racetrackBeamGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#00D2FF" stopOpacity="0" />
-                        <stop offset="70%" stopColor="#BA10C0" stopOpacity="0.8" />
-                        <stop offset="100%" stopColor="#CFFF5E" stopOpacity="1" />
+                        <stop offset="0%" stopColor="#18A0E0" stopOpacity="0" />
+                        <stop offset="70%" stopColor="#D808C8" stopOpacity="0.8" />
+                        <stop offset="100%" stopColor="#583DF6" stopOpacity="1" />
                       </linearGradient>
                       <filter id="racetrackGlow" x="-20%" y="-20%" width="140%" height="140%">
                         <feGaussianBlur stdDeviation="3" result="blur" />

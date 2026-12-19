@@ -1,186 +1,177 @@
 "use client";
-import { useState } from 'react'
-import { ArrowRight, Calendar, MapPin, Sparkles, ExternalLink } from 'lucide-react'
-import { AccordionGallery, AccordionGalleryItem } from '../ui/AccordionGallery'
-import { StrokeText } from '../ui/StrokeText'
-import { TextType } from '../ui/TextType'
-import { ORDERED_EVENTS } from '../../data/eventsData'
-
-// Real event photography
-const inag11 = '/event/inaguration/WhatsApp Image 2026-10-05 at 14.50.47.jpeg'
-const skill1 = '/event/skillissues/DAW06183.JPG.jpeg'
-const dusted3 = '/event/DSADusted/WhatsApp Image 2026-10-05 at 15.10.34.jpeg'
-const challenge1 = '/event/DSAChallenge/WhatsApp Image 2026-10-05 at 15.13.17.jpeg'
-const pitch1 = '/event/howtopich/WhatsApp Image 2026-10-05 at 15.17.18.jpeg'
-const git1 = '/event/git/WhatsApp Image 2026-10-05 at 15.23.24 (1).jpeg'
-
-const EVENT_PHOTOS = [
-  inag11,
-  skill1,
-  dusted3,
-  challenge1,
-  pitch1,
-  git1,
-]
+import { useState } from 'react';
+import {
+  ArrowRight,
+  Calendar,
+  ExternalLink,
+  MapPin,
+  Sparkles,
+} from 'lucide-react';
+import { ORDERED_EVENTS } from '../../data/eventsData';
+import { EVENT_PHOTOS } from '../../data/eventPhotos';
+import AccordionGallery, { type AccordionGalleryItem } from '../ui/AccordionGallery';
+import { StrokeText } from '../ui/StrokeText';
+import { TextType } from '../ui/TextType';
 
 interface EventAccordionShowcaseProps {
-  onOpenEvent: (slug: string) => void
+  onOpenEvent: (slug: string) => void;
 }
 
 export function EventAccordionShowcase({ onOpenEvent }: EventAccordionShowcaseProps) {
-  const [selectedIndex, setSelectedIndex] = useState(1) // Default to Skill Issues (index 1)
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
-  const items: AccordionGalleryItem[] = ORDERED_EVENTS.map((ev, idx) => ({
-    image: EVENT_PHOTOS[idx] || inag11,
-    label: ev.shortTitle.replace(/^\d+\.\s*/, ''),
-    badge: `0${ev.order} // ${ev.category.toUpperCase()}`,
-    subtitle: `${ev.dateLabel} • ${ev.speakersOrLead.split('(')[0].trim()}`,
-    link: `#event-${ev.slug}`,
-    order: ev.order,
-  }))
+  const items: AccordionGalleryItem[] = ORDERED_EVENTS.map((ev) => {
+    const photos = EVENT_PHOTOS[ev.id] || [];
+    return {
+      image: encodeURI(photos[0] || ''),
+      label: ev.shortTitle.replace(/^\d+\.\s*/, ''),
+      subtitle: `${ev.dateLabel} · ${ev.category}`,
+      badge: `EVENT 0${ev.order}`,
+      order: ev.order,
+    };
+  });
 
-  const activeEvent = ORDERED_EVENTS[selectedIndex] || ORDERED_EVENTS[0]
+  const activeEvent = ORDERED_EVENTS[selectedIndex] || ORDERED_EVENTS[0];
 
-  // Dynamic typing text array for TextType component
   const dynamicTypingTexts = [
     activeEvent.tagline,
     `Keynote & Lead: ${activeEvent.speakersOrLead}`,
     `${activeEvent.stats[0]?.label || 'Attendance'}: ${activeEvent.stats[0]?.value || '100%'}`,
     activeEvent.description.slice(0, 140) + '...',
-  ]
+  ];
 
   return (
-    <div className="w-full flex flex-col gap-8">
-      {/* Header kicker */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-ink pb-6">
+    <div className="flex w-full flex-col gap-8">
+      {/* Header */}
+      <div className="flex flex-col justify-between gap-4 border-b border-ink/12 pb-6 md:flex-row md:items-end">
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="pixel text-[10px] text-lime bg-ink px-2.5 py-1 rounded-full border border-lime shadow-[2px_2px_0_#000] flex items-center gap-1.5">
-              <Sparkles size={12} className="text-lime" />
-              <span>OFFICIAL EVENT ARCHIVES</span>
+          <div className="mb-2 flex items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink shadow-hard-soft">
+              <Sparkles size={12} className="text-logoPurple" />
+              <span>Official Event Archives</span>
             </span>
             <span className="font-mono text-xs text-inkSoft">CIT SDC CHAPTER</span>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-ink">
-            Interactive Event Gallery
-          </h2>
-          <p className="font-mono text-xs sm:text-sm text-inkSoft mt-1">
-            HOVER OVER ANY ARCHIVE SHEET TO EXPAND • DYNAMIC STROKE & TYPEWRITER TELEMETRY
+          <h2 className="kringle-h3 text-ink">Interactive Event Gallery</h2>
+          <p className="mt-1 font-mono text-xs text-inkSoft sm:text-sm">
+            Hover over any archive strip to expand and inspect telemetry.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => onOpenEvent(activeEvent.slug)}
-          className="self-start md:self-auto flex items-center gap-2 rounded-2xl border-2 border-ink bg-lime px-5 py-2.5 font-display text-xs font-black uppercase text-ink shadow-hard hover:bg-pink hover:-translate-y-0.5 active:scale-95 transition-all"
+          className="inline-flex items-center gap-2 self-start rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-logoIndigo active:scale-95 md:self-auto"
         >
           <span>Open {activeEvent.shortTitle.replace(/^\d+\.\s*/, '')}</span>
           <ArrowRight size={14} />
         </button>
       </div>
 
-      {/* Accordion Gallery Component with Hover Expand, Parallax, Tilt, Grayscale */}
-      <div className="rounded-3xl border-3 border-ink bg-creamDeep p-3 sm:p-4 shadow-hard">
+      {/* Accordion Gallery */}
+      <div className="rounded-[28px] bg-white p-3 sm:p-4 shadow-card">
         <AccordionGallery
           items={items}
           defaultIndex={selectedIndex}
           expandRatio={0.52}
           trigger="hover"
-          accentColor="#CFFF5E"
-          overlayColor="#060010"
+          accentColor="#7020B0"
+          overlayColor="#161326"
           textColor="#ffffff"
           grayscale
           showLabels
           duration={0.6}
           parallax={0.5}
-          tilt={8}
+          tilt={6}
           stagger={0.06}
-          height={460}
+          height={440}
           gap={10}
-          radius={16}
+          radius={18}
           orientation="horizontal"
           onSelect={(idx) => setSelectedIndex(idx)}
         />
       </div>
 
-      {/* Dynamic Event Details with StrokeText and TextType Automation */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left Column: StrokeText Automated Title & Badges */}
-        <div className="lg:col-span-7 flex flex-col justify-between rounded-3xl border-3 border-ink bg-white p-6 sm:p-8 shadow-hard">
+      {/* Dynamic Event Details & Telemetry Console */}
+      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+        <div className="flex flex-col justify-between rounded-[28px] bg-white p-6 shadow-card sm:p-8 lg:col-span-7">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="pixel text-[10px] text-ink bg-lime px-3 py-1 rounded-full border border-ink font-bold shadow-[2px_2px_0_#000]">
-                0{activeEvent.order} // {activeEvent.category.toUpperCase()}
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-logoLavender px-3 py-1 font-mono text-[11px] font-semibold text-ink">
+                0{activeEvent.order} {'//'} {activeEvent.category.toUpperCase()}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-ink bg-creamDeep border border-ink px-3 py-1 rounded-full">
-                <Calendar size={13} className="text-peri" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-canvas px-3 py-1 font-mono text-xs text-inkSoft">
+                <Calendar size={13} className="text-logoIndigo" />
                 {activeEvent.dateLabel}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-ink bg-creamDeep border border-ink px-3 py-1 rounded-full">
-                <MapPin size={13} className="text-pink" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-canvas px-3 py-1 font-mono text-xs text-inkSoft">
+                <MapPin size={13} className="text-logoMagenta" />
                 CIT Campus
               </span>
             </div>
 
-            {/* StrokeText Dynamic Title Automation */}
-            <div className="overflow-hidden min-h-[90px] flex items-center">
+            <div className="flex min-h-[84px] items-center overflow-hidden">
               <StrokeText
                 text={activeEvent.title.toUpperCase()}
-                strokeColor="#6F21AD"
-                fillColor="#0A0B10"
-                strokeWidth={1.8}
-                drawDuration={1.2}
+                strokeColor="#583DF6"
+                fillColor="#110E1B"
+                strokeWidth={1.6}
+                drawDuration={1.1}
                 fillDelay={0.25}
                 stagger={0.04}
                 trigger="mount"
                 fillMode="wipe"
-                fontSize={42}
-                fontWeight={900}
+                fontSize={40}
+                fontWeight={800}
                 letterSpacing={-1.5}
               />
             </div>
 
-            {/* Tagline */}
-            <p className="font-mono text-xs sm:text-sm font-bold text-peri mt-2 uppercase tracking-wide">
+            <p className="mt-2 font-mono text-xs font-semibold uppercase tracking-wide text-logoPurple sm:text-sm">
               {activeEvent.tagline}
             </p>
           </div>
 
-          {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-3 gap-3 mt-6 pt-6 border-t-2 border-ink/10">
-            <div className="rounded-xl border border-ink/20 bg-cream/70 p-3">
-              <span className="pixel text-[8.5px] text-inkSoft uppercase">{activeEvent.stats[0]?.label || 'METRIC'}</span>
-              <p className="font-display text-base font-black text-ink">{activeEvent.stats[0]?.value || '100+'}</p>
+          <div className="mt-6 grid grid-cols-3 gap-3 border-t border-ink/10 pt-6">
+            <div className="rounded-2xl bg-canvas p-3.5">
+              <span className="font-mono text-[10px] uppercase text-inkSoft">
+                {activeEvent.stats[0]?.label || 'METRIC'}
+              </span>
+              <p className="mt-1 font-display text-base font-bold text-ink">
+                {activeEvent.stats[0]?.value || '100+'}
+              </p>
             </div>
-            <div className="rounded-xl border border-ink/20 bg-cream/70 p-3">
-              <span className="pixel text-[8.5px] text-inkSoft">SPEAKER</span>
-              <p className="font-display text-xs font-black text-ink line-clamp-1">{activeEvent.speakersOrLead}</p>
+            <div className="rounded-2xl bg-canvas p-3.5">
+              <span className="font-mono text-[10px] uppercase text-inkSoft">SPEAKER</span>
+              <p className="mt-1 font-display text-xs font-bold text-ink line-clamp-1">
+                {activeEvent.speakersOrLead}
+              </p>
             </div>
-            <div className="rounded-xl border border-ink/20 bg-cream/70 p-3">
-              <span className="pixel text-[8.5px] text-inkSoft">CATEGORY</span>
-              <p className="font-display text-xs font-black text-[#0099D6]">{activeEvent.category.toUpperCase()}</p>
+            <div className="rounded-2xl bg-canvas p-3.5">
+              <span className="font-mono text-[10px] uppercase text-inkSoft">CATEGORY</span>
+              <p className="mt-1 font-display text-xs font-bold text-logoIndigo">
+                {activeEvent.category.toUpperCase()}
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Right Column: TextType Real-time Typing Console & Actions */}
-        <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border-3 border-ink bg-[#0B091A] text-cream p-6 sm:p-8 shadow-hard">
+        <div className="flex flex-col justify-between rounded-[28px] bg-[#161326] p-6 text-white shadow-kringle sm:p-8 lg:col-span-5">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-cream/20 mb-4">
+            <div className="mb-4 flex items-center justify-between border-b border-white/15 pb-3">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-lime animate-pulse inline-block" />
-                <span className="font-mono text-[10px] font-black uppercase tracking-widest text-lime">
-                  TELEMETRY CONSOLE // STREAM
+                <span className="inline-block h-2 w-2 rounded-full bg-logoCyanLight animate-pulse" />
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-logoSky">
+                  Telemetry Console
                 </span>
               </div>
-              <span className="font-mono text-[9px] text-cream/60">
-                ACTIVE_EVENT_ID: 0{activeEvent.order}
+              <span className="font-mono text-[10px] text-white/55">
+                EVENT 0{activeEvent.order}
               </span>
             </div>
 
-            {/* TextType Animation for Event Details */}
-            <div className="min-h-[140px] flex items-start py-2">
+            <div className="flex min-h-[130px] items-start py-2">
               <TextType
                 texts={dynamicTypingTexts}
                 typingSpeed={45}
@@ -188,16 +179,15 @@ export function EventAccordionShowcase({ onOpenEvent }: EventAccordionShowcasePr
                 pauseDuration={2200}
                 showCursor
                 cursorCharacter="▌"
-                className="text-xs sm:text-sm font-mono text-cyan-300 leading-relaxed"
+                className="font-mono text-xs leading-relaxed text-logoLavender sm:text-sm"
               />
             </div>
 
-            {/* Key Topics Badges */}
-            <div className="flex flex-wrap gap-1.5 mt-3">
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {activeEvent.highlights.slice(0, 3).map((hl, i) => (
                 <span
                   key={i}
-                  className="rounded-md border border-white/20 bg-white/10 px-2 py-0.5 font-mono text-[9.5px] text-cream/90"
+                  className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] text-white/85"
                 >
                   {hl}
                 </span>
@@ -205,25 +195,24 @@ export function EventAccordionShowcase({ onOpenEvent }: EventAccordionShowcasePr
             </div>
           </div>
 
-          {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 mt-6 pt-4 border-t border-cream/20">
+          <div className="mt-6 flex flex-col items-center gap-3 border-t border-white/15 pt-4 sm:flex-row">
             <button
               type="button"
               onClick={() => onOpenEvent(activeEvent.slug)}
-              className="w-full flex-1 flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-lime px-4 py-2.5 font-display text-xs font-black uppercase text-ink shadow-hard hover:bg-pink transition-all active:scale-95"
+              className="flex w-full flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-ink transition-all hover:bg-logoLavender active:scale-95"
             >
               <span>Explore Full Report</span>
               <ExternalLink size={13} />
             </button>
 
-            <span className="font-mono text-[10px] text-cream/70 text-center">
+            <span className="text-center font-mono text-[10px] text-white/60">
               Event #{activeEvent.order} of {ORDERED_EVENTS.length}
             </span>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default EventAccordionShowcase
+export default EventAccordionShowcase;

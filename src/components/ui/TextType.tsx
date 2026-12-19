@@ -67,9 +67,12 @@ export function TextType({
   // Reset when text changes
   const stringListKey = stringList.join('|||')
   useEffect(() => {
-    setCurrentTextIndex(0)
-    setDisplayText('')
-    setIsDeleting(false)
+    const id = window.requestAnimationFrame(() => {
+      setCurrentTextIndex(0)
+      setDisplayText('')
+      setIsDeleting(false)
+    })
+    return () => window.cancelAnimationFrame(id)
   }, [stringListKey])
 
   // Typing state machine
@@ -97,8 +100,10 @@ export function TextType({
       }, pauseDuration)
     } else if (isDeleting && displayText === '') {
       // Completed deleting
-      setIsDeleting(false)
-      setCurrentTextIndex((idx) => (idx + 1) % stringList.length)
+      timerRef.current = setTimeout(() => {
+        setIsDeleting(false)
+        setCurrentTextIndex((idx) => (idx + 1) % stringList.length)
+      }, 0)
     } else {
       // Step typing or deleting
       timerRef.current = setTimeout(() => {

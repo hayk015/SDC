@@ -244,7 +244,6 @@ export function CircularCarousel({
   const [ready, setReady] = useState<boolean>(false)
   const [dragging, setDragging] = useState<boolean>(false)
   const readyRef = useRef<boolean>(false)
-  readyRef.current = ready
 
   const stateRef = useRef<{
     angle: number
@@ -315,10 +314,13 @@ export function CircularCarousel({
     reduced,
   }
   const settingsRef = useRef(settings)
-  settingsRef.current = settings
-
   const onChangeRef = useRef(onChange)
-  onChangeRef.current = onChange
+
+  useEffect(() => {
+    readyRef.current = ready
+    settingsRef.current = settings
+    onChangeRef.current = onChange
+  })
 
   const dragSign = layout.inward ? -1 : 1
   const directionSign = (direction === 'right' ? 1 : -1) * dragSign
@@ -332,7 +334,9 @@ export function CircularCarousel({
 
   useEffect(() => {
     let cancelled = false
-    setReady(false)
+    Promise.resolve().then(() => {
+      if (!cancelled) setReady(false)
+    })
     const sources = sourcesKey.split('|').slice(0, 12)
     const load = (src: string) =>
       new Promise<void>((resolve) => {

@@ -27,25 +27,25 @@ export function InaugurationEffect() {
   const [activeTab, setActiveTab] = useState<'felicitation' | 'keynote'>('felicitation')
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border-2 border-ink bg-[#120B24] p-5 text-cream shadow-hard-soft">
-      {/* Decorative Golden Ambient Glow */}
-      <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#FE98F4]/20 blur-2xl" />
-      <div className="pointer-events-none absolute -left-12 -bottom-12 h-36 w-36 rounded-full bg-[#CFFF5E]/20 blur-2xl" />
+    <div className="relative overflow-hidden rounded-[22px] bg-[#161326] p-5 text-white shadow-card">
+      {/* Subtle Club Logo Ambient Glow */}
+      <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#D808C8]/20 blur-2xl" />
+      <div className="pointer-events-none absolute -left-12 -bottom-12 h-36 w-36 rounded-full bg-[#583DF6]/20 blur-2xl" />
 
       {/* Header bar */}
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
-          <span className="flex h-3 w-3 rounded-full bg-pink animate-pulse" />
-          <span className="pixel text-[10px] text-pink tracking-wider">
+          <span className="flex h-2.5 w-2.5 rounded-full bg-logoMagentaLight animate-pulse" />
+          <span className="font-mono text-[11px] font-semibold tracking-wider text-logoSky">
             CIT AUDITORIUM // CEREMONIAL LAUNCH
           </span>
         </div>
         <button
           onClick={() => setCelebrated(!celebrated)}
-          className={`flex items-center gap-1.5 rounded-full border border-ink px-3 py-1 font-mono text-xs font-black transition-all ${
+          className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all ${
             celebrated
-              ? 'bg-lime text-ink shadow-[2px_2px_0px_#fff]'
-              : 'bg-cream text-ink hover:bg-pink'
+              ? 'bg-logoIndigo text-white'
+              : 'bg-white text-ink hover:bg-logoLavender'
           }`}
         >
           <Sparkles size={12} className={celebrated ? 'animate-spin' : ''} />
@@ -55,12 +55,12 @@ export function InaugurationEffect() {
 
       {/* Dynamic Celebration Banner */}
       {celebrated && (
-        <div className="my-3 flex items-center justify-between rounded-xl border border-lime bg-lime/10 px-3 py-2 text-xs text-lime animate-pulse-soft">
+        <div className="my-3 flex items-center justify-between rounded-xl border border-logoCyanLight/40 bg-logoCyan/15 px-3 py-2 text-xs text-logoSky">
           <div className="flex items-center gap-2">
-            <Trophy size={14} className="text-lime" />
-            <span className="font-bold">Term 2026–27 Formally Commenced!</span>
+            <Trophy size={14} className="text-logoSky" />
+            <span className="font-semibold">Term 2026–27 Formally Commenced!</span>
           </div>
-          <span className="pixel text-[9px]">CONFIRMED</span>
+          <span className="font-mono text-[10px]">CONFIRMED</span>
         </div>
       )}
 
@@ -68,20 +68,20 @@ export function InaugurationEffect() {
       <div className="mt-4 flex gap-2">
         <button
           onClick={() => setActiveTab('felicitation')}
-          className={`flex-1 rounded-lg border border-white/20 px-3 py-1.5 text-xs font-bold transition-all ${
+          className={`flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
             activeTab === 'felicitation'
-              ? 'bg-pink text-ink shadow-[2px_2px_0px_#000]'
-              : 'bg-white/5 text-[#AEADFF] hover:bg-white/10'
+              ? 'bg-logoIndigo text-white'
+              : 'bg-white/10 text-logoLavender hover:bg-white/15'
           }`}
         >
           Chief Guest &amp; Memento
         </button>
         <button
           onClick={() => setActiveTab('keynote')}
-          className={`flex-1 rounded-lg border border-white/20 px-3 py-1.5 text-xs font-bold transition-all ${
+          className={`flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
             activeTab === 'keynote'
-              ? 'bg-pink text-ink shadow-[2px_2px_0px_#000]'
-              : 'bg-white/5 text-[#AEADFF] hover:bg-white/10'
+              ? 'bg-logoIndigo text-white'
+              : 'bg-white/10 text-logoLavender hover:bg-white/15'
           }`}
         >
           Appointment Letters
@@ -141,10 +141,14 @@ export function SkillIssuesEffect() {
     let interval: ReturnType<typeof setInterval> | null = null
     if (isRunning && seconds > 0) {
       interval = setInterval(() => {
-        setSeconds((prev) => (prev > 0 ? prev - 1 : 0))
+        setSeconds((prev) => {
+          if (prev <= 1) {
+            setIsRunning(false)
+            return 0
+          }
+          return prev - 1
+        })
       }, 1000)
-    } else if (seconds === 0) {
-      setIsRunning(false)
     }
     return () => {
       if (interval) clearInterval(interval)
@@ -209,18 +213,18 @@ export function SkillIssuesEffect() {
       <div className="mt-4">
         <button
           onClick={() => setIsOvercome(!isOvercome)}
-          className={`w-full rounded-xl border-2 border-ink p-3 text-left transition-all ${
+          className={`w-full rounded-xl p-3 text-left transition-all ${
             isOvercome
-              ? 'bg-lime text-ink shadow-[3px_3px_0px_#000]'
-              : 'bg-[#1E293B] text-cream hover:border-pink'
+              ? 'bg-logoIndigo text-white'
+              : 'border border-white/15 bg-white/5 text-white hover:border-logoIndigo'
           }`}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               {isOvercome ? (
-                <CheckCircle2 size={16} className="text-ink" />
+                <CheckCircle2 size={16} className="text-logoSky" />
               ) : (
-                <AlertTriangle size={16} className="text-yellow-400 animate-bounce" />
+                <AlertTriangle size={16} className="text-logoMagentaLight animate-bounce" />
               )}
               <span className="font-mono text-xs font-bold uppercase">
                 {isOvercome ? 'Skill Issue Overcome!' : 'Skill Issue Detected?'}
@@ -392,7 +396,7 @@ export function DsaChallengeEffect() {
         </div>
         <div className="mt-2 space-y-1 text-[11px] text-cream/80">
           <p><span className="text-pink">int</span> solveProblem(vector&lt;<span className="text-pink">int</span>&gt;&amp; nums) &#123;</p>
-          <p className="pl-4 text-[#38BDF8]">// Binary Search &amp; Greedy Partition</p>
+          <p className="pl-4 text-[#38BDF8]">{'// Binary Search & Greedy Partition'}</p>
           <p className="pl-4">sort(nums.begin(), nums.end());</p>
           <p className="pl-4">return evaluateOptimalPartition(nums);</p>
           <p>&#125;</p>
@@ -404,7 +408,7 @@ export function DsaChallengeEffect() {
         <button
           onClick={handleRunTests}
           disabled={isRunningTests}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-ink bg-lime px-3 py-2 font-mono text-xs font-bold text-ink shadow-[2px_2px_0px_#000] hover:bg-[#b8f53a] active:translate-y-0.5 disabled:opacity-50"
+          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-logoIndigo px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-logoPurple active:translate-y-0.5 disabled:opacity-50"
         >
           {isRunningTests ? (
             <RotateCcw size={14} className="animate-spin text-ink" />
@@ -649,7 +653,7 @@ export function GitDeploymentEffect() {
       <div className="flex flex-col sm:flex-row gap-2">
         <button
           onClick={handleDeploy}
-          className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border-2 border-ink bg-lime px-3 py-2 font-mono text-xs font-bold text-ink shadow-[2px_2px_0px_#000] hover:bg-[#bcf838] active:translate-y-0.5"
+          className="flex-1 flex items-center justify-center gap-1.5 rounded-full bg-logoIndigo px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-logoPurple active:translate-y-0.5"
         >
           <Rocket size={13} />
           <span>{pipelineState === 'deployed' ? 'Redeploy Commit 🚀' : 'Trigger Git Push'}</span>

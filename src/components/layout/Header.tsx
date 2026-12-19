@@ -1,15 +1,14 @@
 "use client";
-import { useState, useEffect, useCallback } from 'react'
-import { Menu, X } from 'lucide-react'
-import clsx from 'clsx'
-import { Button } from '../ui/Button'
-import { useNavigation, PageName } from '../../context/NavigationContext'
-const sdcLogo = '/images/logo.png'
+import { useState, useEffect, useCallback } from 'react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import clsx from 'clsx';
+import { useNavigation, PageName } from '../../context/NavigationContext';
+
+const sdcLogo = '/logo.png';
 
 interface NavItem {
-  label: string
-  page: PageName
-  anchor?: string
+  label: string;
+  page: PageName;
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -18,150 +17,163 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Team', page: 'team' },
   { label: 'Blog', page: 'blog' },
   { label: 'Contact', page: 'contact' },
-]
+];
 
 export function Header() {
-  const [open, setOpen] = useState(false)
-  const { currentPage, navigate } = useNavigation()
+  const [open, setOpen] = useState(false);
+  const { currentPage, navigate } = useNavigation();
 
-  const close = useCallback(() => setOpen(false), [])
+  const close = useCallback(() => setOpen(false), []);
 
-  const handleNavClick = (item: NavItem) => {
-    navigate(item.page, item.anchor)
-    close()
-  }
+  const handleNavClick = (page: PageName) => {
+    navigate(page);
+    close();
+  };
 
   useEffect(() => {
     if (open) {
-      document.body.style.overflow = 'hidden'
+      document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = ''
+      document.body.style.overflow = '';
     }
     return () => {
-      document.body.style.overflow = ''
-    }
-  }, [open])
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 bg-cream">
-      <div className="flex items-center justify-between gap-4 border-b-2 border-ink px-4 py-3.5 sm:px-6 md:px-8">
-        <button
-          type="button"
-          onClick={() => navigate('about')}
-          className="group flex items-center gap-2.5 text-left focus:outline-none"
-          aria-label="SDC CIT About"
+    <>
+      <header className="fixed top-0 left-0 right-0 z-40 flex justify-center p-2.5 sm:p-4">
+        <div
+          className="flex w-full max-w-[1360px] items-center justify-between gap-2 sm:gap-4 rounded-full border border-[#110E1B]/10 bg-[#F5F4F8]/80 px-2.5 py-2 pl-4 sm:pl-5 backdrop-blur-[18px] shadow-[0_8px_30px_-14px_rgba(17,14,27,0.12)]"
         >
-          <div className="relative flex h-8 w-8 md:h-9 md:w-9 shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-white p-1 shadow-[2px_2px_0_#000] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[3px_3px_0_#000]">
+          {/* Logo Wordmark */}
+          <button
+            type="button"
+            onClick={() => handleNavClick('home')}
+            className="group flex items-center gap-2.5 text-left focus:outline-none"
+            aria-label="SDC CIT Home"
+          >
             <img
               src={sdcLogo}
               alt="SDC CIT Logo"
-              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
+              className="h-6 w-auto object-contain transition-transform duration-300 ease-kringle group-hover:scale-110"
             />
-          </div>
-          <div className="flex flex-col">
-            <span className="pixel text-[13px] md:text-[14px] leading-none font-bold tracking-tight text-ink">
-              SDC<span className="text-peri">*</span>
+            <span className="font-display text-[22px] sm:text-[24px] font-bold tracking-[-0.04em] leading-none text-ink">
+              sdc<sup className="text-[12px] font-semibold ml-0.5 text-logoMagenta">®</sup>
             </span>
-            <span className="pixel text-[7.5px] text-inkSoft tracking-widest uppercase mt-0.5">
-              CIT CELL
-            </span>
-          </div>
-        </button>
+          </button>
 
-        <nav className="flex items-center gap-3 lg:gap-5" aria-label="Primary">
-          <div className="hidden items-center gap-4 lg:gap-6 md:flex">
+          {/* Center Navigation Links (Desktop) */}
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
             {NAV_ITEMS.map((item) => {
-              const isActive =
-                item.page === currentPage && (!item.anchor || item.page !== 'home')
+              const isActive = item.page === currentPage;
               return (
                 <button
                   key={item.label}
                   type="button"
-                  onClick={() => handleNavClick(item)}
+                  onClick={() => handleNavClick(item.page)}
                   className={clsx(
-                    'text-xs font-bold uppercase tracking-[0.08em] transition-colors',
-                    isActive ? 'text-ink underline underline-offset-4 decoration-cyan decoration-2' : 'text-inkSoft hover:text-peri'
+                    'kringle-ui transition-colors duration-300 ease-kringle relative py-1',
+                    isActive
+                      ? 'text-ink font-semibold'
+                      : 'text-inkSoft hover:text-ink'
                   )}
                 >
                   {item.label}
+                  {isActive && (
+                    <span className="absolute inset-x-0 -bottom-0.5 mx-auto h-1 w-1 rounded-full bg-logoMagenta" />
+                  )}
                 </button>
-              )
+              );
             })}
+          </nav>
+
+          {/* Right CTA + Mobile Menu Button */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleNavClick('contact')}
+              className="group hidden sm:inline-flex items-center gap-2.5 rounded-full bg-ink py-2.5 pl-5 pr-2.5 text-[14px] font-medium leading-[1.3] text-white transition-colors duration-300 ease-kringle hover:bg-logoMagenta"
+            >
+              <span>Join the cell</span>
+              <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-logoMagenta text-white transition-all duration-300 ease-kringle group-hover:bg-ink group-hover:rotate-45">
+                <ArrowUpRight size={13} strokeWidth={2.5} />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="flex h-[44px] w-[44px] items-center justify-center rounded-full bg-logoMagenta text-white transition-transform duration-200 active:scale-90 md:hidden"
+              aria-label="Open navigation menu"
+              aria-expanded={open}
+            >
+              <Menu size={20} strokeWidth={2} />
+            </button>
           </div>
+        </div>
+      </header>
 
-          {/* Quick search shortcut trigger */}
-          <button
-            type="button"
-            onClick={() => navigate('events')}
-            className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs text-slate-500 hover:border-slate-300 hover:bg-slate-100 transition lg:flex"
-            title="Search events and projects"
-          >
-            <span className="text-slate-400">Quick search</span>
-            <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-600 shadow-sm">
-              ⌘K
-            </kbd>
-          </button>
+      {/* Kringle Mobile Full-Screen Drawer */}
+      {open && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div
+            className="fixed inset-0 bg-ink/40 backdrop-blur-sm transition-opacity"
+            onClick={close}
+          />
+          <div className="fixed inset-2.5 flex flex-col justify-between overflow-hidden rounded-[28px] bg-logoMagenta p-6 text-white shadow-kringle-lg">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <img src={sdcLogo} alt="SDC" className="h-6 w-auto brightness-0 invert" />
+                <span className="font-display text-2xl font-semibold tracking-[-0.03em] text-white">
+                  sdc®
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={close}
+                className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-ink text-white transition-transform active:scale-90"
+                aria-label="Close navigation menu"
+              >
+                <X size={20} strokeWidth={2} />
+              </button>
+            </div>
 
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => navigate('home', '#join')}
-            className="shadow-[2px_2px_0_#000] font-black uppercase text-xs tracking-wider px-3.5 py-1.5"
-          >
-            Join SDC
-          </Button>
+            <nav className="flex flex-col items-start gap-1" aria-label="Mobile navigation">
+              {NAV_ITEMS.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => handleNavClick(item.page)}
+                  className="font-display text-[44px] font-semibold leading-[1.05] tracking-[-0.04em] text-white transition-opacity hover:opacity-75 text-left"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
 
-          <button
-            type="button"
-            onClick={() => setOpen((prev) => !prev)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-cream p-1 transition-transform active:scale-90 md:hidden"
-            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={open}
-          >
-            {open ? <X size={22} strokeWidth={2.5} /> : <Menu size={22} strokeWidth={2.5} />}
-          </button>
-        </nav>
-      </div>
-
-      {/* Mobile navigation drawer */}
-      <div
-        className={clsx(
-          'menu-overlay fixed inset-x-0 top-[73px] bottom-0 z-30 flex flex-col items-center justify-center gap-5 transition-all duration-300 md:hidden',
-          open ? 'opacity-100 visible pointer-events-auto' : 'opacity-0 invisible pointer-events-none'
-        )}
-      >
-        <div className="flex flex-col items-center gap-2 mb-2">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-ink bg-white p-2 shadow-hard">
-            <img src={sdcLogo} alt="SDC CIT" className="h-full w-full object-contain" />
+            <div className="flex flex-col gap-1">
+              <span className="kringle-micro text-white/75">Student Developers Cell · CIT</span>
+              <a
+                href="mailto:sdcofficial@cit.edu.in"
+                className="kringle-lead text-white underline decoration-white/50 underline-offset-4"
+              >
+                sdcofficial@cit.edu.in
+              </a>
+            </div>
           </div>
-          <span className="pixel text-sm text-ink font-bold">SDC CIT</span>
         </div>
-        {NAV_ITEMS.map((item) => (
-          <button
-            key={item.label}
-            type="button"
-            onClick={() => handleNavClick(item)}
-            className={clsx(
-              'font-display text-2xl font-black uppercase tracking-tight transition-colors',
-              item.page === currentPage ? 'text-peri' : 'hover:text-peri'
-            )}
-          >
-            {item.label}
-          </button>
-        ))}
-        <div className="pt-4">
-          <Button
-            variant="primary"
-            size="lg"
-            onClick={() => {
-              navigate('home', '#join')
-              close()
-            }}
-          >
-            Join Now
-          </Button>
-        </div>
-      </div>
-    </header>
-  )
+      )}
+    </>
+  );
 }

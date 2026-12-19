@@ -1,9 +1,10 @@
 "use client";
-import { useState } from 'react'
-import clsx from 'clsx'
-import { Button } from '../components/ui/Button'
-import { PixelDoodle } from '../components/ui/PixelArt'
-import { useScrollReveal } from '../hooks/useScrollReveal'
+import { useState } from 'react';
+import { ArrowUpRight, Plus } from 'lucide-react';
+import clsx from 'clsx';
+import { Button } from '../components/ui/Button';
+import { useNavigation } from '../context/NavigationContext';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const QUESTIONS = [
   {
@@ -26,91 +27,100 @@ const QUESTIONS = [
     q: 'CAN THE EVENT BE CANCELLED?',
     a: 'If severe weather or venue emergencies arise, ticket holders are alerted via email and telegram 3 hours ahead of time with automated full credit reimbursement.',
   },
-]
+];
 
 export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(2) // Question 3 open by default as in prototype
-  const { ref, isVisible } = useScrollReveal()
+  const [openIndex, setOpenIndex] = useState<number | null>(2);
+  const { ref, isVisible } = useScrollReveal(0.12);
+  const { navigate } = useNavigation();
 
   const toggle = (i: number) => {
-    setOpenIndex((prev) => (prev === i ? null : i))
-  }
+    setOpenIndex((prev) => (prev === i ? null : i));
+  };
 
   return (
-    <section id="faq" className="scroll-mt-24 border-b-2 border-ink bg-cream px-6 py-10 md:px-10 md:py-14">
+    <section
+      id="faq"
+      className="scroll-mt-24 bg-canvas py-[90px] lg:py-[130px]"
+    >
       <div
         ref={ref}
         className={clsx(
-          'grid gap-10 lg:grid-cols-[1fr_1.5fr] reveal',
+          'mx-auto grid max-w-[1360px] items-start gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.45fr] reveal',
           isVisible && 'visible'
         )}
       >
-        <div>
-          <h2 className="h2">FAQ</h2>
-          <div className="relative mt-8 aspect-square w-full max-w-[280px]">
-            <div className="blob-indigo-art absolute inset-0 border-[3px] border-ink opacity-90 shadow-hard" />
-            <PixelDoodle
-              cell="11px"
-              on="#3633CE"
-              off="#A9D7FB"
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 animate-float"
-            />
-          </div>
-        </div>
+        {/* Sticky Left Column */}
+        <div className="lg:sticky lg:top-[120px]">
+          <span className="font-mono text-xs uppercase tracking-[0.18em] text-inkSoft">
+            ( 05 · Questions &amp; Logistics )
+          </span>
+          <h2 className="kringle-h2 mt-2 text-ink">FAQ</h2>
+          <p className="kringle-lead mt-4 max-w-sm text-inkSoft">
+            Everything you need to know before walking into your first 9-minute forge night at SDC CIT.
+          </p>
 
-        <div>
-          <ul className="space-y-3">
-            {QUESTIONS.map((item, i) => {
-              const isOpen = openIndex === i
-              return (
-                <li
-                  key={item.q}
-                  className={clsx(
-                    'overflow-hidden rounded-[28px] border-2 border-ink bg-cream transition-all duration-300 card-hover',
-                    isOpen && 'shadow-hard'
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggle(i)}
-                    className="flex w-full items-start justify-between gap-4 px-6 py-5 text-left focus:outline-none"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="font-display text-base font-extrabold uppercase leading-snug tracking-tight md:text-lg">
-                      {item.q}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={clsx(
-                        'pixel shrink-0 text-[10px] text-ink transition-transform duration-300',
-                        isOpen && 'rotate-45'
-                      )}
-                    >
-                      {isOpen ? '[-]' : '[+]'}
-                    </span>
-                  </button>
-                  <div className={clsx('accordion-content', isOpen && 'open')}>
-                    <div className="accordion-inner">
-                      <p className="mx-6 mb-5 rounded-[20px] bg-peri px-5 py-4 text-sm leading-normal text-[#E9E8FF] md:text-base">
-                        {item.a}
-                      </p>
-                    </div>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-            <p className="font-display text-lg font-extrabold uppercase tracking-tight md:text-xl">
+          <div className="mt-8 rounded-[24px] bg-canvasAlt p-6">
+            <p className="font-display text-lg font-semibold text-ink">
               Do you have any other questions?
             </p>
-            <Button variant="secondary" size="lg" href="#join">
-              Ask A Question
-            </Button>
+            <p className="mt-1 text-sm text-inkSoft">
+              Reach out to the student leadership team directly or drop a dispatch.
+            </p>
+            <div className="mt-4">
+              <Button
+                variant="secondary"
+                size="md"
+                onClick={() => navigate('contact')}
+              >
+                <span>Ask A Question</span>
+                <ArrowUpRight size={15} className="ml-1.5" />
+              </Button>
+            </div>
           </div>
         </div>
+
+        {/* Hairline Right Accordion List */}
+        <ul className="border-t border-ink/15">
+          {QUESTIONS.map((item, i) => {
+            const isOpen = openIndex === i;
+            return (
+              <li key={item.q} className="border-b border-ink/15 py-5 sm:py-6">
+                <button
+                  type="button"
+                  onClick={() => toggle(i)}
+                  className="group flex w-full items-center justify-between gap-6 text-left focus:outline-none"
+                  aria-expanded={isOpen}
+                >
+                  <span className="font-display text-lg sm:text-xl font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-logoIndigo">
+                    {item.q}
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    className={clsx(
+                      'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-kringle',
+                      isOpen
+                        ? 'rotate-45 border-logoMagenta bg-logoMagenta text-white'
+                        : 'border-ink/15 bg-white text-ink group-hover:border-ink'
+                    )}
+                  >
+                    <Plus size={18} />
+                  </span>
+                </button>
+
+                <div className={clsx('accordion-content', isOpen && 'open')}>
+                  <div className="accordion-inner">
+                    <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-inkSoft">
+                      {item.a}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
-  )
+  );
 }

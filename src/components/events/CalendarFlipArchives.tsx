@@ -293,7 +293,7 @@ export function CalendarFlipArchives({ onOpenEvent }: CalendarFlipArchivesProps)
                   SDC CIT OFFICIAL DESK CALENDAR
                 </span>
                 <span className="hidden sm:inline-block ml-2 text-[10px] font-mono text-zinc-400">
-                  // ACADEMIC TERM 2026–27
+                  {'// ACADEMIC TERM 2026–27'}
                 </span>
               </div>
             </div>

@@ -96,11 +96,14 @@ export function DriftWall({
   const [reduced, setReduced] = useState<boolean>(false)
 
   useEffect(() => {
-    setReduced(prefersReducedMotion())
+    const rafId = window.requestAnimationFrame(() => setReduced(prefersReducedMotion()))
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     const onChange = (e: MediaQueryListEvent) => setReduced(e.matches)
     mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      mq.removeEventListener('change', onChange)
+    }
   }, [])
 
   const columnItems = useMemo(() => {

@@ -209,7 +209,7 @@ export function BuildLoopStepper() {
         <div>
           <div className="flex items-center gap-2">
             <span className="pixel text-[9px] text-lime">
-              PHASE {step.stepNumber} // ACTIVE RUNTIME
+              PHASE {step.stepNumber} {'//'} ACTIVE RUNTIME
             </span>
             <span className="rounded-full border border-white/30 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-cream">
               {step.badge}

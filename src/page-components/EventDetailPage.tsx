@@ -1,21 +1,22 @@
 "use client";
-import { useState } from 'react'
-import clsx from 'clsx'
+import { useRef, useState } from 'react';
+import clsx from 'clsx';
 import {
   ArrowLeft,
   ArrowRight,
-  Sparkles,
   Award,
-  CheckCircle2,
-  Maximize2,
   BookOpen,
-  LayoutGrid,
-  Layers,
+  CheckCircle2,
   Grid3x3,
-} from 'lucide-react'
-import { useNavigation } from '../context/NavigationContext'
-import { ORDERED_EVENTS, EventDetail } from '../data/eventsData'
-import { EVENT_PHOTOS } from '../data/eventPhotos'
+  Layers,
+  LayoutGrid,
+  Maximize2,
+  ScrollText,
+  Sparkles,
+} from 'lucide-react';
+import { useNavigation } from '../context/NavigationContext';
+import { ORDERED_EVENTS, type EventDetail } from '../data/eventsData';
+import { EVENT_PHOTOS } from '../data/eventPhotos';
 import {
   InaugurationEffect,
   SkillIssuesEffect,
@@ -23,399 +24,348 @@ import {
   DsaChallengeEffect,
   PitchEffect,
   GitDeploymentEffect,
-} from '../components/events/EventAnimations'
-import { BorderBeam } from '../components/ui/BorderBeam'
-import { ShinyText } from '../components/ui/ShinyText'
-import { ImageLightbox } from '../components/ui/ImageLightbox'
-import { EventImageEffect, EventEffectType } from '../components/events/EventImageEffect'
-
+} from '../components/events/EventAnimations';
+import { ImageLightbox } from '../components/ui/ImageLightbox';
+import { EventImageEffect, type EventEffectType } from '../components/events/EventImageEffect';
 import ChromaGrid from '../components/ui/ChromaGrid';
 import Masonry from '../components/ui/Masonry';
-
 
 function getEffectTypeForEvent(eventId: string): EventEffectType {
   switch (eventId) {
     case 'event-1':
-      return 'inauguration'
+      return 'inauguration';
     case 'event-2':
-      return 'skill-issues'
+      return 'skill-issues';
     case 'event-3':
-      return 'dsa-dusted'
+      return 'dsa-dusted';
     case 'event-4':
-      return 'dsa-challenge'
+      return 'dsa-challenge';
     case 'event-5':
-      return 'how-to-pitch'
+      return 'how-to-pitch';
     case 'event-6':
-      return 'git-deploy'
+      return 'git-deploy';
     default:
-      return 'inauguration'
+      return 'inauguration';
   }
 }
 
+const POSTER_THEMES: Array<{
+  bg: string;
+  ink: string;
+  muted: string;
+  pillBg: string;
+  pillInk: string;
+  borderDashed: string;
+  ticketBg: string;
+}> = [
+  {
+    bg: '#EFEAF8',
+    ink: '#110E1B',
+    muted: 'rgba(17,14,27,0.72)',
+    pillBg: 'rgba(88,61,246,0.12)',
+    pillInk: '#583DF6',
+    borderDashed: 'rgba(17,14,27,0.2)',
+    ticketBg: 'rgba(255,255,255,0.6)',
+  },
+  {
+    bg: '#161326',
+    ink: '#FFFFFF',
+    muted: 'rgba(255,255,255,0.78)',
+    pillBg: 'rgba(216,8,200,0.2)',
+    pillInk: '#FAD2F6',
+    borderDashed: 'rgba(255,255,255,0.22)',
+    ticketBg: 'rgba(255,255,255,0.05)',
+  },
+  {
+    bg: '#E8F4FA',
+    ink: '#110E1B',
+    muted: 'rgba(17,14,27,0.72)',
+    pillBg: 'rgba(24,160,224,0.14)',
+    pillInk: '#0B6E9E',
+    borderDashed: 'rgba(17,14,27,0.2)',
+    ticketBg: 'rgba(255,255,255,0.65)',
+  },
+  {
+    bg: '#F7EBF6',
+    ink: '#110E1B',
+    muted: 'rgba(17,14,27,0.74)',
+    pillBg: 'rgba(216,8,200,0.12)',
+    pillInk: '#9E0592',
+    borderDashed: 'rgba(17,14,27,0.2)',
+    ticketBg: 'rgba(255,255,255,0.6)',
+  },
+  {
+    bg: '#EAE8F2',
+    ink: '#110E1B',
+    muted: 'rgba(17,14,27,0.72)',
+    pillBg: 'rgba(112,32,176,0.12)',
+    pillInk: '#7020B0',
+    borderDashed: 'rgba(17,14,27,0.2)',
+    ticketBg: 'rgba(255,255,255,0.6)',
+  },
+  {
+    bg: '#121926',
+    ink: '#FFFFFF',
+    muted: 'rgba(255,255,255,0.8)',
+    pillBg: 'rgba(24,160,224,0.2)',
+    pillInk: '#B4ECFF',
+    borderDashed: 'rgba(255,255,255,0.22)',
+    ticketBg: 'rgba(255,255,255,0.05)',
+  },
+];
+
 interface EventDetailPageProps {
-  slug: string
+  slug: string;
 }
 
 export function EventDetailPage({ slug }: EventDetailPageProps) {
-  const { openEvent, closeEvent } = useNavigation()
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
-  const [galleryView, setGalleryView] = useState<'grid' | 'masonry' | 'chroma'>('chroma')
+  const { openEvent, closeEvent } = useNavigation();
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [galleryView, setGalleryView] = useState<'filmstrip' | 'chroma' | 'masonry' | 'grid'>('filmstrip');
 
-  // Locate the matching event from ORDERED_EVENTS
+  const filmRef = useRef<HTMLDivElement | null>(null);
+  const dragScroll = useRef<{ active: boolean; startX: number; scrollLeft: number; moved: boolean }>({
+    active: false,
+    startX: 0,
+    scrollLeft: 0,
+    moved: false,
+  });
+
   const eventIndex = ORDERED_EVENTS.findIndex(
     (e) => (slug && e.slug.toLowerCase() === slug.toLowerCase()) || e.id === slug
-  )
-  const event: EventDetail = eventIndex !== -1 ? ORDERED_EVENTS[eventIndex] : ORDERED_EVENTS[0]
-  const prevEvent = eventIndex > 0 ? ORDERED_EVENTS[eventIndex - 1] : null
-  const nextEvent = eventIndex < ORDERED_EVENTS.length - 1 ? ORDERED_EVENTS[eventIndex + 1] : null
+  );
+  const resolvedIndex = eventIndex !== -1 ? eventIndex : 0;
+  const event: EventDetail = ORDERED_EVENTS[resolvedIndex];
+  const prevEvent = resolvedIndex > 0 ? ORDERED_EVENTS[resolvedIndex - 1] : null;
+  const nextEvent =
+    resolvedIndex < ORDERED_EVENTS.length - 1 ? ORDERED_EVENTS[resolvedIndex + 1] : null;
 
-  const photos = EVENT_PHOTOS[event.id] || []
+  const photos = (EVENT_PHOTOS[event.id] ?? []).map((p) => encodeURI(p));
+  const theme = POSTER_THEMES[resolvedIndex % POSTER_THEMES.length];
 
-  // Interactive component dispatcher
   const renderInteractiveComponent = () => {
     switch (event.id) {
       case 'event-1':
-        return <InaugurationEffect />
+        return <InaugurationEffect />;
       case 'event-2':
-        return <SkillIssuesEffect />
+        return <SkillIssuesEffect />;
       case 'event-3':
-        return <DsaDustedEffect />
+        return <DsaDustedEffect />;
       case 'event-4':
-        return <DsaChallengeEffect />
+        return <DsaChallengeEffect />;
       case 'event-5':
-        return <PitchEffect />
+        return <PitchEffect />;
       case 'event-6':
-        return <GitDeploymentEffect />
+        return <GitDeploymentEffect />;
       default:
-        return null
+        return null;
     }
-  }
+  };
 
-  const categoryBadgeColors: Record<string, string> = {
-    Ceremony: 'bg-pink text-ink',
-    Competition: 'bg-[#ABDAFC] text-ink',
-    Workshop: 'bg-lime text-ink',
-    Seminar: 'bg-[#AEADFF] text-ink',
-  }
+  const onFilmDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = filmRef.current;
+    if (!el) return;
+    dragScroll.current = {
+      active: true,
+      startX: e.clientX,
+      scrollLeft: el.scrollLeft,
+      moved: false,
+    };
+  };
+
+  const onFilmMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = filmRef.current;
+    const st = dragScroll.current;
+    if (!el || !st.active) return;
+    const dx = e.clientX - st.startX;
+    if (Math.abs(dx) > 6) st.moved = true;
+    el.scrollLeft = st.scrollLeft - dx;
+  };
+
+  const onFilmUp = () => {
+    dragScroll.current.active = false;
+  };
 
   return (
-    <div className="bg-cream min-h-screen">
-      {/* ───────────────────────────────────────────────────────────────────────
-          Top Navigation Bar & Breadcrumb
-      ─────────────────────────────────────────────────────────────────────── */}
-      <div className="border-b-2 border-ink bg-creamDeep px-6 py-4 md:px-10">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <button
-            onClick={closeEvent}
-            className="group flex items-center gap-2 rounded-xl border-2 border-ink bg-cream px-3.5 py-1.5 font-display text-xs font-black uppercase text-ink shadow-[2px_2px_0px_#000] hover:bg-lime hover:translate-y-[-1px] transition-all"
-          >
-            <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
-            <span>All Events</span>
-          </button>
+    <div className="min-h-screen bg-canvas text-ink">
+      {/* 1. Full-Bleed Kringle Case Poster + 4-Cell Dashed Ticket */}
+      <section
+        style={{ backgroundColor: theme.bg, color: theme.ink }}
+        className="pt-28 pb-16 lg:pt-36 lg:pb-24"
+      >
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+          {/* Top Breadcrumb Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-10">
+            <button
+              type="button"
+              onClick={closeEvent}
+              style={{ backgroundColor: theme.pillBg, color: theme.ink }}
+              className="group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold backdrop-blur-md transition-transform hover:-translate-x-0.5"
+            >
+              <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-1" />
+              <span>All 06 Events</span>
+            </button>
 
-          <div className="hidden sm:flex items-center gap-2">
-            <span className="pixel text-[9px] text-inkSoft">SDC CIT</span>
-            <span className="text-inkSoft">/</span>
-            <span className="pixel text-[9px] text-inkSoft">EVENTS</span>
-            <span className="text-inkSoft">/</span>
-            <span className="pixel text-[9px] text-ink font-bold">{event.shortTitle}</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="rounded-full border border-ink bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-ink">
-              #{event.order} of {ORDERED_EVENTS.length}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-16 space-y-12">
-        {/* ───────────────────────────────────────────────────────────────────────
-            1. Hero Card with Magic UI BorderBeam & Rich Metadata
-        ─────────────────────────────────────────────────────────────────────── */}
-        <section className="relative rounded-[32px] border-[3px] border-ink bg-[#FFFCEB] p-6 md:p-10 shadow-hard overflow-hidden">
-          <BorderBeam size={280} duration={14} colorFrom="#CFFF5E" colorTo="#FE98F4" />
-
-          {/* Top badges row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink/10 pb-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-ink px-3 py-1 font-mono text-xs font-black text-lime shadow-[2px_2px_0px_#CFFF5E]">
-                <span className="pixel text-[10px]">EVENT 0{event.order}</span>
-              </span>
+            <div className="flex items-center gap-3">
               <span
-                className={clsx(
-                  'rounded-full border border-ink px-3 py-1 font-mono text-xs font-bold uppercase shadow-[2px_2px_0px_#000]',
-                  categoryBadgeColors[event.category] || 'bg-lime text-ink'
-                )}
+                style={{ backgroundColor: theme.pillBg, color: theme.ink }}
+                className="rounded-full px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider"
               >
-                {event.category}
+                Case 0{event.order} / 0{ORDERED_EVENTS.length}
               </span>
-              <span className="rounded-full border border-ink/20 bg-creamDeep px-3 py-1 font-mono text-xs font-bold text-inkSoft">
-                {event.dateLabel}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <ShinyText className="pixel text-[9px] font-bold text-ink tracking-wider bg-ink/5 px-2.5 py-1 rounded-md border border-ink/10">
-                {event.badge}
-              </ShinyText>
             </div>
           </div>
 
-          {/* Title & Tagline */}
-          <div className="mt-6 space-y-3">
-            <h1 className="font-display text-3xl font-black uppercase leading-[1.05] tracking-tight text-ink sm:text-4xl md:text-5xl">
-              {event.title}
-              <span className="text-pink">.</span>
-            </h1>
-            <p className="max-w-3xl text-base font-semibold leading-relaxed text-peri md:text-lg">
-              {event.tagline}
-            </p>
-          </div>
+          <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.85fr]">
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span
+                  style={{ backgroundColor: theme.pillBg, color: theme.pillInk }}
+                  className="rounded-full px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider"
+                >
+                  {event.category}
+                </span>
+                <span
+                  style={{ color: theme.muted }}
+                  className="font-mono text-xs uppercase tracking-wider"
+                >
+                  {event.badge}
+                </span>
+              </div>
 
-          {/* Speakers / Leads & Stats */}
-          <div className="mt-8 grid gap-4 border-t-2 border-ink/10 pt-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border-2 border-ink bg-cream p-4 shadow-[3px_3px_0px_#000]">
-              <span className="pixel text-[8px] text-inkSoft uppercase tracking-wider">
-                SPEAKER / LEAD
-              </span>
-              <p className="mt-1 font-display text-sm font-black text-ink">{event.speakersOrLead}</p>
-              <p className="text-xs text-inkSoft mt-0.5">{event.affiliation}</p>
-            </div>
+              <h1 className="kringle-h1 mt-5" style={{ color: theme.ink }}>
+                {event.title}
+              </h1>
 
-            {event.stats.map((stat, i) => (
+              <p
+                className="kringle-lead mt-5 max-w-2xl"
+                style={{ color: theme.muted }}
+              >
+                {event.tagline}
+              </p>
+
+              {/* 4-Cell Dashed Kringle Case Ticket */}
               <div
-                key={i}
-                className="rounded-2xl border-2 border-ink bg-white p-4 shadow-[3px_3px_0px_#000]"
+                style={{
+                  borderColor: theme.borderDashed,
+                  backgroundColor: theme.ticketBg,
+                }}
+                className="mt-10 grid grid-cols-2 divide-x divide-y divide-dashed rounded-[24px] border-2 border-dashed sm:grid-cols-4 sm:divide-y-0 backdrop-blur-sm"
               >
-                <span className="pixel text-[8px] text-inkSoft uppercase tracking-wider">
-                  {stat.label}
-                </span>
-                <p className="mt-1 font-display text-base font-black text-ink truncate">
-                  {stat.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ───────────────────────────────────────────────────────────────────────
-            2. Interactive Live Simulation & Effect Component
-        ─────────────────────────────────────────────────────────────────────── */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="flex h-3 w-3 rounded-full bg-lime border border-ink animate-pulse" />
-              <span className="pixel text-xs text-ink font-bold">LIVE EVENT SIMULATOR</span>
-            </div>
-            <span className="font-mono text-xs text-inkSoft">Interactive experience</span>
-          </div>
-
-          <div className="rounded-[28px] border-2 border-ink bg-white p-2 shadow-hard overflow-hidden">
-            {renderInteractiveComponent()}
-          </div>
-        </section>
-
-        {/* ───────────────────────────────────────────────────────────────────────
-            3. Photo Gallery with Magic UI Spotlight & React Bits 3D Tilt
-        ─────────────────────────────────────────────────────────────────────── */}
-        {photos.length > 0 && (
-          <section className="space-y-6">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="pixel text-xs text-ink md:text-sm">
-                    EVENT ARCHIVE // {photos.length} HIGH-RES PHOTOS
+                <div className="p-4 sm:p-5" style={{ borderColor: theme.borderDashed }}>
+                  <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: theme.muted }}>
+                    Date
                   </span>
+                  <p className="mt-1 font-display text-sm font-semibold">{event.dateLabel}</p>
                 </div>
-                <h2 className="mt-1 font-display text-2xl font-black uppercase text-ink md:text-3xl">
-                  Captured Moments<span className="text-pink">.</span>
-                </h2>
-                <p className="text-xs text-inkSoft md:text-sm mt-1">
-                  Browse in <strong>ChromaGrid</strong>, <strong>Masonry</strong>, or <strong>Grid</strong> view. Click any photo to open full-screen lightbox.
-                </p>
-              </div>
 
-              {/* Gallery view switcher */}
-              <div className="flex items-center gap-2 rounded-2xl border-2 border-ink bg-creamDeep p-1.5 shadow-hard">
-                <button
-                  type="button"
-                  title="ChromaGrid view"
-                  onClick={() => setGalleryView('chroma')}
-                  className={clsx(
-                    'flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide transition-all',
-                    galleryView === 'chroma'
-                      ? 'border-ink bg-ink text-lime shadow-[2px_2px_0_#CFFF5E]'
-                      : 'border-transparent bg-transparent text-inkSoft hover:bg-cream hover:text-ink'
-                  )}
-                >
-                  <Grid3x3 size={13} />
-                  <span className="hidden sm:inline">Chroma</span>
-                </button>
-                <button
-                  type="button"
-                  title="Masonry view"
-                  onClick={() => setGalleryView('masonry')}
-                  className={clsx(
-                    'flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide transition-all',
-                    galleryView === 'masonry'
-                      ? 'border-ink bg-lime text-ink shadow-[2px_2px_0_#000]'
-                      : 'border-transparent bg-transparent text-inkSoft hover:bg-cream hover:text-ink'
-                  )}
-                >
-                  <Layers size={13} />
-                  <span className="hidden sm:inline">Masonry</span>
-                </button>
-                <button
-                  type="button"
-                  title="Grid view"
-                  onClick={() => setGalleryView('grid')}
-                  className={clsx(
-                    'flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide transition-all',
-                    galleryView === 'grid'
-                      ? 'border-ink bg-pink text-cream shadow-[2px_2px_0_#000]'
-                      : 'border-transparent bg-transparent text-inkSoft hover:bg-cream hover:text-ink'
-                  )}
-                >
-                  <LayoutGrid size={13} />
-                  <span className="hidden sm:inline">Grid</span>
-                </button>
-                <span className="day-chip ml-1">
-                  <Sparkles size={12} className="text-lime" />
-                  <span className="pixel text-[8px]">{photos.length}</span>
-                </span>
-              </div>
-            </div>
-
-            {galleryView === 'masonry' && (
-                <div className="w-full relative bg-cream rounded-2xl overflow-hidden border-2 border-ink mt-6" style={{ minHeight: '600px' }}>
-                  <Masonry
-                    items={photos.map((photo, i) => ({
-                      id: i.toString(),
-                      img: photo,
-                      height: 250 + (i % 4) * 100 + (i % 2) * 50
-                    }))}
-                    ease="power3.out"
-                    duration={0.6}
-                    stagger={0.05}
-                    animateFrom="bottom"
-                    scaleOnHover
-                    hoverScale={0.95}
-                    blurToFocus
-                    colorShiftOnHover={false}
-                  />
-                </div>
-              )}
-
-              {galleryView === 'chroma' && (
-                <div className="w-full mt-6 bg-ink rounded-[28px] p-5 md:p-8 border-2 border-ink overflow-hidden shadow-hard">
-                  <ChromaGrid
-                    items={photos.map((photo, i) => ({
-                      image: photo,
-                      title: event.shortTitle,
-                      subtitle: `Photo ${i + 1} of ${photos.length}`,
-                      accent: categoryBadgeColors[event.category]?.includes('lime')
-                        ? '#CFFF5E'
-                        : categoryBadgeColors[event.category]?.includes('pink')
-                        ? '#FE98F4'
-                        : categoryBadgeColors[event.category]?.includes('[#ABDAFC]')
-                        ? '#ABDAFC'
-                        : '#AEADFF',
-                    }))}
-                    reveal="spotlight"
-                    columns={3}
-                    minCardWidth={200}
-                    gap={14}
-                    radius={300}
-                    aspectRatio="3 / 2"
-                    cardRadius={18}
-                    showInfo
-                    frame={false}
-                    softness={0.55}
-                    damping={0.4}
-                    fadeOut={0.55}
-                    grayscale={0.85}
-                    dim={0.1}
-                    glow={0.65}
-                    borderGlow={1.2}
-                  />
-                </div>
-              )}
-
-
-              {galleryView === 'grid' && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
-                  {photos.map((photo, i) => (
-                    <EventImageEffect
-                      key={i}
-                      type={getEffectTypeForEvent(event.id)}
-                      imageSrc={photo}
-                      alt={`${event.title} - Photo #${i + 1}`}
-                      aspectRatio="4/3"
-                      badgeLabel={`#0${i + 1}`}
-                      onClick={() => setLightboxIndex(i)}
-                    >
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4 pointer-events-none">
-                        <span className="pixel text-[9px] text-cream">
-                          PHOTO #${i + 1}
-                        </span>
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/30 bg-white/20 text-cream backdrop-blur-md">
-                          <Maximize2 size={14} />
-                        </span>
-                      </div>
-                    </EventImageEffect>
-                  ))}
-                </div>
-              )}
-            </section>
-        )}
-
-        {/* ───────────────────────────────────────────────────────────────────────
-            4. Full Story & Highlights Grid
-        ─────────────────────────────────────────────────────────────────────── */}
-        <section className="grid gap-8 lg:grid-cols-12">
-          {/* Left Column: Full Narrative (7 cols) */}
-          <div className="space-y-6 lg:col-span-7">
-            <div className="rounded-[28px] border-2 border-ink bg-white p-6 md:p-8 shadow-hard space-y-5">
-              <div className="flex items-center gap-2 border-b-2 border-ink/10 pb-4">
-                <BookOpen size={18} className="text-peri" />
-                <h3 className="font-display text-xl font-black uppercase text-ink">
-                  The Full Story
-                </h3>
-              </div>
-              <div className="space-y-4 text-sm leading-relaxed text-ink/80 md:text-base">
-                {event.fullStory.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
-
-              {event.outcome && (
-                <div className="rounded-2xl border-2 border-ink bg-lime/20 p-5 mt-6 border-dashed">
-                  <div className="flex items-center gap-2 text-ink font-display font-black text-sm uppercase">
-                    <Award size={16} className="text-ink" />
-                    <span>Event Outcome &amp; Impact</span>
-                  </div>
-                  <p className="mt-2 text-xs md:text-sm text-ink leading-relaxed font-medium">
-                    {event.outcome}
+                <div className="p-4 sm:p-5" style={{ borderColor: theme.borderDashed }}>
+                  <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: theme.muted }}>
+                    Speakers / Lead
+                  </span>
+                  <p className="mt-1 font-display text-sm font-semibold line-clamp-2">
+                    {event.speakersOrLead}
                   </p>
                 </div>
-              )}
+
+                <div className="p-4 sm:p-5" style={{ borderColor: theme.borderDashed }}>
+                  <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: theme.muted }}>
+                    Affiliation
+                  </span>
+                  <p className="mt-1 font-display text-sm font-semibold line-clamp-2">
+                    {event.affiliation}
+                  </p>
+                </div>
+
+                <div className="p-4 sm:p-5" style={{ borderColor: theme.borderDashed }}>
+                  <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: theme.muted }}>
+                    {event.stats[0]?.label ?? 'Status'}
+                  </span>
+                  <p className="mt-1 font-display text-sm font-semibold">
+                    {event.stats[0]?.value ?? 'Shipped'}
+                  </p>
+                </div>
+              </div>
             </div>
+
+            {/* Right Cover Photo Poster with 8px white border & 4deg tilt */}
+            {photos[0] && (
+              <div className="flex justify-center lg:justify-end">
+                <div
+                  onClick={() => setLightboxIndex(0)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setLightboxIndex(0);
+                    }
+                  }}
+                  className="group relative w-full max-w-[440px] cursor-pointer rotate-[3.5deg] overflow-hidden rounded-[24px] border-[8px] border-white bg-ink shadow-kringle-lg transition-transform duration-500 ease-kringle hover:rotate-0"
+                >
+                  <img
+                    src={photos[0]}
+                    alt={event.title}
+                    className="h-[340px] sm:h-[420px] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-ink backdrop-blur-md">
+                    <Maximize2 size={12} /> Expand Photo
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Brief, Story & Outcome (Editorial Dot-Row Section) */}
+      <section className="bg-canvas py-[80px] lg:py-[110px]">
+        <div className="mx-auto grid max-w-[1360px] gap-12 px-5 sm:px-8 lg:grid-cols-12">
+          {/* Left Narrative */}
+          <div className="space-y-8 lg:col-span-7">
+            <div className="flex items-center gap-3">
+              <span className="h-3 w-3 rounded-full bg-logoMagenta" />
+              <BookOpen size={18} className="text-logoIndigo" />
+              <h2 className="kringle-h3 text-ink">The Brief &amp; Full Story</h2>
+            </div>
+
+            <div className="space-y-4 text-base leading-relaxed text-inkSoft sm:text-lg">
+              {event.fullStory.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+
+            {event.outcome && (
+              <div className="rounded-[24px] border-2 border-dashed border-logoIndigo/35 bg-logoLavender/40 p-6 sm:p-8">
+                <div className="flex items-center gap-2 font-display text-lg font-semibold text-ink">
+                  <Award size={18} className="text-logoIndigo" />
+                  <span>Event Outcome &amp; Impact</span>
+                </div>
+                <p className="mt-2 text-sm sm:text-base leading-relaxed text-ink/85">
+                  {event.outcome}
+                </p>
+              </div>
+            )}
           </div>
 
-          {/* Right Column: Highlights & Resources (5 cols) */}
+          {/* Right Highlights & Takeaway */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-[28px] border-2 border-ink bg-creamDeep p-6 md:p-8 shadow-hard space-y-5">
-              <div className="flex items-center gap-2 border-b-2 border-ink/10 pb-4">
-                <Sparkles size={18} className="text-pink" />
-                <h3 className="font-display text-lg font-black uppercase text-ink">
-                  Key Highlights
-                </h3>
+            <div className="rounded-[28px] bg-canvasAlt p-7 sm:p-8">
+              <div className="flex items-center gap-2.5 border-b border-ink/12 pb-4">
+                <span className="h-3 w-3 rounded-full bg-logoCyan" />
+                <h3 className="kringle-h4 text-ink">Key Highlights</h3>
               </div>
-              <ul className="space-y-3">
+
+              <ul className="mt-5 space-y-3.5">
                 {event.highlights.map((highlight, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-xs md:text-sm text-ink leading-snug">
-                    <CheckCircle2 size={16} className="text-peri shrink-0 mt-0.5" />
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-inkSoft"
+                  >
+                    <CheckCircle2
+                      size={17}
+                      className="mt-0.5 shrink-0 text-logoIndigo"
+                    />
                     <span>{highlight}</span>
                   </li>
                 ))}
@@ -423,70 +373,309 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
             </div>
 
             {event.resources && (
-              <div className="rounded-[24px] border-2 border-ink bg-ink text-cream p-6 shadow-hard space-y-3">
-                <span className="pixel text-[9px] text-lime">OFFICIAL TAKEAWAY</span>
-                <h4 className="font-display text-base font-black text-cream">
+              <div className="rounded-[28px] bg-ink p-7 text-white shadow-kringle">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-logoSky">
+                  Official Takeaway
+                </span>
+                <h4 className="mt-2 font-display text-lg font-semibold text-white">
                   {event.resources}
                 </h4>
-                <p className="text-xs text-[#AEADFF]">
-                  Material and official documentation distributed to event attendees during the session.
+                <p className="mt-2 text-xs text-white/70">
+                  Material and documentation shared with attendees during the session.
                 </p>
               </div>
             )}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ───────────────────────────────────────────────────────────────────────
-            5. Previous / Next Event Navigator
-        ─────────────────────────────────────────────────────────────────────── */}
-        <nav aria-label="Event navigation" className="border-t-2 border-ink pt-8">
-          <div className="grid gap-4 sm:grid-cols-2">
+      {/* 3. Live Event Interactive Simulator */}
+      <section className="bg-canvasAlt py-[70px] lg:py-[100px]">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-logoMagenta animate-pulse" />
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-ink">
+                Live Event Simulator · Interactive Sandbox
+              </span>
+            </div>
+            <span className="font-mono text-xs text-inkSoft">
+              Try controls inside the module
+            </span>
+          </div>
+
+          <div className="overflow-hidden rounded-[28px] bg-white p-2 sm:p-4 shadow-kringle">
+            {renderInteractiveComponent()}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Film Strip & Gallery Modes (Filmstrip default + Chroma/Masonry/Grid) */}
+      {photos.length > 0 && (
+        <section className="bg-canvas py-[80px] lg:py-[120px]">
+          <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-6 pb-8">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-inkSoft">
+                  ( Event Archive · {photos.length} Photos )
+                </span>
+                <h2 className="kringle-h2 mt-2 text-ink">Captured Moments.</h2>
+                <p className="mt-2 text-sm text-inkSoft">
+                  Drag the horizontal film strip, or switch between Chroma, Masonry, and Grid modes.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-ink/12 bg-canvasAlt p-1.5">
+                <button
+                  type="button"
+                  onClick={() => setGalleryView('filmstrip')}
+                  className={clsx(
+                    'flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
+                    galleryView === 'filmstrip'
+                      ? 'bg-ink text-white shadow-sm'
+                      : 'text-inkSoft hover:text-ink'
+                  )}
+                >
+                  <ScrollText size={13} />
+                  <span>Filmstrip</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGalleryView('chroma')}
+                  className={clsx(
+                    'flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
+                    galleryView === 'chroma'
+                      ? 'bg-ink text-white shadow-sm'
+                      : 'text-inkSoft hover:text-ink'
+                  )}
+                >
+                  <Grid3x3 size={13} />
+                  <span>Chroma</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGalleryView('masonry')}
+                  className={clsx(
+                    'flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
+                    galleryView === 'masonry'
+                      ? 'bg-ink text-white shadow-sm'
+                      : 'text-inkSoft hover:text-ink'
+                  )}
+                >
+                  <Layers size={13} />
+                  <span>Masonry</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGalleryView('grid')}
+                  className={clsx(
+                    'flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
+                    galleryView === 'grid'
+                      ? 'bg-ink text-white shadow-sm'
+                      : 'text-inkSoft hover:text-ink'
+                  )}
+                >
+                  <LayoutGrid size={13} />
+                  <span>Grid</span>
+                </button>
+              </div>
+            </div>
+
+            {galleryView === 'filmstrip' && (
+              <div
+                ref={filmRef}
+                onPointerDown={onFilmDown}
+                onPointerMove={onFilmMove}
+                onPointerUp={onFilmUp}
+                onPointerCancel={onFilmUp}
+                className="flex cursor-grab active:cursor-grabbing gap-5 overflow-x-auto pb-6 select-none"
+              >
+                {photos.map((photo, i) => (
+                  <button
+                    key={photo + i}
+                    type="button"
+                    onClick={() => {
+                      if (!dragScroll.current.moved) setLightboxIndex(i);
+                    }}
+                    className="group relative h-[320px] sm:h-[400px] w-[260px] sm:w-[340px] shrink-0 overflow-hidden rounded-[24px] bg-ink/10 shadow-card transition-transform duration-500 ease-kringle hover:-translate-y-1.5"
+                  >
+                    <img
+                      src={photo}
+                      alt={`${event.shortTitle} moment ${i + 1}`}
+                      className="h-full w-full object-cover pointer-events-none transition-transform duration-700 group-hover:scale-105"
+                      draggable={false}
+                      loading="lazy"
+                    />
+                    <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 font-mono text-[11px] font-semibold text-ink backdrop-blur-md">
+                      0{i + 1} / {photos.length}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {galleryView === 'masonry' && (
+              <div
+                className="relative w-full overflow-hidden rounded-[28px] bg-canvasAlt p-2"
+                style={{ minHeight: '600px' }}
+              >
+                <Masonry
+                  items={photos.map((photo, i) => ({
+                    id: i.toString(),
+                    img: photo,
+                    height: 250 + (i % 4) * 100 + (i % 2) * 50,
+                  }))}
+                  ease="power3.out"
+                  duration={0.6}
+                  stagger={0.05}
+                  animateFrom="bottom"
+                  scaleOnHover
+                  hoverScale={0.95}
+                  blurToFocus
+                  colorShiftOnHover={false}
+                />
+              </div>
+            )}
+
+            {galleryView === 'chroma' && (
+              <div className="w-full overflow-hidden rounded-[28px] bg-ink p-5 md:p-8 shadow-kringle-lg">
+                <ChromaGrid
+                  items={photos.map((photo, i) => ({
+                    image: photo,
+                    title: event.shortTitle,
+                    subtitle: `Photo ${i + 1} of ${photos.length}`,
+                    accent: '#D808C8',
+                  }))}
+                  reveal="spotlight"
+                  columns={3}
+                  minCardWidth={200}
+                  gap={14}
+                  radius={300}
+                  aspectRatio="3 / 2"
+                  cardRadius={18}
+                  showInfo
+                  frame={false}
+                  softness={0.55}
+                  damping={0.4}
+                  fadeOut={0.55}
+                  grayscale={0.85}
+                  dim={0.1}
+                  glow={0.65}
+                  borderGlow={1.2}
+                />
+              </div>
+            )}
+
+            {galleryView === 'grid' && (
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {photos.map((photo, i) => (
+                  <EventImageEffect
+                    key={i}
+                    type={getEffectTypeForEvent(event.id)}
+                    imageSrc={photo}
+                    alt={`${event.title} - Photo #${i + 1}`}
+                    aspectRatio="4/3"
+                    badgeLabel={`#0${i + 1}`}
+                    onClick={() => setLightboxIndex(i)}
+                  >
+                    <div className="pointer-events-none absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-4 opacity-0 transition-opacity group-hover:opacity-100">
+                      <span className="font-mono text-xs text-white">
+                        PHOTO #{i + 1}
+                      </span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md">
+                        <Maximize2 size={14} />
+                      </span>
+                    </div>
+                  </EventImageEffect>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* 5. 3-Column Dashed Stats Band & Next Event */}
+      <section className="bg-ink py-[80px] text-white lg:py-[110px]">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 space-y-14">
+          <div>
+            <div className="flex items-center gap-2 pb-6">
+              <Sparkles size={15} className="text-logoMagentaLight" />
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-logoSky">
+                By The Numbers
+              </span>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-3">
+              {event.stats.map((st, idx) => (
+                <div
+                  key={`${st.label}-${idx}`}
+                  className="rounded-[24px] border-2 border-dashed border-white/20 p-7"
+                >
+                  <span className="font-mono text-xs uppercase tracking-wider text-white/60">
+                    {st.label}
+                  </span>
+                  <p className="mt-3 font-display text-3xl sm:text-4xl font-bold text-white">
+                    {st.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Prev / Next Project Footer Loop */}
+          <nav
+            aria-label="Event navigation"
+            className="grid gap-5 border-t border-white/15 pt-10 sm:grid-cols-2"
+          >
             {prevEvent ? (
               <button
+                type="button"
                 onClick={() => openEvent(prevEvent.slug)}
-                className="group flex flex-col items-start rounded-2xl border-2 border-ink bg-cream p-5 text-left shadow-hard hover:bg-creamDeep hover:-translate-y-1 transition-all"
+                className="group flex flex-col items-start rounded-[24px] border border-white/15 bg-white/[0.04] p-7 text-left transition-all hover:bg-white/[0.09]"
               >
-                <span className="flex items-center gap-1 pixel text-[8px] text-inkSoft uppercase">
-                  <ArrowLeft size={12} className="group-hover:-translate-x-1 transition-transform" />
-                  PREVIOUS EVENT
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-logoSky">
+                  <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" />
+                  Previous Event
                 </span>
-                <span className="mt-1 font-display text-base font-black uppercase text-ink">
+                <span className="mt-2 font-display text-2xl font-semibold text-white">
                   {prevEvent.shortTitle}
                 </span>
-                <span className="text-xs text-inkSoft line-clamp-1">{prevEvent.tagline}</span>
+                <span className="mt-1 text-sm text-white/65 line-clamp-1">
+                  {prevEvent.tagline}
+                </span>
               </button>
             ) : (
-              <div className="rounded-2xl border-2 border-dashed border-ink/20 p-5 flex items-center justify-center text-xs text-inkSoft font-mono">
+              <div className="flex items-center justify-center rounded-[24px] border border-dashed border-white/15 p-7 font-mono text-xs text-white/45">
                 First Event of the Academic Year
               </div>
             )}
 
             {nextEvent ? (
               <button
+                type="button"
                 onClick={() => openEvent(nextEvent.slug)}
-                className="group flex flex-col items-end rounded-2xl border-2 border-ink bg-cream p-5 text-right shadow-hard hover:bg-lime/20 hover:-translate-y-1 transition-all"
+                className="group flex flex-col items-end rounded-[24px] border border-white/15 bg-white/[0.04] p-7 text-right transition-all hover:bg-logoIndigo"
               >
-                <span className="flex items-center gap-1 pixel text-[8px] text-inkSoft uppercase">
-                  NEXT EVENT
-                  <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-white/80">
+                  Next Event
+                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                 </span>
-                <span className="mt-1 font-display text-base font-black uppercase text-ink">
+                <span className="mt-2 font-display text-2xl font-semibold text-white">
                   {nextEvent.shortTitle}
                 </span>
-                <span className="text-xs text-inkSoft line-clamp-1">{nextEvent.tagline}</span>
+                <span className="mt-1 text-sm text-white/75 line-clamp-1">
+                  {nextEvent.tagline}
+                </span>
               </button>
             ) : (
-              <div className="rounded-2xl border-2 border-dashed border-ink/20 p-5 flex items-center justify-center text-xs text-inkSoft font-mono">
+              <div className="flex items-center justify-center rounded-[24px] border border-dashed border-white/15 p-7 font-mono text-xs text-white/45">
                 Latest SDC CIT Event
               </div>
             )}
-          </div>
-        </nav>
-      </div>
+          </nav>
+        </div>
+      </section>
 
-      {/* ───────────────────────────────────────────────────────────────────────
-          Full Screen Lightbox Modal
-      ─────────────────────────────────────────────────────────────────────── */}
       <ImageLightbox
         photos={photos}
         currentIndex={lightboxIndex ?? 0}
@@ -496,6 +685,7 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
         title={event.title}
       />
     </div>
-  )
+  );
 }
-export default EventDetailPage
+
+export default EventDetailPage;

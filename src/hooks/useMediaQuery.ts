@@ -13,8 +13,11 @@ export function useMediaQuery(query: string): boolean {
     const mql = window.matchMedia(query)
     const handler = (e: MediaQueryListEvent) => setMatches(e.matches)
     mql.addEventListener('change', handler)
-    setMatches(mql.matches)
-    return () => mql.removeEventListener('change', handler)
+    const id = window.requestAnimationFrame(() => setMatches(mql.matches))
+    return () => {
+      window.cancelAnimationFrame(id)
+      mql.removeEventListener('change', handler)
+    }
   }, [query])
 
   return matches
