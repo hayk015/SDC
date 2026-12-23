@@ -122,24 +122,17 @@ export function drawMemberCard(
       ctx.fillRect(0, 0, W, photoH);
     }
 
-    // Keep top pills clear of the centered lanyard punch-hole slot
-    if (logoImg) ctx.drawImage(logoImg, 20, 21, 30, 30);
+    if (logoImg) ctx.drawImage(logoImg, 20, 22, 32, 32);
     ctx.fillStyle = 'rgba(245, 244, 248, 0.92)';
-    roundRect(ctx, 56, 21, 90, 30, 15);
+    roundRect(ctx, 58, 22, 232, 32, 16);
     ctx.fill();
     ctx.fillStyle = '#110E1B';
-    ctx.font = 'bold 10.5px monospace';
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'center';
-    ctx.fillText('SDC CIT', 101, 36);
-
-    ctx.fillStyle = 'rgba(245, 244, 248, 0.92)';
-    roundRect(ctx, 294, 21, 86, 30, 15);
-    ctx.fill();
-    ctx.fillStyle = '#635E73';
     ctx.font = 'bold 10px monospace';
-    ctx.fillText('2025–2026', 337, 36);
-    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('STUDENT DEVELOPERS CELL', 70, 28);
+    ctx.fillStyle = '#635E73';
+    ctx.font = '9px monospace';
+    ctx.fillText('CIT // 2025–2026', 70, 41);
 
     ctx.fillStyle = colors.bg;
     const badgeText = member.division.toUpperCase();

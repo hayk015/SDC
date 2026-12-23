@@ -26,6 +26,8 @@ interface TwistRibbonProps {
   scrollBoost?: number;
   scrollMotion?: number;
   intro?: boolean;
+  introOnView?: boolean;
+  scrollMode?: 'hero' | 'section';
   orientation?: 'auto' | 'horizontal' | 'vertical';
   className?: string;
 }
@@ -354,6 +356,14 @@ void main() {
   outColor = t * uOpacity;
 }`;
 
+const safeEncodeURI = (url: string) => {
+  try {
+    return encodeURI(decodeURI(url));
+  } catch {
+    return url;
+  }
+};
+
 const loadImg = (url: string) =>
   new Promise<HTMLImageElement | null>((resolve) => {
     const img = new Image();
@@ -361,7 +371,7 @@ const loadImg = (url: string) =>
     img.decoding = 'async';
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
-    img.src = encodeURI(url);
+    img.src = safeEncodeURI(url);
   });
 
 const easeOutCubic = (t: number) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
@@ -396,6 +406,8 @@ export function TwistRibbon(props: TwistRibbonProps) {
     scrollBoost = 1,
     scrollMotion = 1,
     intro = true,
+    introOnView = false,
+    scrollMode = 'hero',
     orientation = 'auto',
     className = '',
   } = props;
@@ -487,7 +499,11 @@ export function TwistRibbon(props: TwistRibbonProps) {
     const uploadWordmark = async () => {
       const cfg = propsRef.current;
       const text = cfg.wordmark ?? 'sdc';
-      const fam = cfg.fontFamily ?? 'Bricolage Grotesque';
+      if (!text.trim()) {
+        markReady = false;
+        return;
+      }
+      const fam = (cfg.fontFamily ?? 'Bricolage Grotesque').split(',')[0].replace(/['"]/g, '').trim() || 'Bricolage Grotesque';
       const wt = cfg.fontWeight ?? 700;
       try {
         await document.fonts?.load?.(`${wt} 200px "${fam}"`);
@@ -500,7 +516,7 @@ export function TwistRibbon(props: TwistRibbonProps) {
 
       const glyphs = Array.from(text);
       const fontSizePx = 360;
-      const tracking = glyphs.length <= 4 ? fontSizePx * 0.42 : 0;
+      const tracking = glyphs.length <= 4 ? fontSizePx * 0.42 : glyphs.length <= 5 ? fontSizePx * 0.06 : 0;
       ctx.font = `${wt} ${fontSizePx}px "${fam}", sans-serif`;
 
       const widths = glyphs.map((ch) => ctx.measureText(ch).width);
@@ -688,14 +704,19 @@ export function TwistRibbon(props: TwistRibbonProps) {
     wrap.style.cursor = propsRef.current.drag === false ? 'default' : 'grab';
 
     let visible = true;
+    let introStartMs: number | null = introOnView ? null : performance.now();
     const io = new IntersectionObserver((entries) => {
-      visible = entries[0]?.isIntersecting ?? true;
+      const isNowVisible = entries[0]?.isIntersecting ?? true;
+      if (isNowVisible && introStartMs === null) {
+        introStartMs = performance.now();
+      }
+      visible = isNowVisible;
       if (visible && !raf) raf = requestAnimationFrame(render);
     });
     io.observe(wrap);
 
-    const startMs = performance.now();
-    let lastMs = startMs;
+    const mountMs = performance.now();
+    let lastMs = mountMs;
     let phase = 0;
     const flipArr = new Float32Array(48);
 
@@ -707,12 +728,13 @@ export function TwistRibbon(props: TwistRibbonProps) {
       const dt = Math.min(0.05, (now - lastMs) / 1000);
       lastMs = now;
 
-      const elapsed = (now - startMs) / 1000;
+      const elapsed = (now - mountMs) / 1000;
+      const introElapsed = introStartMs === null ? 0 : (now - introStartMs) / 1000;
       const doIntro = cfg.intro !== false && !reducedMotion;
-      const tNorm = doIntro ? elapsed / 0.95 : 1;
+      const tNorm = doIntro ? introElapsed / 0.95 : 1;
       const reveal = doIntro ? Math.max(0.28, easeInOutCubic(Math.min(1, tNorm * 1.15))) : 1;
       const zoomScale = doIntro ? 1 + (1 - easeOutCubic(tNorm)) * 0.2 : 1;
-      const markAlpha = doIntro ? easeOutCubic((elapsed - 0.15) / 0.75) : 1;
+      const markAlpha = doIntro ? easeOutCubic((introElapsed - 0.15) / 0.75) : 1;
       const imgFade = imgCount ? Math.max(0.35, easeOutCubic((now - atlasReadyAt) / 450)) : 0;
 
       ptr.x += (ptr.tx - ptr.x) * 0.05;
@@ -720,7 +742,13 @@ export function TwistRibbon(props: TwistRibbonProps) {
       scrollImpulse *= 0.92;
 
       const rect = wrap.getBoundingClientRect();
-      scrollProgress = rect.height > 0 ? Math.max(0, Math.min(1, -rect.top / rect.height)) : 0;
+      if ((cfg.scrollMode ?? scrollMode) === 'section') {
+        const vh = window.innerHeight || 800;
+        const total = vh + rect.height;
+        scrollProgress = total > 0 ? Math.max(0, Math.min(1, (vh - rect.top) / total)) : 0;
+      } else {
+        scrollProgress = rect.height > 0 ? Math.max(0, Math.min(1, -rect.top / rect.height)) : 0;
+      }
       smoothedScroll += (scrollProgress - smoothedScroll) * (reducedMotion ? 1 : 0.08);
 
       const sMotion = reducedMotion ? 0 : cfg.scrollMotion ?? 1;
@@ -922,7 +950,7 @@ export function TwistRibbon(props: TwistRibbonProps) {
                   style={{
                     background:
                       typeof item === 'string'
-                        ? `url("${encodeURI(item)}") center / cover`
+                        ? `url("${safeEncodeURI(item)}") center / cover`
                         : fallbackColors[idx % fallbackColors.length],
                     transform: `translateY(${Math.abs(offset) * -18}px) rotateY(${offset * 9}deg)`,
                   }}

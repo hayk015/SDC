@@ -12,9 +12,7 @@ const HERO_RIBBON_IMAGES = [
   'event-4',
   'event-5',
   'event-6',
-]
-  .flatMap((id) => (EVENT_PHOTOS[id] ?? []).slice(0, 2))
-  .map((src) => encodeURI(src));
+].flatMap((id) => (EVENT_PHOTOS[id] ?? []).slice(0, 2));
 
 export function Hero() {
   const { navigate } = useNavigation();
@@ -30,7 +28,7 @@ export function Hero() {
           <TwistRibbon
             images={HERO_RIBBON_IMAGES}
             wordmark="sdc"
-            fontFamily="Bricolage Grotesque, Inter, sans-serif"
+            fontFamily="Bricolage Grotesque"
             fontWeight={700}
             wordmarkColor="#110E1B"
             wordmarkSize={0.78}
