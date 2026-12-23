@@ -21,7 +21,15 @@ const NAV_ITEMS: NavItem[] = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { currentPage, navigate } = useNavigation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -54,7 +62,12 @@ export function Header() {
     <>
       <header className="fixed top-0 left-0 right-0 z-40 flex justify-center p-2.5 sm:p-4">
         <div
-          className="flex w-full max-w-[1360px] items-center justify-between gap-2 sm:gap-4 rounded-full border border-[#110E1B]/10 bg-[#F5F4F8]/80 px-2.5 py-2 pl-4 sm:pl-5 backdrop-blur-[18px] shadow-[0_8px_30px_-14px_rgba(17,14,27,0.12)]"
+          className={clsx(
+            'flex w-full max-w-[1360px] items-center justify-between gap-2 sm:gap-4 rounded-full border px-2.5 py-2 pl-4 sm:pl-5 backdrop-blur-[18px] transition-all duration-300 ease-kringle',
+            scrolled
+              ? 'border-[#110E1B]/15 bg-[#F5F4F8]/92 shadow-[0_12px_36px_-12px_rgba(17,14,27,0.18)]'
+              : 'border-[#110E1B]/10 bg-[#F5F4F8]/80 shadow-[0_8px_30px_-14px_rgba(17,14,27,0.12)]'
+          )}
         >
           {/* Logo Wordmark */}
           <button

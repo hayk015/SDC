@@ -1,17 +1,21 @@
 "use client";
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import {
   ArrowLeft,
   ArrowRight,
   Award,
   BookOpen,
+  Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Grid3x3,
   Layers,
   LayoutGrid,
   Maximize2,
   ScrollText,
+  Share2,
   Sparkles,
 } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext';
@@ -122,8 +126,46 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
   const { openEvent, closeEvent } = useNavigation();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryView, setGalleryView] = useState<'filmstrip' | 'chroma' | 'masonry' | 'grid'>('filmstrip');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const filmRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      if (max <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / max)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [slug]);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // Clipboard may be unavailable in restricted contexts
+    }
+  };
+
+  const scrollFilmstrip = (dir: -1 | 1) => {
+    const el = filmRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * 360, behavior: 'smooth' });
+  };
+
+  const jumpToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
   const dragScroll = useRef<{ active: boolean; startX: number; scrollLeft: number; moved: boolean }>({
     active: false,
     startX: 0,
@@ -188,6 +230,17 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
+      {/* Reading Progress Bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[3px] bg-transparent"
+      >
+        <div
+          className="h-full origin-left bg-gradient-to-r from-logoIndigo via-logoMagenta to-logoCyan transition-transform duration-100 ease-out"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </div>
+
       {/* 1. Full-Bleed Kringle Case Poster + 4-Cell Dashed Ticket */}
       <section
         style={{ backgroundColor: theme.bg, color: theme.ink }}
@@ -206,7 +259,36 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
               <span>All 06 Events</span>
             </button>
 
-            <div className="flex items-center gap-3">
+            {/* Quick Section Jump Pills (Desktop) */}
+            <div className="hidden md:flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-md" style={{ backgroundColor: theme.pillBg }}>
+              {[
+                { id: 'event-story', label: 'Story' },
+                { id: 'event-simulator', label: 'Simulator' },
+                ...(photos.length > 0 ? [{ id: 'event-gallery', label: 'Gallery' }] : []),
+                { id: 'event-stats', label: 'Stats' },
+              ].map((sec) => (
+                <button
+                  key={sec.id}
+                  type="button"
+                  onClick={() => jumpToSection(sec.id)}
+                  style={{ color: theme.ink }}
+                  className="rounded-full px-3 py-1 font-mono text-[11px] font-medium transition-opacity hover:opacity-70"
+                >
+                  {sec.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                style={{ backgroundColor: theme.pillBg, color: theme.ink }}
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-transform active:scale-95"
+              >
+                {copiedLink ? <Check size={13} /> : <Share2 size={13} />}
+                <span>{copiedLink ? 'Copied!' : 'Share'}</span>
+              </button>
               <span
                 style={{ backgroundColor: theme.pillBg, color: theme.ink }}
                 className="rounded-full px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider"
@@ -319,7 +401,7 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
       </section>
 
       {/* 2. Brief, Story & Outcome (Editorial Dot-Row Section) */}
-      <section className="bg-canvas py-[80px] lg:py-[110px]">
+      <section id="event-story" className="scroll-mt-24 bg-canvas py-[80px] lg:py-[110px]">
         <div className="mx-auto grid max-w-[1360px] gap-12 px-5 sm:px-8 lg:grid-cols-12">
           {/* Left Narrative */}
           <div className="space-y-8 lg:col-span-7">
@@ -390,7 +472,7 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
       </section>
 
       {/* 3. Live Event Interactive Simulator */}
-      <section className="bg-canvasAlt py-[70px] lg:py-[100px]">
+      <section id="event-simulator" className="scroll-mt-24 bg-canvasAlt py-[70px] lg:py-[100px]">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
@@ -412,7 +494,7 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
 
       {/* 4. Film Strip & Gallery Modes (Filmstrip default + Chroma/Masonry/Grid) */}
       {photos.length > 0 && (
-        <section className="bg-canvas py-[80px] lg:py-[120px]">
+        <section id="event-gallery" className="scroll-mt-24 bg-canvas py-[80px] lg:py-[120px]">
           <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
             <div className="flex flex-wrap items-end justify-between gap-6 pb-8">
               <div>
@@ -482,14 +564,38 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
             </div>
 
             {galleryView === 'filmstrip' && (
-              <div
-                ref={filmRef}
-                onPointerDown={onFilmDown}
-                onPointerMove={onFilmMove}
-                onPointerUp={onFilmUp}
-                onPointerCancel={onFilmUp}
-                className="flex cursor-grab active:cursor-grabbing gap-5 overflow-x-auto pb-6 select-none"
-              >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-inkSoft">
+                    Drag horizontally or use arrows · Click any frame to expand
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => scrollFilmstrip(-1)}
+                      aria-label="Scroll filmstrip left"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition-colors hover:bg-ink hover:text-white"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollFilmstrip(1)}
+                      aria-label="Scroll filmstrip right"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition-colors hover:bg-ink hover:text-white"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
+                </div>
+                <div
+                  ref={filmRef}
+                  onPointerDown={onFilmDown}
+                  onPointerMove={onFilmMove}
+                  onPointerUp={onFilmUp}
+                  onPointerCancel={onFilmUp}
+                  className="flex cursor-grab active:cursor-grabbing gap-5 overflow-x-auto pb-6 select-none"
+                >
                 {photos.map((photo, i) => (
                   <button
                     key={photo + i}
@@ -511,6 +617,7 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
                     </span>
                   </button>
                 ))}
+                </div>
               </div>
             )}
 
@@ -595,7 +702,7 @@ export function EventDetailPage({ slug }: EventDetailPageProps) {
       )}
 
       {/* 5. 3-Column Dashed Stats Band & Next Event */}
-      <section className="bg-ink py-[80px] text-white lg:py-[110px]">
+      <section id="event-stats" className="scroll-mt-24 bg-ink py-[80px] text-white lg:py-[110px]">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 space-y-14">
           <div>
             <div className="flex items-center gap-2 pb-6">

@@ -1,5 +1,6 @@
 "use client";
-import { ArrowUpRight, Calendar, Sparkles, Terminal } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Calendar, CheckCircle2, Sparkles, Terminal, X } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { useNavigation } from '../context/NavigationContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -46,6 +47,28 @@ const UPCOMING_ITEMS: UpcomingEventItem[] = [
 export function UpcomingEvents() {
   const { ref, isVisible } = useScrollReveal(0.12);
   const { navigate } = useNavigation();
+  const [rsvpEvent, setRsvpEvent] = useState<string | null>(null);
+  const [rsvpName, setRsvpName] = useState('');
+  const [rsvpEmail, setRsvpEmail] = useState('');
+  const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
+
+  const openRsvp = (title: string) => {
+    setRsvpEvent(title);
+    setRsvpSubmitted(false);
+  };
+
+  const closeRsvp = () => {
+    setRsvpEvent(null);
+    setRsvpSubmitted(false);
+    setRsvpName('');
+    setRsvpEmail('');
+  };
+
+  const handleRsvpSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!rsvpName.trim() || !rsvpEmail.trim()) return;
+    setRsvpSubmitted(true);
+  };
 
   return (
     <section
@@ -98,7 +121,7 @@ export function UpcomingEvents() {
                 #beginner-friendly
               </span>
               <span className="font-mono text-[11px] text-white/60">
-                Entry 0 Br · White Heron / Maker Lab
+                Free Entry · SDC Maker Lab / CIT
               </span>
             </div>
             <h3 className="kringle-h3 pt-1 text-white">
@@ -110,7 +133,11 @@ export function UpcomingEvents() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button variant="secondary" size="md" onClick={() => navigate('contact')}>
+            <Button
+              variant="secondary"
+              size="md"
+              onClick={() => openRsvp('Hack Night Starters')}
+            >
               <span>Join the Event</span>
               <ArrowUpRight size={16} className="ml-1.5" />
             </Button>
@@ -169,7 +196,7 @@ export function UpcomingEvents() {
 
                 <button
                   type="button"
-                  onClick={() => navigate('contact')}
+                  onClick={() => openRsvp(item.title)}
                   className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors duration-300 group-hover:bg-logoIndigo"
                 >
                   <span>Reserve Seat</span>
@@ -180,6 +207,117 @@ export function UpcomingEvents() {
           ))}
         </div>
       </div>
+
+      {/* Quick RSVP Modal */}
+      {rsvpEvent && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Reserve seat for ${rsvpEvent}`}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeRsvp();
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-md animate-fade-in"
+        >
+          <div className="relative w-full max-w-md rounded-[28px] bg-canvas p-7 text-ink shadow-kringle-lg">
+            <button
+              type="button"
+              onClick={closeRsvp}
+              aria-label="Close RSVP modal"
+              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 text-inkSoft transition-colors hover:bg-ink hover:text-white"
+            >
+              <X size={16} />
+            </button>
+
+            <span className="font-mono text-[11px] uppercase tracking-wider text-logoIndigo">
+              SDC CIT · Seat Reservation
+            </span>
+            <h3 className="kringle-h3 mt-2 text-ink">{rsvpEvent}</h3>
+
+            {rsvpSubmitted ? (
+              <div className="mt-6 space-y-4">
+                <div className="rounded-2xl border border-logoIndigo/25 bg-logoLavender/40 p-5">
+                  <div className="flex items-center gap-2 font-display text-base font-semibold text-ink">
+                    <CheckCircle2 size={18} className="text-logoIndigo" />
+                    <span>Spot Reserved!</span>
+                  </div>
+                  <p className="mt-1.5 text-sm text-inkSoft">
+                    We&apos;ve logged <strong>{rsvpName}</strong> ({rsvpEmail}) for{' '}
+                    <strong>{rsvpEvent}</strong>. Watch your inbox for venue updates.
+                  </p>
+                </div>
+                <div className="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeRsvp();
+                      navigate('contact');
+                    }}
+                    className="rounded-full border border-ink/15 px-4 py-2 text-xs font-semibold text-ink hover:bg-canvasAlt"
+                  >
+                    Full Registration Form
+                  </button>
+                  <button
+                    type="button"
+                    onClick={closeRsvp}
+                    className="rounded-full bg-ink px-5 py-2 text-xs font-semibold text-white hover:bg-logoIndigo"
+                  >
+                    Done
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleRsvpSubmit} className="mt-5 space-y-4">
+                <div>
+                  <label className="block font-mono text-[11px] uppercase tracking-wider text-inkSoft">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={rsvpName}
+                    onChange={(e) => setRsvpName(e.target.value)}
+                    placeholder="e.g. Aarav K."
+                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-logoIndigo"
+                  />
+                </div>
+                <div>
+                  <label className="block font-mono text-[11px] uppercase tracking-wider text-inkSoft">
+                    CIT Email / Contact
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={rsvpEmail}
+                    onChange={(e) => setRsvpEmail(e.target.value)}
+                    placeholder="you@cit.edu.in"
+                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-logoIndigo"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeRsvp();
+                      navigate('contact');
+                    }}
+                    className="text-xs font-medium text-inkSoft underline-offset-4 hover:text-ink hover:underline"
+                  >
+                    Or go to Contact page
+                  </button>
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-logoMagenta"
+                  >
+                    <span>Confirm Seat</span>
+                    <ArrowUpRight size={14} />
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
