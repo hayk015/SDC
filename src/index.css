@@ -373,6 +373,29 @@
   animation-play-state: paused;
 }
 
+@keyframes lanyardDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-90px) rotate(-8deg) scale(0.92);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(14px) rotate(4deg) scale(1.01);
+  }
+  72% {
+    transform: translateY(-4px) rotate(-2deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.animate-lanyard-drop {
+  transform-origin: 50% 0%;
+  animation: lanyardDrop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
