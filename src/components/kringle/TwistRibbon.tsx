@@ -28,6 +28,8 @@ interface TwistRibbonProps {
   intro?: boolean;
   introOnView?: boolean;
   scrollMode?: 'hero' | 'section';
+  maxCards?: number;
+  baseTiltX?: number;
   orientation?: 'auto' | 'horizontal' | 'vertical';
   className?: string;
 }
@@ -408,6 +410,8 @@ export function TwistRibbon(props: TwistRibbonProps) {
     intro = true,
     introOnView = false,
     scrollMode = 'hero',
+    maxCards = 18,
+    baseTiltX = 0.24,
     orientation = 'auto',
     className = '',
   } = props;
@@ -458,7 +462,7 @@ export function TwistRibbon(props: TwistRibbonProps) {
 
     const rebuildGeom = () => {
       const cfg = propsRef.current;
-      geom = buildLemniscateGeometry(2.4, 2.3, cfg.depth ?? 1.15, isVert);
+      geom = buildLemniscateGeometry(2.65, 2.65, cfg.depth ?? 1.25, isVert);
       gl.bindVertexArray(ribbonVao);
       buffers.forEach((b) => gl.deleteBuffer(b));
       buffers.length = 0;
@@ -516,7 +520,14 @@ export function TwistRibbon(props: TwistRibbonProps) {
 
       const glyphs = Array.from(text);
       const fontSizePx = 360;
-      const tracking = glyphs.length <= 4 ? fontSizePx * 0.42 : glyphs.length <= 5 ? fontSizePx * 0.06 : 0;
+      const tracking =
+        glyphs.length <= 3
+          ? fontSizePx * 0.24
+          : glyphs.length <= 4
+          ? fontSizePx * 0.16
+          : glyphs.length <= 5
+          ? fontSizePx * 0.05
+          : 0;
       ctx.font = `${wt} ${fontSizePx}px "${fam}", sans-serif`;
 
       const widths = glyphs.map((ch) => ctx.measureText(ch).width);
@@ -762,9 +773,10 @@ export function TwistRibbon(props: TwistRibbonProps) {
       }
 
       const flowSpd = reducedMotion ? 0 : cfg.speed ?? 0.35;
-      const rw = Math.max(0.2, cfg.ribbonWidth ?? 0.86);
-      const cs = Math.max(0.4, Math.min(2, cfg.cardShape ?? 0.75));
-      const cardCount = Math.min(48, Math.max(4, Math.round(geom.L / (rw * cs))));
+      const rw = Math.max(0.2, cfg.ribbonWidth ?? 0.78);
+      const cs = Math.max(0.4, Math.min(2, cfg.cardShape ?? 1.15));
+      const cardCap = Math.max(8, Math.min(48, Math.round(cfg.maxCards ?? maxCards)));
+      const cardCount = Math.min(cardCap, Math.max(6, Math.round(geom.L / (rw * cs))));
       const cardAspect = geom.L / (cardCount * rw);
 
       flowOffset += ((flowSpd + scrollImpulse * 6) / cardCount) * dt * (doIntro ? Math.min(1, tNorm * 1.5) : 1);
@@ -777,20 +789,25 @@ export function TwistRibbon(props: TwistRibbonProps) {
 
       const fov = (30 * Math.PI) / 180;
       const asp = width / height;
-      const pad = 1.06;
-      const halfW = (geom.width / 2 + rw * 0.6) * pad;
-      const halfH = (geom.height / 2 + rw * 0.6) * pad;
+      const pad = 1.18;
+      const halfW = (geom.width / 2 + rw * 0.68) * pad;
+      const halfH = (geom.height / 2 + rw * 0.78) * pad;
       const dW = halfW / (Math.tan(fov / 2) * asp);
       const dH = halfH / Math.tan(fov / 2);
-      const dist = Math.max(dW, dH) * zoomScale * (1 - sEase * 0.22);
+      const depthPad = (cfg.depth ?? 1.25) * 0.58;
+      const dist = (Math.max(dW, dH) + depthPad) * zoomScale * (1 - sEase * 0.14);
 
       const proj = makePerspective(fov, asp, 0.1, 100);
       const tScale = cfg.tilt ?? 1;
-      const idleSway = reducedMotion ? 0 : Math.sin(elapsed * 0.35) * 0.06;
+      const idleSway = reducedMotion ? 0 : Math.sin(elapsed * 0.35) * 0.05;
       const { mv, nm } = makeModelView(
-        (-0.12 + ptr.y * 0.16) * tScale + (doIntro ? (1 - easeOutCubic(tNorm)) * -0.35 : 0) + sEase * 0.42,
-        (ptr.x * 0.28 + idleSway) * tScale + (doIntro ? (1 - easeOutCubic(tNorm)) * 0.6 : 0) + sEase * 0.75,
-        isVert ? 0 : doIntro ? (1 - easeOutCubic(tNorm)) * -0.08 : 0,
+        ((cfg.baseTiltX ?? baseTiltX) + ptr.y * 0.12) * tScale +
+          (doIntro ? (1 - easeOutCubic(tNorm)) * -0.32 : 0) +
+          sEase * 0.22,
+        (ptr.x * 0.22 + idleSway) * tScale +
+          (doIntro ? (1 - easeOutCubic(tNorm)) * 0.55 : 0) +
+          sEase * 0.55,
+        isVert ? 0 : doIntro ? (1 - easeOutCubic(tNorm)) * -0.06 : 0,
         dist,
         0
       );
@@ -879,12 +896,15 @@ export function TwistRibbon(props: TwistRibbonProps) {
       if (markReady && markAlpha > 0.001) {
         gl.useProgram(markProg);
         gl.depthMask(false);
-        const mw = geom.width * (cfg.wordmarkSize ?? 0.72) * (isVert ? 1.5 : 1);
+        const rawW = geom.width * (cfg.wordmarkSize ?? 0.72) * (isVert ? 1.5 : 1);
+        const maxH = isVert ? geom.width * 0.42 : geom.height * 0.32;
+        const maxW = isVert ? geom.width * 0.78 : geom.width * 0.5;
+        const mw = Math.min(rawW, maxW, maxH * markAspect);
         gl.uniformMatrix4fv(mU.uProj, false, proj);
         gl.uniformMatrix4fv(mU.uMV, false, mv);
         gl.uniform2f(mU.uSize, mw, mw / markAspect);
         gl.uniform1f(mU.uOpacity, markAlpha);
-        gl.uniform1f(mU.uLift, (1 - markAlpha) * -0.25);
+        gl.uniform1f(mU.uLift, (1 - markAlpha) * -0.2);
         gl.activeTexture(gl.TEXTURE1);
         gl.bindTexture(gl.TEXTURE_2D, markTex);
         gl.uniform1i(mU.uTex, 1);

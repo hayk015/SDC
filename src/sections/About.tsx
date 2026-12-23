@@ -1,24 +1,11 @@
 "use client";
-import { ArrowDown, ArrowUpRight, Hand } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { CharRevealWord, ManifestoPill } from '../components/kringle/CharReveal';
-import { TwistRibbon } from '../components/kringle/TwistRibbon';
 import { Button } from '../components/ui/Button';
 import { useNavigation } from '../context/NavigationContext';
 import { EVENT_PHOTOS } from '../data/eventPhotos';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import clsx from 'clsx';
-
-const ABOUT_RIBBON_IMAGES = [
-  'event-1',
-  'event-2',
-  'event-3',
-  'event-4',
-  'event-5',
-  'event-6',
-].flatMap((id) => {
-  const photos = EVENT_PHOTOS[id] ?? [];
-  return photos.length > 3 ? photos.slice(1, 4) : photos;
-});
 
 function revealWords(phrase: string, baseDelay: number) {
   const words = phrase.split(' ');
@@ -76,56 +63,7 @@ export function About() {
             {revealWords('shipped systems.', 0.42)}
           </h2>
         </div>
-      </div>
 
-      {/* Kringle-inspired Interactive 3D Twisting Ribbon Showcase */}
-      <div className="relative mt-12 w-full sm:mt-16">
-        <div className="relative mx-auto h-[52vh] min-h-[340px] max-h-[600px] w-full sm:h-[62vh]">
-          <TwistRibbon
-            images={ABOUT_RIBBON_IMAGES}
-            wordmark="about"
-            fontFamily="Bricolage Grotesque"
-            fontWeight={700}
-            wordmarkColor="#110E1B"
-            wordmarkSize={0.72}
-            background="#F5F4F8"
-            ribbonWidth={0.86}
-            cardShape={0.76}
-            gap={0.06}
-            corners={0.06}
-            twists={2}
-            depth={1.15}
-            speed={0.35}
-            twistDrift={0.25}
-            shading={0.44}
-            fog={0.35}
-            tilt={0.95}
-            drag
-            scrollBoost={1.8}
-            scrollMotion={1.15}
-            scrollMode="section"
-            intro
-            introOnView
-          />
-        </div>
-
-        {/* Kringle-style minimal drag & scroll cue */}
-        <div className="pointer-events-none mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 pt-2 sm:px-8">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-white/60 px-4 py-2 text-[13px] font-medium text-ink backdrop-blur-md">
-            <Hand size={16} strokeWidth={1.8} className="text-ink" />
-            <span>Drag to pull the ribbon</span>
-          </div>
-
-          <div className="hidden items-center gap-2.5 text-[13px] font-medium text-inkSoft sm:inline-flex">
-            <span>Scroll to twist</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/15 text-ink">
-              <ArrowDown size={14} strokeWidth={2} />
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         {/* Two-column Speed Coding details + Code Snippet */}
         <div
           ref={ref}
