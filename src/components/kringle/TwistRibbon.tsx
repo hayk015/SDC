@@ -543,9 +543,22 @@ export function TwistRibbon(props: TwistRibbonProps) {
       c2d.height = Math.ceil(asc + desc + 64);
 
       ctx.font = `${wt} ${fontSizePx}px "${fam}", sans-serif`;
-      ctx.fillStyle = cfg.wordmarkColor || '#110E1B';
       ctx.textBaseline = 'alphabetic';
 
+      // Soft canvas halo behind glyphs so the wordmark stays crisp over moving ribbon cards
+      const haloColor = cfg.background || '#F5F4F8';
+      ctx.save();
+      ctx.shadowColor = haloColor;
+      ctx.shadowBlur = 28;
+      ctx.fillStyle = haloColor;
+      let haloX = 40;
+      glyphs.forEach((ch, idx) => {
+        ctx.fillText(ch, haloX, 32 + asc);
+        haloX += widths[idx] + tracking;
+      });
+      ctx.restore();
+
+      ctx.fillStyle = cfg.wordmarkColor || '#110E1B';
       let cursorX = 40;
       glyphs.forEach((ch, idx) => {
         ctx.fillText(ch, cursorX, 32 + asc);
@@ -895,10 +908,11 @@ export function TwistRibbon(props: TwistRibbonProps) {
 
       if (markReady && markAlpha > 0.001) {
         gl.useProgram(markProg);
+        gl.disable(gl.DEPTH_TEST);
         gl.depthMask(false);
         const rawW = geom.width * (cfg.wordmarkSize ?? 0.72) * (isVert ? 1.5 : 1);
-        const maxH = isVert ? geom.width * 0.42 : geom.height * 0.32;
-        const maxW = isVert ? geom.width * 0.78 : geom.width * 0.5;
+        const maxH = isVert ? geom.width * 0.42 : geom.height * 0.34;
+        const maxW = isVert ? geom.width * 0.78 : geom.width * 0.56;
         const mw = Math.min(rawW, maxW, maxH * markAspect);
         gl.uniformMatrix4fv(mU.uProj, false, proj);
         gl.uniformMatrix4fv(mU.uMV, false, mv);
@@ -912,6 +926,7 @@ export function TwistRibbon(props: TwistRibbonProps) {
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         gl.bindVertexArray(null);
         gl.depthMask(true);
+        gl.enable(gl.DEPTH_TEST);
       }
 
       if (visible && !document.hidden) {
