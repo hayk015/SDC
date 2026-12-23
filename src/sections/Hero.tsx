@@ -42,23 +42,23 @@ export function Hero() {
             fontFamily="Bricolage Grotesque"
             fontWeight={700}
             wordmarkColor="#110E1B"
-            wordmarkSize={0.72}
+            wordmarkSize={0.82}
             background="#F5F4F8"
-            ribbonWidth={0.76}
-            cardShape={0.86}
-            maxCards={16}
-            gap={0.07}
-            corners={0.08}
+            ribbonWidth={0.84}
+            cardShape={0.76}
+            maxCards={24}
+            gap={0.055}
+            corners={0.06}
             twists={2}
             depth={1.15}
-            baseTiltX={-0.08}
-            speed={0.32}
-            twistDrift={0.22}
+            baseTiltX={-0.12}
+            speed={0.38}
+            twistDrift={0.26}
             shading={0.4}
             fog={0.35}
-            tilt={0.85}
+            tilt={1}
             drag
-            scrollBoost={1.8}
+            scrollBoost={2}
             scrollMotion={1}
             intro
           />
